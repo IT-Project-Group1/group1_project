@@ -1,0 +1,81 @@
+{
+  "Common": {
+    "home": "OpenCharities demo home",
+    "footer": "Course starter. Test mode only, fake data only.",
+    "back": "Back to examples",
+    "testModeOnly": "Test mode only"
+  },
+  "Home": {
+    "eyebrow": "University of Innsbruck",
+    "title": "Build on OpenCharities",
+    "lead": "This starter gives your group the OpenCharities look, a typed client for the sandbox API, and small working examples to copy from.",
+    "examplesTitle": "Examples",
+    "componentsTitle": "Branded components",
+    "open": "Open example",
+    "buttonPrimary": "Primary button",
+    "buttonSecondary": "Secondary button",
+    "inputLabel": "Your group name",
+    "inputHint": "Inputs always have a visible label.",
+    "badgeNeutral": "Neutral",
+    "badgeSuccess": "Verified",
+    "badgeWarning": "Pending",
+    "badgeRisk": "At risk",
+    "cardText": "Cards are outlined with an offset shadow. One shadow per cluster."
+  },
+  "Examples": {
+    "api": { "title": "Sandbox API", "text": "Call the fake-data API through a server route and see the real request and response." },
+    "ngos": { "title": "NGO directory (provider seam)", "text": "One feature, two data sources: fixtures or the API, behind one interface." },
+    "stripe": { "title": "Stripe test checkout", "text": "A payments-only Checkout Session in test mode." },
+    "privy": { "title": "Privy wallet (Sepolia)", "text": "Optional embedded wallet on a test network. Off until you set an app id." },
+    "firebase": { "title": "Firebase emulators", "text": "Auth and Firestore on your own machine. Nothing persists." }
+  },
+  "Api": {
+    "title": "Sandbox API",
+    "lead": "Your browser calls a route in this app. That route adds your group key on the server and calls the sandbox API. Below is what really went over the wire (the key is hidden).",
+    "endpoint": "Endpoint",
+    "send": "Send request",
+    "sending": "Sending",
+    "request": "Request",
+    "response": "Response",
+    "simulatedNote": "Writes (POST) are simulated: nothing is stored.",
+    "noKey": "No group key set. Add OC_GROUP_KEY to .env.local (health works without it)."
+  },
+  "Ngos": {
+    "title": "NGO directory",
+    "lead": "The page asks a provider for NGOs. It does not know whether they come from fixtures or the API.",
+    "source": "Data source",
+    "country": "Country",
+    "error": "Could not load NGOs from the API: {message}"
+  },
+  "Stripe": {
+    "title": "Stripe test checkout",
+    "lead": "Creates a Checkout Session in test mode. Use the test card 4242 4242 4242 4242 with any future date and any CVC. No real money moves.",
+    "amount": "Amount (EUR)",
+    "pay": "Go to test checkout",
+    "paying": "Opening checkout",
+    "successTitle": "Test payment completed",
+    "successText": "Stripe sent you back here. This was a test-mode payment.",
+    "cancelTitle": "Checkout cancelled",
+    "cancelText": "You left the checkout. Nothing was charged."
+  },
+  "Privy": {
+    "title": "Privy wallet on Sepolia",
+    "lead": "Testnet only. Privy stands in for a licensed custodian wallet, which we cannot offer on a test network.",
+    "disabled": "This example is off. Set NEXT_PUBLIC_PRIVY_APP_ID in .env.local to turn it on.",
+    "login": "Log in",
+    "logout": "Log out",
+    "address": "Wallet address",
+    "balance": "Balance (Sepolia ETH)",
+    "creating": "Creating your wallet",
+    "faucet": "Test ETH has no value. Get some from a Sepolia faucet."
+  },
+  "Firebase": {
+    "title": "Firebase emulators",
+    "lead": "Start the emulators with npm run emulators, then use the buttons. Project demo-oc-innsbruck has no cloud backend.",
+    "signIn": "Sign in anonymously",
+    "write": "Write a note",
+    "read": "Read notes",
+    "status": "Status",
+    "notes": "Notes"
+  }
+}

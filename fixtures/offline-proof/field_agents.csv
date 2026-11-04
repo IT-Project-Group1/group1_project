@@ -1,0 +1,26 @@
+agent_id,name,role,region,phone
+AGT-001,Demo Agent Finn,community_liaison,Erongo,+31 6 00000201
+AGT-002,Demo Agent Greta,community_liaison,Erongo,+31 6 00000202
+AGT-003,Demo Agent Hugo,logistics,Kavango East,+31 6 00000203
+AGT-004,Demo Agent Iris,field_nurse,Erongo,+31 6 00000204
+AGT-005,Demo Agent Jonas,community_liaison,Kavango East,+31 6 00000205
+AGT-006,Demo Agent Katja,field_nurse,Erongo,+31 6 00000206
+AGT-007,Demo Agent Lars,distribution_lead,Zambezi,+31 6 00000207
+AGT-008,Demo Agent Mila,distribution_lead,Khomas,+31 6 00000208
+AGT-009,Demo Agent Nico,field_nurse,Kavango East,+31 6 00000209
+AGT-010,Demo Agent Olga,distribution_lead,Otjozondjupa,+31 6 00000210
+AGT-011,Demo Agent Pieter,distribution_lead,Otjozondjupa,+31 6 00000211
+AGT-012,Demo Agent Quinn,logistics,Khomas,+31 6 00000212
+AGT-013,Demo Agent Rosa,logistics,Kavango East,+31 6 00000213
+AGT-014,Demo Agent Sven,distribution_lead,Erongo,+31 6 00000214
+AGT-015,Demo Agent Tessa,community_liaison,Erongo,+31 6 00000215
+AGT-016,Demo Agent Udo,distribution_lead,Erongo,+31 6 00000216
+AGT-017,Demo Agent Vera,distribution_lead,Erongo,+31 6 00000217
+AGT-018,Demo Agent Wim,field_nurse,Otjozondjupa,+31 6 00000218
+AGT-019,Demo Agent Xenia,community_liaison,Kavango East,+31 6 00000219
+AGT-020,Demo Agent Yara,community_liaison,Erongo,+31 6 00000220
+AGT-021,Demo Agent Zeno,logistics,Erongo,+31 6 00000221
+AGT-022,Demo Agent Anna,logistics,Erongo,+31 6 00000222
+AGT-023,Demo Agent Bram,community_liaison,Otjozondjupa,+31 6 00000223
+AGT-024,Demo Agent Clara,distribution_lead,Kavango East,+31 6 00000224
+AGT-025,Demo Agent Daan,field_nurse,Zambezi,+31 6 00000225

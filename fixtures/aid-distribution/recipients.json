@@ -1,0 +1,352 @@
+[
+  {
+    "recipient_id": "REC-001",
+    "name": "Test Recipient 01",
+    "region": "Omaheke",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000101"
+  },
+  {
+    "recipient_id": "REC-002",
+    "name": "Test Recipient 02",
+    "region": "Oshana",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000102"
+  },
+  {
+    "recipient_id": "REC-003",
+    "name": "Test Recipient 03",
+    "region": "Oshana",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000103"
+  },
+  {
+    "recipient_id": "REC-004",
+    "name": "Test Recipient 04",
+    "region": "Otjozondjupa",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000104"
+  },
+  {
+    "recipient_id": "REC-005",
+    "name": "Test Recipient 05",
+    "region": "Kavango East",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000105"
+  },
+  {
+    "recipient_id": "REC-006",
+    "name": "Test Recipient 06",
+    "region": "Kunene",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000106"
+  },
+  {
+    "recipient_id": "REC-007",
+    "name": "Test Recipient 07",
+    "region": "Erongo",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000107"
+  },
+  {
+    "recipient_id": "REC-008",
+    "name": "Test Recipient 08",
+    "region": "Otjozondjupa",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000108"
+  },
+  {
+    "recipient_id": "REC-009",
+    "name": "Test Recipient 09",
+    "region": "Erongo",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000109"
+  },
+  {
+    "recipient_id": "REC-010",
+    "name": "Test Recipient 10",
+    "region": "Kunene",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000110"
+  },
+  {
+    "recipient_id": "REC-011",
+    "name": "Test Recipient 11",
+    "region": "Khomas",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000111"
+  },
+  {
+    "recipient_id": "REC-012",
+    "name": "Test Recipient 12",
+    "region": "Oshana",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000112"
+  },
+  {
+    "recipient_id": "REC-013",
+    "name": "Test Recipient 13",
+    "region": "Omaheke",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000113"
+  },
+  {
+    "recipient_id": "REC-014",
+    "name": "Test Recipient 14",
+    "region": "Otjozondjupa",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000114"
+  },
+  {
+    "recipient_id": "REC-015",
+    "name": "Test Recipient 15",
+    "region": "Zambezi",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000115"
+  },
+  {
+    "recipient_id": "REC-016",
+    "name": "Test Recipient 16",
+    "region": "Kavango East",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000116"
+  },
+  {
+    "recipient_id": "REC-017",
+    "name": "Test Recipient 17",
+    "region": "Erongo",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000117"
+  },
+  {
+    "recipient_id": "REC-018",
+    "name": "Test Recipient 18",
+    "region": "Zambezi",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000118"
+  },
+  {
+    "recipient_id": "REC-019",
+    "name": "Test Recipient 19",
+    "region": "Kavango East",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000119"
+  },
+  {
+    "recipient_id": "REC-020",
+    "name": "Test Recipient 20",
+    "region": "Erongo",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000120"
+  },
+  {
+    "recipient_id": "REC-021",
+    "name": "Test Recipient 21",
+    "region": "Kavango East",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000121"
+  },
+  {
+    "recipient_id": "REC-022",
+    "name": "Test Recipient 22",
+    "region": "Khomas",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000122"
+  },
+  {
+    "recipient_id": "REC-023",
+    "name": "Test Recipient 23",
+    "region": "Erongo",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000123"
+  },
+  {
+    "recipient_id": "REC-024",
+    "name": "Test Recipient 24",
+    "region": "Khomas",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000124"
+  },
+  {
+    "recipient_id": "REC-025",
+    "name": "Test Recipient 25",
+    "region": "Kavango East",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000125"
+  },
+  {
+    "recipient_id": "REC-026",
+    "name": "Test Recipient 26",
+    "region": "Kunene",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000126"
+  },
+  {
+    "recipient_id": "REC-027",
+    "name": "Test Recipient 27",
+    "region": "Otjozondjupa",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000127"
+  },
+  {
+    "recipient_id": "REC-028",
+    "name": "Test Recipient 28",
+    "region": "Erongo",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000128"
+  },
+  {
+    "recipient_id": "REC-029",
+    "name": "Test Recipient 29",
+    "region": "Omaheke",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000129"
+  },
+  {
+    "recipient_id": "REC-030",
+    "name": "Test Recipient 30",
+    "region": "Erongo",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000130"
+  },
+  {
+    "recipient_id": "REC-031",
+    "name": "Test Recipient 31",
+    "region": "Kavango East",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000131"
+  },
+  {
+    "recipient_id": "REC-032",
+    "name": "Test Recipient 32",
+    "region": "Khomas",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000132"
+  },
+  {
+    "recipient_id": "REC-033",
+    "name": "Test Recipient 33",
+    "region": "Oshana",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000133"
+  },
+  {
+    "recipient_id": "REC-034",
+    "name": "Test Recipient 34",
+    "region": "Omaheke",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000134"
+  },
+  {
+    "recipient_id": "REC-035",
+    "name": "Test Recipient 35",
+    "region": "Erongo",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000135"
+  },
+  {
+    "recipient_id": "REC-036",
+    "name": "Test Recipient 36",
+    "region": "Kunene",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000136"
+  },
+  {
+    "recipient_id": "REC-037",
+    "name": "Test Recipient 37",
+    "region": "Khomas",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000137"
+  },
+  {
+    "recipient_id": "REC-038",
+    "name": "Test Recipient 38",
+    "region": "Zambezi",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000138"
+  },
+  {
+    "recipient_id": "REC-039",
+    "name": "Test Recipient 39",
+    "region": "Oshana",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000139"
+  },
+  {
+    "recipient_id": "REC-040",
+    "name": "Test Recipient 40",
+    "region": "Otjozondjupa",
+    "cash_out_channel": "bank_transfer",
+    "phone": "+31 6 00000140"
+  },
+  {
+    "recipient_id": "REC-041",
+    "name": "Test Recipient 41",
+    "region": "Khomas",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000141"
+  },
+  {
+    "recipient_id": "REC-042",
+    "name": "Test Recipient 42",
+    "region": "Omaheke",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000142"
+  },
+  {
+    "recipient_id": "REC-043",
+    "name": "Test Recipient 43",
+    "region": "Omaheke",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000143"
+  },
+  {
+    "recipient_id": "REC-044",
+    "name": "Test Recipient 44",
+    "region": "Erongo",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000144"
+  },
+  {
+    "recipient_id": "REC-045",
+    "name": "Test Recipient 45",
+    "region": "Omaheke",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000145"
+  },
+  {
+    "recipient_id": "REC-046",
+    "name": "Test Recipient 46",
+    "region": "Khomas",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000146"
+  },
+  {
+    "recipient_id": "REC-047",
+    "name": "Test Recipient 47",
+    "region": "Kavango East",
+    "cash_out_channel": "mobile_money",
+    "phone": "+31 6 00000147"
+  },
+  {
+    "recipient_id": "REC-048",
+    "name": "Test Recipient 48",
+    "region": "Khomas",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000148"
+  },
+  {
+    "recipient_id": "REC-049",
+    "name": "Test Recipient 49",
+    "region": "Khomas",
+    "cash_out_channel": "cash_pickup",
+    "phone": "+31 6 00000149"
+  },
+  {
+    "recipient_id": "REC-050",
+    "name": "Test Recipient 50",
+    "region": "Zambezi",
+    "cash_out_channel": "voucher",
+    "phone": "+31 6 00000150"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "ngo_id": "NGO-001",
+    "name": "Test NGO Aurora Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.01@example.org",
+    "iban": "NL00TEST0000000101"
+  },
+  {
+    "ngo_id": "NGO-002",
+    "name": "Test NGO Baobab Relief",
+    "country": "Zambia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.02@example.org",
+    "iban": "NL00TEST0000000102"
+  },
+  {
+    "ngo_id": "NGO-003",
+    "name": "Test NGO Cedar Relief",
+    "country": "Zambia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.03@example.org",
+    "iban": "NL00TEST0000000103"
+  },
+  {
+    "ngo_id": "NGO-004",
+    "name": "Test NGO Dune Relief",
+    "country": "Malawi",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.04@example.org",
+    "iban": "NL00TEST0000000104"
+  },
+  {
+    "ngo_id": "NGO-005",
+    "name": "Test NGO Ember Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.05@example.org",
+    "iban": "NL00TEST0000000105"
+  },
+  {
+    "ngo_id": "NGO-006",
+    "name": "Test NGO Fjord Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.06@example.org",
+    "iban": "NL00TEST0000000106"
+  },
+  {
+    "ngo_id": "NGO-007",
+    "name": "Test NGO Grove Relief",
+    "country": "Namibia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.07@example.org",
+    "iban": "NL00TEST0000000107"
+  },
+  {
+    "ngo_id": "NGO-008",
+    "name": "Test NGO Harbor Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.08@example.org",
+    "iban": "NL00TEST0000000108"
+  },
+  {
+    "ngo_id": "NGO-009",
+    "name": "Test NGO Inlet Relief",
+    "country": "Zambia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.09@example.org",
+    "iban": "NL00TEST0000000109"
+  },
+  {
+    "ngo_id": "NGO-010",
+    "name": "Test NGO Juniper Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.10@example.org",
+    "iban": "NL00TEST0000000110"
+  },
+  {
+    "ngo_id": "NGO-011",
+    "name": "Test NGO Karoo Relief",
+    "country": "Malawi",
+    "kyb_status": "submitted",
+    "contact_email": "test.ngo.11@example.org",
+    "iban": "NL00TEST0000000111"
+  },
+  {
+    "ngo_id": "NGO-012",
+    "name": "Test NGO Lagoon Relief",
+    "country": "Namibia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.12@example.org",
+    "iban": "NL00TEST0000000112"
+  },
+  {
+    "ngo_id": "NGO-013",
+    "name": "Test NGO Mesa Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.13@example.org",
+    "iban": "NL00TEST0000000113"
+  },
+  {
+    "ngo_id": "NGO-014",
+    "name": "Test NGO Nimbus Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.14@example.org",
+    "iban": "NL00TEST0000000114"
+  },
+  {
+    "ngo_id": "NGO-015",
+    "name": "Test NGO Oasis Relief",
+    "country": "Namibia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.15@example.org",
+    "iban": "NL00TEST0000000115"
+  },
+  {
+    "ngo_id": "NGO-016",
+    "name": "Test NGO Prairie Relief",
+    "country": "Namibia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.16@example.org",
+    "iban": "NL00TEST0000000116"
+  },
+  {
+    "ngo_id": "NGO-017",
+    "name": "Test NGO Quarry Relief",
+    "country": "Malawi",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.17@example.org",
+    "iban": "NL00TEST0000000117"
+  },
+  {
+    "ngo_id": "NGO-018",
+    "name": "Test NGO Reef Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.18@example.org",
+    "iban": "NL00TEST0000000118"
+  },
+  {
+    "ngo_id": "NGO-019",
+    "name": "Test NGO Savanna Relief",
+    "country": "Malawi",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.19@example.org",
+    "iban": "NL00TEST0000000119"
+  },
+  {
+    "ngo_id": "NGO-020",
+    "name": "Test NGO Tundra Relief",
+    "country": "Namibia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.20@example.org",
+    "iban": "NL00TEST0000000120"
+  },
+  {
+    "ngo_id": "NGO-021",
+    "name": "Test NGO Umber Relief",
+    "country": "Zambia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.21@example.org",
+    "iban": "NL00TEST0000000121"
+  },
+  {
+    "ngo_id": "NGO-022",
+    "name": "Test NGO Vale Relief",
+    "country": "Namibia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.22@example.org",
+    "iban": "NL00TEST0000000122"
+  },
+  {
+    "ngo_id": "NGO-023",
+    "name": "Test NGO Willow Relief",
+    "country": "Malawi",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.23@example.org",
+    "iban": "NL00TEST0000000123"
+  },
+  {
+    "ngo_id": "NGO-024",
+    "name": "Test NGO Xylem Relief",
+    "country": "Zambia",
+    "kyb_status": "approved",
+    "contact_email": "test.ngo.24@example.org",
+    "iban": "NL00TEST0000000124"
+  },
+  {
+    "ngo_id": "NGO-025",
+    "name": "Test NGO Yonder Relief",
+    "country": "Namibia",
+    "kyb_status": "in_review",
+    "contact_email": "test.ngo.25@example.org",
+    "iban": "NL00TEST0000000125"
+  }
+]

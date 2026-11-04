@@ -1,0 +1,272 @@
+[
+  {
+    "batch_id": "BAT-0002",
+    "ngo_id": "NGO-014",
+    "planned_date": "2026-10-06",
+    "num_payouts": 12,
+    "total_eur": 324.09,
+    "cash_out_channel": "bank_transfer",
+    "status": "in_progress"
+  },
+  {
+    "batch_id": "BAT-0006",
+    "ngo_id": "NGO-003",
+    "planned_date": "2026-10-11",
+    "num_payouts": 40,
+    "total_eur": 1214.77,
+    "cash_out_channel": "mobile_money",
+    "status": "failed"
+  },
+  {
+    "batch_id": "BAT-0025",
+    "ngo_id": "NGO-002",
+    "planned_date": "2026-11-02",
+    "num_payouts": 16,
+    "total_eur": 281.2,
+    "cash_out_channel": "mobile_money",
+    "status": "reconciling"
+  },
+  {
+    "batch_id": "BAT-0011",
+    "ngo_id": "NGO-007",
+    "planned_date": "2026-11-04",
+    "num_payouts": 38,
+    "total_eur": 1002.73,
+    "cash_out_channel": "voucher",
+    "status": "scheduled"
+  },
+  {
+    "batch_id": "BAT-0019",
+    "ngo_id": "NGO-002",
+    "planned_date": "2026-11-04",
+    "num_payouts": 38,
+    "total_eur": 751.13,
+    "cash_out_channel": "voucher",
+    "status": "scheduled"
+  },
+  {
+    "batch_id": "BAT-0016",
+    "ngo_id": "NGO-007",
+    "planned_date": "2026-11-05",
+    "num_payouts": 5,
+    "total_eur": 218.21,
+    "cash_out_channel": "bank_transfer",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0010",
+    "ngo_id": "NGO-004",
+    "planned_date": "2026-11-15",
+    "num_payouts": 46,
+    "total_eur": 1675.02,
+    "cash_out_channel": "bank_transfer",
+    "status": "in_progress"
+  },
+  {
+    "batch_id": "BAT-0004",
+    "ngo_id": "NGO-017",
+    "planned_date": "2026-11-19",
+    "num_payouts": 5,
+    "total_eur": 151.82,
+    "cash_out_channel": "mobile_money",
+    "status": "planned"
+  },
+  {
+    "batch_id": "BAT-0029",
+    "ngo_id": "NGO-004",
+    "planned_date": "2026-11-23",
+    "num_payouts": 16,
+    "total_eur": 318.93,
+    "cash_out_channel": "bank_transfer",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0021",
+    "ngo_id": "NGO-014",
+    "planned_date": "2026-11-27",
+    "num_payouts": 36,
+    "total_eur": 1253.98,
+    "cash_out_channel": "mobile_money",
+    "status": "failed"
+  },
+  {
+    "batch_id": "BAT-0023",
+    "ngo_id": "NGO-015",
+    "planned_date": "2026-12-02",
+    "num_payouts": 38,
+    "total_eur": 640.65,
+    "cash_out_channel": "bank_transfer",
+    "status": "in_progress"
+  },
+  {
+    "batch_id": "BAT-0007",
+    "ngo_id": "NGO-013",
+    "planned_date": "2026-12-07",
+    "num_payouts": 36,
+    "total_eur": 796.34,
+    "cash_out_channel": "mobile_money",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0001",
+    "ngo_id": "NGO-002",
+    "planned_date": "2026-12-10",
+    "num_payouts": 40,
+    "total_eur": 686.5,
+    "cash_out_channel": "voucher",
+    "status": "failed"
+  },
+  {
+    "batch_id": "BAT-0024",
+    "ngo_id": "NGO-011",
+    "planned_date": "2026-12-13",
+    "num_payouts": 5,
+    "total_eur": 145.57,
+    "cash_out_channel": "mobile_money",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0027",
+    "ngo_id": "NGO-002",
+    "planned_date": "2026-12-21",
+    "num_payouts": 36,
+    "total_eur": 1036.37,
+    "cash_out_channel": "voucher",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0008",
+    "ngo_id": "NGO-005",
+    "planned_date": "2026-12-25",
+    "num_payouts": 10,
+    "total_eur": 197.55,
+    "cash_out_channel": "cash_pickup",
+    "status": "scheduled"
+  },
+  {
+    "batch_id": "BAT-0022",
+    "ngo_id": "NGO-008",
+    "planned_date": "2026-12-25",
+    "num_payouts": 13,
+    "total_eur": 512.5,
+    "cash_out_channel": "voucher",
+    "status": "in_progress"
+  },
+  {
+    "batch_id": "BAT-0014",
+    "ngo_id": "NGO-020",
+    "planned_date": "2026-12-26",
+    "num_payouts": 6,
+    "total_eur": 54.43,
+    "cash_out_channel": "voucher",
+    "status": "reconciling"
+  },
+  {
+    "batch_id": "BAT-0005",
+    "ngo_id": "NGO-020",
+    "planned_date": "2026-12-27",
+    "num_payouts": 47,
+    "total_eur": 1778.31,
+    "cash_out_channel": "mobile_money",
+    "status": "planned"
+  },
+  {
+    "batch_id": "BAT-0017",
+    "ngo_id": "NGO-006",
+    "planned_date": "2026-12-27",
+    "num_payouts": 23,
+    "total_eur": 340.55,
+    "cash_out_channel": "mobile_money",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0003",
+    "ngo_id": "NGO-012",
+    "planned_date": "2026-12-29",
+    "num_payouts": 41,
+    "total_eur": 368.47,
+    "cash_out_channel": "bank_transfer",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0028",
+    "ngo_id": "NGO-022",
+    "planned_date": "2027-01-11",
+    "num_payouts": 31,
+    "total_eur": 1269.66,
+    "cash_out_channel": "bank_transfer",
+    "status": "planned"
+  },
+  {
+    "batch_id": "BAT-0013",
+    "ngo_id": "NGO-025",
+    "planned_date": "2027-01-13",
+    "num_payouts": 22,
+    "total_eur": 289.59,
+    "cash_out_channel": "bank_transfer",
+    "status": "in_progress"
+  },
+  {
+    "batch_id": "BAT-0015",
+    "ngo_id": "NGO-007",
+    "planned_date": "2027-01-16",
+    "num_payouts": 45,
+    "total_eur": 1916.0,
+    "cash_out_channel": "voucher",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0030",
+    "ngo_id": "NGO-001",
+    "planned_date": "2027-01-16",
+    "num_payouts": 45,
+    "total_eur": 843.49,
+    "cash_out_channel": "mobile_money",
+    "status": "planned"
+  },
+  {
+    "batch_id": "BAT-0026",
+    "ngo_id": "NGO-001",
+    "planned_date": "2027-01-18",
+    "num_payouts": 28,
+    "total_eur": 832.14,
+    "cash_out_channel": "cash_pickup",
+    "status": "scheduled"
+  },
+  {
+    "batch_id": "BAT-0009",
+    "ngo_id": "NGO-003",
+    "planned_date": "2027-01-20",
+    "num_payouts": 19,
+    "total_eur": 154.82,
+    "cash_out_channel": "cash_pickup",
+    "status": "reconciling"
+  },
+  {
+    "batch_id": "BAT-0018",
+    "ngo_id": "NGO-020",
+    "planned_date": "2027-01-30",
+    "num_payouts": 34,
+    "total_eur": 823.85,
+    "cash_out_channel": "voucher",
+    "status": "completed"
+  },
+  {
+    "batch_id": "BAT-0020",
+    "ngo_id": "NGO-023",
+    "planned_date": "2027-01-30",
+    "num_payouts": 36,
+    "total_eur": 1352.22,
+    "cash_out_channel": "cash_pickup",
+    "status": "scheduled"
+  },
+  {
+    "batch_id": "BAT-0012",
+    "ngo_id": "NGO-018",
+    "planned_date": "2027-01-31",
+    "num_payouts": 10,
+    "total_eur": 173.44,
+    "cash_out_channel": "bank_transfer",
+    "status": "scheduled"
+  }
+]

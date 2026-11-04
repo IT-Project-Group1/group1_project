@@ -1,0 +1,51 @@
+recipient_id,name,region,cash_out_channel,phone
+REC-001,Test Recipient 01,Omaheke,cash_pickup,+31 6 00000101
+REC-002,Test Recipient 02,Oshana,bank_transfer,+31 6 00000102
+REC-003,Test Recipient 03,Oshana,voucher,+31 6 00000103
+REC-004,Test Recipient 04,Otjozondjupa,cash_pickup,+31 6 00000104
+REC-005,Test Recipient 05,Kavango East,voucher,+31 6 00000105
+REC-006,Test Recipient 06,Kunene,cash_pickup,+31 6 00000106
+REC-007,Test Recipient 07,Erongo,mobile_money,+31 6 00000107
+REC-008,Test Recipient 08,Otjozondjupa,voucher,+31 6 00000108
+REC-009,Test Recipient 09,Erongo,voucher,+31 6 00000109
+REC-010,Test Recipient 10,Kunene,cash_pickup,+31 6 00000110
+REC-011,Test Recipient 11,Khomas,bank_transfer,+31 6 00000111
+REC-012,Test Recipient 12,Oshana,cash_pickup,+31 6 00000112
+REC-013,Test Recipient 13,Omaheke,bank_transfer,+31 6 00000113
+REC-014,Test Recipient 14,Otjozondjupa,cash_pickup,+31 6 00000114
+REC-015,Test Recipient 15,Zambezi,cash_pickup,+31 6 00000115
+REC-016,Test Recipient 16,Kavango East,mobile_money,+31 6 00000116
+REC-017,Test Recipient 17,Erongo,bank_transfer,+31 6 00000117
+REC-018,Test Recipient 18,Zambezi,mobile_money,+31 6 00000118
+REC-019,Test Recipient 19,Kavango East,bank_transfer,+31 6 00000119
+REC-020,Test Recipient 20,Erongo,mobile_money,+31 6 00000120
+REC-021,Test Recipient 21,Kavango East,bank_transfer,+31 6 00000121
+REC-022,Test Recipient 22,Khomas,voucher,+31 6 00000122
+REC-023,Test Recipient 23,Erongo,bank_transfer,+31 6 00000123
+REC-024,Test Recipient 24,Khomas,mobile_money,+31 6 00000124
+REC-025,Test Recipient 25,Kavango East,mobile_money,+31 6 00000125
+REC-026,Test Recipient 26,Kunene,voucher,+31 6 00000126
+REC-027,Test Recipient 27,Otjozondjupa,mobile_money,+31 6 00000127
+REC-028,Test Recipient 28,Erongo,bank_transfer,+31 6 00000128
+REC-029,Test Recipient 29,Omaheke,mobile_money,+31 6 00000129
+REC-030,Test Recipient 30,Erongo,voucher,+31 6 00000130
+REC-031,Test Recipient 31,Kavango East,voucher,+31 6 00000131
+REC-032,Test Recipient 32,Khomas,voucher,+31 6 00000132
+REC-033,Test Recipient 33,Oshana,voucher,+31 6 00000133
+REC-034,Test Recipient 34,Omaheke,mobile_money,+31 6 00000134
+REC-035,Test Recipient 35,Erongo,bank_transfer,+31 6 00000135
+REC-036,Test Recipient 36,Kunene,voucher,+31 6 00000136
+REC-037,Test Recipient 37,Khomas,mobile_money,+31 6 00000137
+REC-038,Test Recipient 38,Zambezi,cash_pickup,+31 6 00000138
+REC-039,Test Recipient 39,Oshana,voucher,+31 6 00000139
+REC-040,Test Recipient 40,Otjozondjupa,bank_transfer,+31 6 00000140
+REC-041,Test Recipient 41,Khomas,voucher,+31 6 00000141
+REC-042,Test Recipient 42,Omaheke,voucher,+31 6 00000142
+REC-043,Test Recipient 43,Omaheke,mobile_money,+31 6 00000143
+REC-044,Test Recipient 44,Erongo,voucher,+31 6 00000144
+REC-045,Test Recipient 45,Omaheke,mobile_money,+31 6 00000145
+REC-046,Test Recipient 46,Khomas,voucher,+31 6 00000146
+REC-047,Test Recipient 47,Kavango East,mobile_money,+31 6 00000147
+REC-048,Test Recipient 48,Khomas,cash_pickup,+31 6 00000148
+REC-049,Test Recipient 49,Khomas,cash_pickup,+31 6 00000149
+REC-050,Test Recipient 50,Zambezi,voucher,+31 6 00000150

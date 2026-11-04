@@ -1,0 +1,81 @@
+{
+  "Common": {
+    "home": "OpenCharities demo startpagina",
+    "footer": "Startproject voor de cursus. Alleen testmodus, alleen nepdata.",
+    "back": "Terug naar voorbeelden",
+    "testModeOnly": "Alleen testmodus"
+  },
+  "Home": {
+    "eyebrow": "Universiteit Innsbruck",
+    "title": "Bouw op OpenCharities",
+    "lead": "Dit startproject geeft je groep de OpenCharities-look, een getypeerde client voor de sandbox-API en kleine werkende voorbeelden om van te kopiëren.",
+    "examplesTitle": "Voorbeelden",
+    "componentsTitle": "Componenten in huisstijl",
+    "open": "Open voorbeeld",
+    "buttonPrimary": "Primaire knop",
+    "buttonSecondary": "Secundaire knop",
+    "inputLabel": "Naam van je groep",
+    "inputHint": "Invoervelden hebben altijd een zichtbaar label.",
+    "badgeNeutral": "Neutraal",
+    "badgeSuccess": "Geverifieerd",
+    "badgeWarning": "In afwachting",
+    "badgeRisk": "Risico",
+    "cardText": "Kaarten hebben een omlijning met een verschoven schaduw. Eén schaduw per cluster."
+  },
+  "Examples": {
+    "api": { "title": "Sandbox-API", "text": "Roep de nepdata-API aan via een serverroute en zie het echte verzoek en antwoord." },
+    "ngos": { "title": "NGO-overzicht (provider-naad)", "text": "Eén feature, twee databronnen: fixtures of de API, achter één interface." },
+    "stripe": { "title": "Stripe testafrekening", "text": "Een Checkout Session alleen voor betalingen, in testmodus." },
+    "privy": { "title": "Privy-wallet (Sepolia)", "text": "Optionele ingebouwde wallet op een testnetwerk. Uit totdat je een app-id instelt." },
+    "firebase": { "title": "Firebase-emulators", "text": "Auth en Firestore op je eigen machine. Er blijft niets bewaard." }
+  },
+  "Api": {
+    "title": "Sandbox-API",
+    "lead": "Je browser roept een route in deze app aan. Die route voegt op de server je groepssleutel toe en roept de sandbox-API aan. Hieronder zie je wat er echt over de lijn ging (de sleutel is verborgen).",
+    "endpoint": "Endpoint",
+    "send": "Verstuur verzoek",
+    "sending": "Bezig met versturen",
+    "request": "Verzoek",
+    "response": "Antwoord",
+    "simulatedNote": "Schrijfacties (POST) zijn gesimuleerd: er wordt niets opgeslagen.",
+    "noKey": "Geen groepssleutel ingesteld. Voeg OC_GROUP_KEY toe aan .env.local (health werkt zonder)."
+  },
+  "Ngos": {
+    "title": "NGO-overzicht",
+    "lead": "De pagina vraagt een provider om NGO's. Ze weet niet of die uit fixtures of de API komen.",
+    "source": "Databron",
+    "country": "Land",
+    "error": "NGO's laden uit de API is mislukt: {message}"
+  },
+  "Stripe": {
+    "title": "Stripe testafrekening",
+    "lead": "Maakt een Checkout Session in testmodus. Gebruik testkaart 4242 4242 4242 4242 met een willekeurige toekomstige datum en cvc. Er gaat geen echt geld heen.",
+    "amount": "Bedrag (EUR)",
+    "pay": "Naar testafrekening",
+    "paying": "Afrekening openen",
+    "successTitle": "Testbetaling voltooid",
+    "successText": "Stripe stuurde je hierheen terug. Dit was een betaling in testmodus.",
+    "cancelTitle": "Afrekening geannuleerd",
+    "cancelText": "Je hebt de afrekening verlaten. Er is niets afgeschreven."
+  },
+  "Privy": {
+    "title": "Privy-wallet op Sepolia",
+    "lead": "Alleen testnetwerk. Privy vervangt hier een wallet van een gelicentieerde bewaarder, die we niet op een testnetwerk kunnen aanbieden.",
+    "disabled": "Dit voorbeeld staat uit. Stel NEXT_PUBLIC_PRIVY_APP_ID in .env.local in om het aan te zetten.",
+    "login": "Inloggen",
+    "logout": "Uitloggen",
+    "address": "Walletadres",
+    "balance": "Saldo (Sepolia ETH)",
+    "creating": "Je wallet wordt aangemaakt",
+    "faucet": "Test-ETH heeft geen waarde. Haal wat bij een Sepolia-faucet."
+  },
+  "Firebase": {
+    "title": "Firebase-emulators",
+    "lead": "Start de emulators met npm run emulators en gebruik daarna de knoppen. Project demo-oc-innsbruck heeft geen cloud-backend.",
+    "signIn": "Anoniem inloggen",
+    "write": "Notitie schrijven",
+    "read": "Notities lezen",
+    "status": "Status",
+    "notes": "Notities"
+  }
+}
