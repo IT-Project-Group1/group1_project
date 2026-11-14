@@ -20,14 +20,32 @@
     "badgeSuccess": "Geverifieerd",
     "badgeWarning": "In afwachting",
     "badgeRisk": "Risico",
-    "cardText": "Kaarten hebben een omlijning met een verschoven schaduw. Eén schaduw per cluster."
+    "cardText": "Kaarten hebben een omlijning met een verschoven schaduw. Eén schaduw per cluster.",
+    "givingTitle": "Geven met medewerkers",
+    "givingText": "Begin met de universitaire ronde, voorbeeldprojecten en conceptregels.",
+    "givingOpen": "Bekijk de geefronde"
   },
   "Examples": {
-    "api": { "title": "Sandbox-API", "text": "Roep de nepdata-API aan via een serverroute en zie het echte verzoek en antwoord." },
-    "ngos": { "title": "NGO-overzicht (provider-naad)", "text": "Eén feature, twee databronnen: fixtures of de API, achter één interface." },
-    "stripe": { "title": "Stripe testafrekening", "text": "Een Checkout Session alleen voor betalingen, in testmodus." },
-    "privy": { "title": "Privy-wallet (Sepolia)", "text": "Optionele ingebouwde wallet op een testnetwerk. Uit totdat je een app-id instelt." },
-    "firebase": { "title": "Firebase-emulators", "text": "Auth en Firestore op je eigen machine. Er blijft niets bewaard." }
+    "api": {
+      "title": "Sandbox-API",
+      "text": "Roep de nepdata-API aan via een serverroute en zie het echte verzoek en antwoord."
+    },
+    "ngos": {
+      "title": "NGO-overzicht (provider-naad)",
+      "text": "Eén feature, twee databronnen: fixtures of de API, achter één interface."
+    },
+    "stripe": {
+      "title": "Stripe testafrekening",
+      "text": "Een Checkout Session alleen voor betalingen, in testmodus."
+    },
+    "privy": {
+      "title": "Privy-wallet (Sepolia)",
+      "text": "Optionele ingebouwde wallet op een testnetwerk. Uit totdat je een app-id instelt."
+    },
+    "firebase": {
+      "title": "Firebase-emulators",
+      "text": "Auth en Firestore op je eigen machine. Er blijft niets bewaard."
+    }
   },
   "Api": {
     "title": "Sandbox-API",
@@ -77,5 +95,87 @@
     "read": "Notities lezen",
     "status": "Status",
     "notes": "Notities"
+  },
+  "Giving": {
+    "eyebrow": "Universiteit Innsbruck · OpenCharities",
+    "title": "Jouw stem. Onze steun.",
+    "lead": "Ontdek projecten en geef richting aan een universitaire geefronde met €100.000 aan gesimuleerde financiering.",
+    "simulated": "Alleen gesimuleerde middelen",
+    "draft": "Conceptregels · teamcontrole nodig",
+    "progress": "Eerste versie: voorstellen indienen, stemmen en resultaten publiceren zijn nog niet beschikbaar.",
+    "demoTitle": "Universitaire demoronde",
+    "budget": "Gesimuleerde financiering",
+    "funding": "Er wordt geen echt geld verplaatst. OpenCharities bewaart in dit prototype geen geld.",
+    "voters": "Gegenereerde stemmers",
+    "voterRange": "Demo-identiteiten: {first} tot {last}.",
+    "proposals": "Gegenereerde voorstellen",
+    "seedNote": "Fictieve projecten voor de cursusdemonstratie.",
+    "rulesTitle": "Zo zal deze ronde werken",
+    "review": "Voorgestelde regels en eerste conceptteksten ter beoordeling door het team. Ze beschrijven geplande, nog niet voltooide functies.",
+    "rules": {
+      "proposing": {
+        "title": "Wie stelt projecten voor?",
+        "text": "Deelnemers mogen voor het stemmen een project indienen. De organisator controleert de voorwaarden voor plaatsing op de stemlijst."
+      },
+      "eligibility": {
+        "title": "Wie stemt?",
+        "text": "De demo gebruikt 20 gegenereerde stemidentiteiten. Iedere bevoegde stemmer dient per ronde één definitief stembiljet in."
+      },
+      "ballot": {
+        "title": "Hoe stemmen tellen",
+        "text": "Voorstel: kwadratisch stemmen met 100 punten per stemmer. Een project n stemmen geven kost n × n punten. Een stembiljet mag maximaal 100 punten besteden."
+      },
+      "privacy": {
+        "title": "Privacy van het stembiljet",
+        "text": "Voorgesteld geheim stembiljet: openbare resultaten tonen projecttotalen, nooit de koppeling tussen een stemmer en diens keuzes. De demo bevat geen echte studentgegevens."
+      },
+      "allocation": {
+        "title": "Hoe financiering wordt verdeeld",
+        "text": "Verdeel na sluiting de gesimuleerde €100.000 naar verhouding van de projectstemmen. Rond af naar beneden op centen en verdeel resterende centen volgens de grootste rest, bij gelijke stand op project-ID. Zonder stemmen is er geen toewijzing."
+      },
+      "participation": {
+        "title": "Hoe we deelname stimuleren",
+        "text": "Gebruik korte projectbeschrijvingen en een eenvoudig stembiljet. Test deze met studenten die toestemming geven en leg vast wat hun feedback verandert."
+      }
+    },
+    "proposalsTitle": "Ontdek de voorbeeldprojecten",
+    "generated": "Gegenereerd project",
+    "projects": {
+      "scholarships": {
+        "title": "Studietoelagen",
+        "text": "Help fictieve studenten met noodzakelijke studiekosten."
+      },
+      "meals": {
+        "title": "Maaltijdondersteuning op de campus",
+        "text": "Verken een fictief programma voor betaalbare studentenmaaltijden."
+      },
+      "accessibility": {
+        "title": "Toegankelijke campusruimtes",
+        "text": "Steun een fictief project voor beter toegankelijke gedeelde ruimtes."
+      },
+      "wellbeing": {
+        "title": "Studentenwelzijn",
+        "text": "Verken fictieve activiteiten voor onderlinge steun en welzijn."
+      },
+      "learning": {
+        "title": "Gedeelde leermiddelen",
+        "text": "Steun een fictieve verzameling herbruikbare studiematerialen."
+      }
+    },
+    "roundsTitle": "Beschikbare rondes",
+    "source": "Catalogusbron: {source}",
+    "sources": {
+      "fixture": "lokale voorbeelddata",
+      "api": "sandbox-API"
+    },
+    "statuses": {
+      "upcoming": "Binnenkort",
+      "open": "Open",
+      "closed": "Gesloten"
+    },
+    "roundBudget": "Gesimuleerd budget: {amount}",
+    "catalogueNote": "Alleen-lezen catalogus. Sandboxrondes staan los van de universitaire demo; API-schrijfacties slaan wijzigingen niet op.",
+    "loadError": "De sandboxcatalogus kon niet worden geladen. De gegenereerde universitaire demo hierboven blijft beschikbaar. Controleer de serverconfiguratie of probeer het later opnieuw.",
+    "empty": "Er zijn geen rondes beschikbaar voor deze bron."
   }
 }

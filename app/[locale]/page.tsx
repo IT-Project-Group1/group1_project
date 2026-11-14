@@ -19,6 +19,14 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       </section>
 
       <section className="grid gap-4">
+        <Card accent="mint" className="grid gap-3">
+          <h2>{t("givingTitle")}</h2>
+          <p className="m-0">{t("givingText")}</p>
+          <div><Link href="/giving" className={buttonClassName}>{t("givingOpen")}</Link></div>
+        </Card>
+      </section>
+
+      <section className="grid gap-4">
         <h2>{t("examplesTitle")}</h2>
         <div className="grid gap-6 sm:grid-cols-2">
           {EXAMPLES.map((key) => (

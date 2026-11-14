@@ -1,0 +1,115 @@
+{
+  "voters": [
+    {
+      "id": "VOTER-001"
+    },
+    {
+      "id": "VOTER-002"
+    },
+    {
+      "id": "VOTER-003"
+    },
+    {
+      "id": "VOTER-004"
+    },
+    {
+      "id": "VOTER-005"
+    },
+    {
+      "id": "VOTER-006"
+    },
+    {
+      "id": "VOTER-007"
+    },
+    {
+      "id": "VOTER-008"
+    },
+    {
+      "id": "VOTER-009"
+    },
+    {
+      "id": "VOTER-010"
+    },
+    {
+      "id": "VOTER-011"
+    },
+    {
+      "id": "VOTER-012"
+    },
+    {
+      "id": "VOTER-013"
+    },
+    {
+      "id": "VOTER-014"
+    },
+    {
+      "id": "VOTER-015"
+    },
+    {
+      "id": "VOTER-016"
+    },
+    {
+      "id": "VOTER-017"
+    },
+    {
+      "id": "VOTER-018"
+    },
+    {
+      "id": "VOTER-019"
+    },
+    {
+      "id": "VOTER-020"
+    }
+  ],
+  "proposals": [
+    {
+      "id": "PROPOSAL-001",
+      "ngoId": "NGO-001",
+      "copyKey": "scholarships",
+      "proposerId": "VOTER-001"
+    },
+    {
+      "id": "PROPOSAL-002",
+      "ngoId": "NGO-002",
+      "copyKey": "meals",
+      "proposerId": "VOTER-002"
+    },
+    {
+      "id": "PROPOSAL-003",
+      "ngoId": "NGO-003",
+      "copyKey": "accessibility",
+      "proposerId": "VOTER-003"
+    },
+    {
+      "id": "PROPOSAL-004",
+      "ngoId": "NGO-004",
+      "copyKey": "wellbeing",
+      "proposerId": "VOTER-004"
+    },
+    {
+      "id": "PROPOSAL-005",
+      "ngoId": "NGO-005",
+      "copyKey": "learning",
+      "proposerId": "VOTER-005"
+    }
+  ],
+  "round": {
+    "id": "DEMO-ROUND-001",
+    "companyId": "DEMO-UNIVERSITY",
+    "title": "Demo university giving round",
+    "status": "upcoming",
+    "votingMethod": "quadratic",
+    "pointsPerEmployee": 100,
+    "shortlist": [
+      "NGO-001",
+      "NGO-002",
+      "NGO-003",
+      "NGO-004",
+      "NGO-005"
+    ],
+    "budgetEur": 100000,
+    "opensAt": "2026-12-03",
+    "closesAt": "2027-01-14",
+    "ballotsCast": 0
+  }
+}

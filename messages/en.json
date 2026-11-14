@@ -20,14 +20,32 @@
     "badgeSuccess": "Verified",
     "badgeWarning": "Pending",
     "badgeRisk": "At risk",
-    "cardText": "Cards are outlined with an offset shadow. One shadow per cluster."
+    "cardText": "Cards are outlined with an offset shadow. One shadow per cluster.",
+    "givingTitle": "Employee-driven giving",
+    "givingText": "Start with the university round, sample projects and draft rules.",
+    "givingOpen": "Explore the giving round"
   },
   "Examples": {
-    "api": { "title": "Sandbox API", "text": "Call the fake-data API through a server route and see the real request and response." },
-    "ngos": { "title": "NGO directory (provider seam)", "text": "One feature, two data sources: fixtures or the API, behind one interface." },
-    "stripe": { "title": "Stripe test checkout", "text": "A payments-only Checkout Session in test mode." },
-    "privy": { "title": "Privy wallet (Sepolia)", "text": "Optional embedded wallet on a test network. Off until you set an app id." },
-    "firebase": { "title": "Firebase emulators", "text": "Auth and Firestore on your own machine. Nothing persists." }
+    "api": {
+      "title": "Sandbox API",
+      "text": "Call the fake-data API through a server route and see the real request and response."
+    },
+    "ngos": {
+      "title": "NGO directory (provider seam)",
+      "text": "One feature, two data sources: fixtures or the API, behind one interface."
+    },
+    "stripe": {
+      "title": "Stripe test checkout",
+      "text": "A payments-only Checkout Session in test mode."
+    },
+    "privy": {
+      "title": "Privy wallet (Sepolia)",
+      "text": "Optional embedded wallet on a test network. Off until you set an app id."
+    },
+    "firebase": {
+      "title": "Firebase emulators",
+      "text": "Auth and Firestore on your own machine. Nothing persists."
+    }
   },
   "Api": {
     "title": "Sandbox API",
@@ -77,5 +95,87 @@
     "read": "Read notes",
     "status": "Status",
     "notes": "Notes"
+  },
+  "Giving": {
+    "eyebrow": "University of Innsbruck · OpenCharities",
+    "title": "Your voice. Our giving.",
+    "lead": "Explore projects and help shape a university giving round with €100,000 in simulated funding.",
+    "simulated": "Simulated funds only",
+    "draft": "Draft rules · team review needed",
+    "progress": "Foundation preview: submitting proposals, voting and publishing results are not available yet.",
+    "demoTitle": "University demo round",
+    "budget": "Simulated funding",
+    "funding": "No real money moves. OpenCharities does not hold funds in this prototype.",
+    "voters": "Generated voters",
+    "voterRange": "Demo identities: {first} to {last}.",
+    "proposals": "Generated proposals",
+    "seedNote": "Fictional projects for the course demonstration.",
+    "rulesTitle": "How this round will work",
+    "review": "Proposed rules and first-pass copy for team review. These describe planned behaviour, not completed functionality.",
+    "rules": {
+      "proposing": {
+        "title": "Who proposes?",
+        "text": "Eligible participants may submit a project before voting begins. The organiser checks eligibility before shortlisting it."
+      },
+      "eligibility": {
+        "title": "Who votes?",
+        "text": "The demo uses 20 generated voter identities. Each eligible voter submits one final ballot per round."
+      },
+      "ballot": {
+        "title": "How votes count",
+        "text": "Proposed method: quadratic voting with 100 points per voter. Giving a project n votes costs n × n points. A ballot cannot spend more than 100 points."
+      },
+      "privacy": {
+        "title": "Ballot privacy",
+        "text": "Proposed secret ballot: public results show project totals, never a link between a voter and their choices. No real student identifiers belong in the demo."
+      },
+      "allocation": {
+        "title": "How funding is allocated",
+        "text": "After closure, split the simulated €100,000 in proportion to project vote totals. Round down to cents and distribute remaining cents by largest remainder, breaking ties by project ID. With no votes, publish no allocation."
+      },
+      "participation": {
+        "title": "How we encourage participation",
+        "text": "Use short project descriptions and a simple ballot. Test these with consenting students and record what their feedback changes."
+      }
+    },
+    "proposalsTitle": "Meet the sample projects",
+    "generated": "Generated project",
+    "projects": {
+      "scholarships": {
+        "title": "Student support grants",
+        "text": "Help fictional students cover essential study costs."
+      },
+      "meals": {
+        "title": "Campus meal support",
+        "text": "Explore a fictional programme for affordable student meals."
+      },
+      "accessibility": {
+        "title": "Accessible campus spaces",
+        "text": "Support a fictional project improving access to shared spaces."
+      },
+      "wellbeing": {
+        "title": "Student wellbeing",
+        "text": "Explore fictional peer-support and wellbeing activities."
+      },
+      "learning": {
+        "title": "Shared learning resources",
+        "text": "Support a fictional pool of reusable study materials."
+      }
+    },
+    "roundsTitle": "Available rounds",
+    "source": "Catalogue source: {source}",
+    "sources": {
+      "fixture": "offline fixtures",
+      "api": "sandbox API"
+    },
+    "statuses": {
+      "upcoming": "Upcoming",
+      "open": "Open",
+      "closed": "Closed"
+    },
+    "roundBudget": "Simulated budget: {amount}",
+    "catalogueNote": "Read-only catalogue. Sandbox rounds are separate from the university demo; API writes do not save changes.",
+    "loadError": "The sandbox catalogue could not be loaded. The generated university demo above is still available. Check the server configuration or try again later.",
+    "empty": "No rounds are available for this source."
   }
 }
