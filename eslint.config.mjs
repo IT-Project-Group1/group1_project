@@ -9,7 +9,7 @@ import nextPlugin from "@next/eslint-plugin-next";
 
 export default tseslint.config(
   {
-    ignores: [".next/**", "coverage/**", "node_modules/**", "**/*.tsbuildinfo", "next-env.d.ts", "public/**"],
+    ignores: [".firebase/**", ".next/**", "coverage/**", "node_modules/**", "**/*.tsbuildinfo", "next-env.d.ts", "public/**"],
   },
   js.configs.recommended,
   {

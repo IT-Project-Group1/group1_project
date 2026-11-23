@@ -1,12 +1,235 @@
 rules_version = '2';
 
-// EMULATOR ONLY. These rules allow everything and exist so the local Firestore
-// emulator works without setup. They must never be deployed anywhere.
-// Project id is demo-oc-innsbruck: a "demo-" project has no cloud backend.
+// Local emulator app. Domain roles, private names and capacity are checked at the storage boundary.
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
+    function emailRole() {
+      return request.auth != null && request.auth.token.email is string
+        ? (request.auth.token.email.lower().matches('^[^\\s@]+@student\\.uibk\\.ac\\.at$') ? 'participant'
+          : request.auth.token.email.lower().matches('^[^\\s@]+@organisors\\.uibk\\.ac\\.at$') ? 'organiser' : 'invalid')
+        : 'invalid';
+    }
+    function signedInAccount() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider != 'anonymous' && emailRole() != 'invalid';
+    }
+    function hasRegistration(uid) {
+      return exists(/databases/$(database)/documents/givingAccounts/$(uid))
+        && get(/databases/$(database)/documents/givingAccounts/$(uid)).data.keys().hasAll(['registrationVersion'])
+        && get(/databases/$(database)/documents/givingAccounts/$(uid)).data.registrationVersion == 1;
+    }
+    function validNames(data) {
+      return data.firstName is string && data.lastName is string
+        && data.firstName.size() >= 1 && data.firstName.size() <= 80
+        && data.lastName.size() >= 1 && data.lastName.size() <= 80
+        && data.firstName.matches('^\\S$|^\\S[\\s\\S]*\\S$')
+        && data.lastName.matches('^\\S$|^\\S[\\s\\S]*\\S$');
+    }
+    function accountMember() {
+      return signedInAccount() && hasRegistration(request.auth.uid)
+        && get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.role == emailRole()
+        && validNames(get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data);
+    }
+    function capacity(role) { return role == 'participant' ? 20 : role == 'organiser' ? 2 : 0; }
+    function priorCount(role) {
+      return exists(/databases/$(database)/documents/givingAccountQuotas/$(role))
+        ? get(/databases/$(database)/documents/givingAccountQuotas/$(role)).data.count : 0;
+    }
+    function slotIncremented(role, uid) {
+      let quota = getAfter(/databases/$(database)/documents/givingAccountQuotas/$(role)).data;
+      return quota.count is int && quota.count == priorCount(role) + 1
+        && quota.count <= capacity(role) && quota.lastAccountUid == uid;
+    }
+    function registrationFields(uid) {
+      return signedInAccount() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['role', 'firstName', 'lastName', 'registrationVersion'])
+        && request.resource.data.keys().hasAll(['role', 'firstName', 'lastName', 'registrationVersion'])
+        && request.resource.data.role == emailRole()
+        && request.resource.data.registrationVersion == 1
+        && validNames(request.resource.data)
+        && slotIncremented(emailRole(), uid);
+    }
+    function quotaFields(role) {
+      let account = getAfter(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data;
+      return signedInAccount() && role == emailRole() && !hasRegistration(request.auth.uid)
+        && request.resource.data.keys().hasOnly(['count', 'lastAccountUid'])
+        && request.resource.data.keys().hasAll(['count', 'lastAccountUid'])
+        && request.resource.data.count is int
+        && request.resource.data.count == priorCount(role) + 1
+        && request.resource.data.count <= capacity(role)
+        && request.resource.data.lastAccountUid == request.auth.uid
+        && account.registrationVersion == 1 && account.role == role;
+    }
+    function proposalsOpen() {
+      let schedule = get(/databases/$(database)/documents/givingRoundSchedules/university).data;
+      return proposalReviewAllowed() && schedule.submissionsEnabled
+        && (schedule.get('proposalMode', '') == 'manual'
+          || (request.time.toMillis() >= schedule.proposalOpensAt
+            && request.time.toMillis() < schedule.proposalClosesAt));
+    }
+    function votingRoundUnlocked() {
+      return !exists(/databases/$(database)/documents/givingVotingSettings/university)
+        || get(/databases/$(database)/documents/givingVotingRounds/$(get(/databases/$(database)/documents/givingVotingSettings/university).data.roundId)).data.status != 'open';
+    }
+    function proposalReviewAllowed() {
+      return get(/databases/$(database)/documents/givingRounds/university).data.phase == 'proposals' && votingRoundUnlocked()
+        && (!exists(/databases/$(database)/documents/givingRoundSchedules/university)
+          || !get(/databases/$(database)/documents/givingRoundSchedules/university).data.keys().hasAny(['activeRoundId'])
+          || get(/databases/$(database)/documents/givingVotingRounds/$(get(/databases/$(database)/documents/givingRoundSchedules/university).data.activeRoundId)).data.status == 'draft');
+    }
+    function activeProposalScope(data) {
+      let schedule = get(/databases/$(database)/documents/givingRoundSchedules/university).data;
+      return !schedule.keys().hasAny(['activeRoundId'])
+        ? !data.keys().hasAny(['votingRoundId'])
+        : (data.get('votingRoundId', '') == schedule.activeRoundId
+          || (schedule.get('includeLegacyProposals', false) && !data.keys().hasAny(['votingRoundId'])));
+    }
+    function validSchedule() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals', 'proposalMode', 'proposalOpensAt', 'proposalClosesAt', 'votingOpensAt', 'votingClosesAt', 'submissionsEnabled'])
+        && data.keys().hasAll(['proposalOpensAt', 'proposalClosesAt', 'votingOpensAt', 'votingClosesAt', 'submissionsEnabled'])
+        && data.submissionsEnabled is bool
+        && (!data.keys().hasAny(['proposalMode']) || data.proposalMode == 'manual')
+        && data.proposalOpensAt is int && data.proposalOpensAt > 0
+        && data.proposalClosesAt is int && data.proposalClosesAt <= 253402300799999
+        && data.proposalOpensAt < data.proposalClosesAt
+        && ((data.votingOpensAt == null && data.votingClosesAt == null)
+          || (data.votingOpensAt is int && data.votingClosesAt is int
+            && (data.get('proposalMode', '') == 'manual' || data.votingOpensAt >= data.proposalClosesAt) && data.votingOpensAt < data.votingClosesAt
+            && data.votingClosesAt <= 253402300799999));
+    }
+    function organiser() { return accountMember() && emailRole() == 'organiser'; }
+    match /notes/{noteId} {
       allow read, write: if true;
+    }
+    match /givingAccounts/{uid} {
+      allow read: if signedInAccount() && request.auth.uid == uid;
+      allow create: if registrationFields(uid);
+      // Legacy completion reserves a slot; members can later edit only their own names.
+      allow update: if (!hasRegistration(uid) && registrationFields(uid))
+        || (accountMember() && request.auth.uid == uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName', 'lastName'])
+          && validNames(request.resource.data));
+      allow delete: if false;
+    }
+    match /givingAccountQuotas/{role} {
+      allow get: if signedInAccount() && role == emailRole();
+      allow list: if false;
+      allow create, update: if quotaFields(role);
+      allow delete: if false;
+    }
+    match /givingRounds/{id} {
+      allow read: if true;
+      allow create: if id == 'university' && signedInAccount()
+        && request.resource.data.keys().hasOnly(['createdByUid', 'phase', 'budgetCents'])
+        && request.resource.data.keys().hasAll(['createdByUid', 'phase', 'budgetCents'])
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.phase == 'proposals'
+        && request.resource.data.budgetCents is int && request.resource.data.budgetCents == 10000000
+        && getAfter(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.registrationVersion == 1
+        && getAfter(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.role == emailRole();
+      allow update, delete: if false;
+    }
+    match /givingRoundSchedules/{id} {
+      allow read: if id == 'university';
+      allow create: if id == 'university' && organiser() && validSchedule() && votingRoundUnlocked()
+        && !request.resource.data.keys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals']);
+      allow update: if id == 'university' && organiser() && validSchedule() && votingRoundUnlocked()
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals'])
+        && (!resource.data.keys().hasAny(['activeRoundId'])
+          || get(/databases/$(database)/documents/givingVotingRounds/$(resource.data.activeRoundId)).data.status == 'draft');
+      allow delete: if false;
+    }
+    match /givingVotingSettings/{id} {
+      allow read: if id == 'university';
+      allow write: if false;
+    }
+    match /givingRoundDeletions/{id} {
+      allow read, write: if false;
+    }
+    match /givingProposalImages/{id} {
+      allow get: if accountMember() && resource.data.ownerUid == request.auth.uid;
+      allow list: if false;
+      allow create: if accountMember() && proposalsOpen() && id.matches('^[A-Za-z0-9_-]{1,128}$')
+        && request.resource.data.keys().hasOnly(['ownerUid', 'status', 'createdAt', 'expiresAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'status', 'createdAt', 'expiresAt'])
+        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt == get(/databases/$(database)/documents/givingRoundSchedules/university).data.proposalClosesAt;
+      allow update: if accountMember() && resource.data.ownerUid == request.auth.uid && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'attached' && resource.data.expiresAt > request.time.toMillis()
+        && getAfter(/databases/$(database)/documents/givingProposals/$(id)).data.creatorUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/givingProposals/$(id)).data.image.path in ['proposal-images/' + id + '/image.webp', 'proposal-images/' + id + '/image.jpg'];
+      allow delete: if accountMember() && resource.data.ownerUid == request.auth.uid && resource.data.status == 'pending'
+        && !exists(/databases/$(database)/documents/givingProposals/$(id));
+    }
+    match /givingVotingRounds/{roundId} {
+      allow read: if true;
+      // Method, status and result writes pass through the authenticated local server.
+      allow write: if false;
+      match /ballots/{uid} {
+        function ownStudent() { return accountMember() && emailRole() == 'participant' && request.auth.uid == uid; }
+        function validBallot() {
+          let round = get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data;
+          let ballot = request.resource.data;
+          return round.status == 'open'
+            && request.time.toMillis() >= round.opensAt && request.time.toMillis() < round.closesAt
+            && ballot.keys().hasOnly(['choices', 'castAt']) && ballot.keys().hasAll(['choices', 'castAt'])
+            && ballot.castAt == request.time && ballot.choices is list
+            && ballot.choices.size() > 0 && ballot.choices.size() <= round.projectIds.size()
+            && ballot.choices.toSet().size() == ballot.choices.size()
+            && ballot.choices.hasOnly(round.projectIds)
+            && ((round.method == 'single' && ballot.choices.size() == 1)
+              || round.method == 'approval'
+              || (round.method == 'ranked' && ballot.choices.size() == round.projectIds.size()));
+        }
+        allow get: if ownStudent();
+        allow list: if false;
+        allow create: if ownStudent() && validBallot();
+        allow update, delete: if false;
+      }
+      match /results/{id} {
+        allow read: if id == 'published' && get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data.status == 'published';
+        allow write: if false;
+      }
+    }
+    match /givingProposals/{id} {
+      function validImage() {
+        return !request.resource.data.keys().hasAny(['image'])
+          || (id.matches('^[A-Za-z0-9_-]{1,128}$') && request.resource.data.image is map
+            && request.resource.data.image.keys().hasOnly(['path', 'width', 'height'])
+            && request.resource.data.image.keys().hasAll(['path', 'width', 'height'])
+            && request.resource.data.image.path in ['proposal-images/' + id + '/image.webp', 'proposal-images/' + id + '/image.jpg']
+            && request.resource.data.image.width is int && request.resource.data.image.width > 0 && request.resource.data.image.width <= 1600
+            && request.resource.data.image.height is int && request.resource.data.image.height > 0 && request.resource.data.image.height <= 1600
+            && getAfter(/databases/$(database)/documents/givingProposalImages/$(id)).data.status == 'attached'
+            && getAfter(/databases/$(database)/documents/givingProposalImages/$(id)).data.ownerUid == request.auth.uid
+            && getAfter(/databases/$(database)/documents/givingProposalImages/$(id)).data.expiresAt > request.time.toMillis());
+      }
+      allow read: if resource.data.status == 'published' || organiser();
+      allow create: if accountMember() && proposalsOpen()
+        && request.resource.data.keys().hasOnly(['title', 'description', 'requestedCents', 'creatorUid', 'status', 'roundId', 'votingRoundId', 'image'])
+        && request.resource.data.keys().hasAll(['title', 'description', 'requestedCents', 'creatorUid', 'status', 'roundId'])
+        && request.resource.data.creatorUid == request.auth.uid
+        && request.resource.data.roundId == 'university' && request.resource.data.status == 'submitted'
+        && activeProposalScope(request.resource.data)
+        && (!get(/databases/$(database)/documents/givingRoundSchedules/university).data.keys().hasAny(['activeRoundId'])
+          || request.resource.data.get('votingRoundId', '') == get(/databases/$(database)/documents/givingRoundSchedules/university).data.activeRoundId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 5 && request.resource.data.title.size() <= 120
+        && request.resource.data.title.matches('^\\S[\\s\\S]*\\S$')
+        && request.resource.data.description is string
+        && request.resource.data.description.size() >= 20 && request.resource.data.description.size() <= 2000
+        && request.resource.data.description.matches('^\\S[\\s\\S]*\\S$')
+        && request.resource.data.requestedCents is int
+        && request.resource.data.requestedCents > 0 && request.resource.data.requestedCents <= 10000000 && validImage();
+      allow update: if organiser() && proposalReviewAllowed() && resource.data.roundId == 'university'
+        && activeProposalScope(resource.data)
+        && resource.data.status in ['submitted', 'shortlisted', 'rejected']
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && (request.resource.data.status in ['submitted', 'shortlisted', 'rejected']
+          || (resource.data.status == 'shortlisted' && request.resource.data.status == 'published'));
+      allow delete: if false;
     }
   }
 }

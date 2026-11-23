@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /proposal-images/{proposalId}/{filename} {
+      function claim() { return firestore.get(/databases/(default)/documents/givingProposalImages/$(proposalId)).data; }
+      function ownPendingClaim() {
+        return request.auth != null && claim().ownerUid == request.auth.uid && claim().status == 'pending';
+      }
+      function publishedOrOrganiser() {
+        let proposal = firestore.get(/databases/(default)/documents/givingProposals/$(proposalId)).data;
+        return filename in ['image.webp', 'image.jpg'] && proposal.image.path == 'proposal-images/' + proposalId + '/' + filename && (proposal.status == 'published'
+          || (request.auth != null
+            && request.auth.token.email.matches('^[^@]+@organisors[.]uibk[.]ac[.]at$')
+            && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.role == 'organiser'
+            && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.registrationVersion == 1));
+      }
+      allow get: if publishedOrOrganiser();
+      allow list: if false;
+      allow create: if ownPendingClaim() && request.time.toMillis() < claim().expiresAt
+        && !firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId))
+        && request.resource.size > 0 && request.resource.size <= 2 * 1024 * 1024
+        && ((filename == 'image.webp' && request.resource.contentType == 'image/webp')
+          || (filename == 'image.jpg' && request.resource.contentType == 'image/jpeg'))
+        && request.resource.metadata.size() == 0;
+      allow update: if false;
+      allow delete: if ownPendingClaim()
+        && !firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId));
+    }
+  }
+}

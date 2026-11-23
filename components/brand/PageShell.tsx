@@ -8,12 +8,14 @@ export interface PageShellProps {
   homeLabel: string;
   /** Footer line. */
   footerNote: string;
+  /** Optional application footer content; defaults to the starter footer. */
+  footerContent?: ReactNode;
   /** Slot for the language switcher. */
   headerEnd?: ReactNode;
 }
 
 /** Header with wordmark, centred reading column, and the page's one purple footer band. */
-export function PageShell({ children, homeLabel, footerNote, headerEnd }: PageShellProps) {
+export function PageShell({ children, homeLabel, footerNote, footerContent, headerEnd }: PageShellProps) {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-4">
@@ -24,10 +26,10 @@ export function PageShell({ children, homeLabel, footerNote, headerEnd }: PageSh
       </header>
       <main className="mx-auto w-full max-w-5xl flex-1 px-5 pb-16">{children}</main>
       <footer className="oc-footer">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6">
+        {footerContent ?? <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-6">
           <Wordmark />
           <p className="m-0 text-sm">{footerNote}</p>
-        </div>
+        </div>}
       </footer>
     </div>
   );

@@ -1,0 +1,93 @@
+.page {
+  display: grid;
+  gap: var(--oc-space-8);
+  padding-block: var(--oc-space-6);
+}
+
+.hero {
+  display: grid;
+  gap: var(--oc-space-5);
+  padding-block: var(--oc-space-6);
+  align-items: center;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--oc-type-display-size);
+  font-weight: var(--oc-type-display-weight);
+  line-height: var(--oc-type-display-leading);
+  letter-spacing: var(--oc-type-display-tracking);
+}
+
+.journey {
+  display: grid;
+  gap: var(--oc-space-5);
+}
+
+.cards {
+  display: grid;
+  gap: var(--oc-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardLink {
+  display: block;
+  height: 100%;
+  color: var(--oc-text);
+  text-decoration: none;
+}
+.cardLink:hover { color: var(--oc-text); }
+
+.journeyCard {
+  display: grid;
+  height: 100%;
+  align-content: start;
+  gap: var(--oc-space-4);
+}
+.journeyCard h3 { font-size: var(--oc-type-h2-size); line-height: var(--oc-type-h2-leading); }
+
+.icon {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: var(--oc-outline-width) solid var(--oc-outline-color);
+  border-radius: var(--oc-radius-tile);
+  background: var(--oc-blue-tint);
+}
+.icon[data-accent="mint"] { background: var(--oc-green-tint); }
+.icon[data-accent="lavender"] { background: var(--oc-lavender); }
+
+.action {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--oc-space-2);
+  color: var(--oc-purple);
+  font-weight: var(--oc-type-label-weight);
+}
+
+.process {
+  display: grid;
+  gap: var(--oc-space-5);
+  margin: 0;
+  padding: var(--oc-space-4) 0 0 var(--oc-space-5);
+}
+
+@media (min-width: 900px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.heroCopy { display: grid; gap: var(--oc-space-5); min-width: 0; max-width: var(--oc-measure); }
+.photos { min-width: 0; margin: 0; }
+.mainPhoto, .detailPhoto { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--oc-radius-base); }
+.mainPhoto { aspect-ratio: 4 / 3; }
+.detailPhoto { aspect-ratio: 3 / 2; }
+.photos .photoInset[data-flat="true"] { position: relative; width: 64%; margin: calc(var(--oc-space-8) * -1) 0 0 auto; }
+.photoCaption { display: grid; gap: var(--oc-space-1); margin-top: var(--oc-space-4); color: var(--oc-text-muted); font-size: var(--oc-type-label-size); }
+@media (min-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--oc-space-7); }
+}

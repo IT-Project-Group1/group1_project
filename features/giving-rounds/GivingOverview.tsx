@@ -36,10 +36,6 @@ export async function GivingOverview({ locale, rounds, source, failed, demo }: {
         <p className="m-0">{t("review")}</p>
         <Card accent="lavender"><dl className="m-0 grid gap-5">{RULES.map(key => <div key={key}><dt className="font-semibold">{t(`rules.${key}.title`)}</dt><dd className="m-0">{t(`rules.${key}.text`)}</dd></div>)}</dl></Card>
       </section>
-      <section className="grid gap-4" aria-labelledby="proposals-heading">
-        <h2 id="proposals-heading">{t("proposalsTitle")}</h2>
-        <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2">{demo.proposals.map(proposal => <li key={proposal.id}><Card accent="mint" className="grid gap-3"><Badge tone="info">{t("generated")}</Badge><h3>{t(`projects.${proposal.copyKey}.title`)}</h3><p className="m-0">{t(`projects.${proposal.copyKey}.text`)}</p><p className="oc-muted m-0">{proposal.id}</p></Card></li>)}</ul>
-      </section>
       <section className="grid gap-4" aria-labelledby="rounds-heading">
         <h2 id="rounds-heading">{t("roundsTitle")}</h2>
         <p className="m-0">{t("source", { source: t(`sources.${source}`) })}</p>

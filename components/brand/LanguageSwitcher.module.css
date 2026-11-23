@@ -1,0 +1,27 @@
+.languageLink {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: var(--oc-text);
+  text-decoration: none;
+}
+
+.label {
+  display: inline-flex;
+  min-width: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: var(--oc-space-1) var(--oc-space-2);
+  background: transparent;
+  font-size: var(--oc-type-label-size);
+  font-weight: var(--oc-type-label-weight);
+  line-height: var(--oc-type-label-leading);
+}
+
+.languageLink[aria-current] .label {
+  color: var(--oc-purple);
+  text-decoration: underline;
+  text-underline-offset: var(--oc-space-1);
+}

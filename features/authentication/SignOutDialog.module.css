@@ -1,0 +1,14 @@
+.dialog {
+  margin: auto;
+  width: calc(100% - 2.5rem);
+  max-width: 28rem;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: var(--oc-text);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--oc-text) 35%, transparent);
+}

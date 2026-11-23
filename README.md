@@ -19,7 +19,7 @@ Open http://localhost:3001 (redirects to `/en`). The landing page shows the bran
 In a second terminal, for the Firebase example:
 
 ```bash
-npm run emulators              # Auth :9099, Firestore :8080, UI :4000; nothing persists
+npm run emulators              # Auth :9099, Firestore :8080, Storage :9199, UI :4000; imports/saves local data
 ```
 
 ## Environment
@@ -64,3 +64,5 @@ Background on OpenCharities: clone the read-only repo `opencharities-innsbruck/o
 ## Licence
 
 See `LICENSE-NOTICE`.
+
+Proposal pictures use the local Storage emulator. If emulators were started before Storage was added, stop them normally with Ctrl+C, wait for export, and run `npm.cmd run emulators` again. Auth, proposals and pictures are saved in the ignored `.firebase/local-data` export; do not commit or share that private runtime folder.

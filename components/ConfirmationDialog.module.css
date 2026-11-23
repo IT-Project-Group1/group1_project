@@ -1,0 +1,14 @@
+.dialog {
+  width: calc(100% - 2.5rem);
+  max-width: 36rem;
+  max-height: calc(100dvh - 3rem);
+  margin: auto;
+  padding: 0 var(--oc-shadow-reserve) var(--oc-shadow-reserve) 0;
+  border: 0;
+  overflow: auto;
+  background: transparent;
+  color: var(--oc-text);
+}
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--oc-text) 35%, transparent);
+}

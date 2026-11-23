@@ -1,0 +1,6 @@
+[
+  { "id": "garden", "title": "Demo: campus garden", "description": "Temporary test proposal: create a shared campus garden where students can grow herbs and learn about sustainability.", "requestedCents": 250000 },
+  { "id": "study", "title": "Demo: quiet study space", "description": "Temporary test proposal: improve a shared study area with comfortable seating and quiet places for individual work.", "requestedCents": 500000 },
+  { "id": "bikes", "title": "Demo: bicycle repair station", "description": "Temporary test proposal: install shared tools and a repair stand to help students maintain their bicycles on campus.", "requestedCents": 180000 },
+  { "id": "food", "title": "Demo: student food sharing", "description": "Temporary test proposal: set up a student food-sharing space to reduce waste and make surplus food available on campus.", "requestedCents": 320000 }
+]

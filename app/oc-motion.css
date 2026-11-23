@@ -1,0 +1,49 @@
+/* Optional presentation states. Base brand components and generated tokens stay unchanged. */
+.oc-card[data-motion="lift"] {
+  --oc-motion-accent: var(--oc-accent-lavender);
+  transition: transform var(--oc-duration-base) var(--oc-ease-out), box-shadow var(--oc-duration-base) var(--oc-ease-out);
+}
+
+.oc-card[data-motion="lift"][data-accent="mint"] { --oc-motion-accent: var(--oc-accent-mint); }
+.oc-card[data-motion="lift"][data-accent="blue"] { --oc-motion-accent: var(--oc-accent-blue); }
+.oc-card[data-motion="lift"][data-accent="yellow"] { --oc-motion-accent: var(--oc-accent-yellow); }
+
+@media screen and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  .oc-card[data-motion="lift"]:not([data-flat="true"]):hover,
+  .oc-card[data-motion="lift"]:not([data-flat="true"]):focus-within,
+  .oc-motion-link:focus-visible > .oc-card[data-motion="lift"]:not([data-flat="true"]) {
+    transform: translate(-3px, -3px);
+    box-shadow: var(--oc-shadow-offset-hover) var(--oc-motion-accent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js-motion [data-reveal-state] {
+    transition: opacity var(--oc-duration-slow) var(--oc-ease-out), translate var(--oc-duration-slow) var(--oc-ease-pop);
+  }
+  html.js-motion [data-reveal-state="ready"] {
+    opacity: 0;
+    translate: 0 var(--oc-distance-rise);
+    animation: oc-reveal-failsafe 2s step-end forwards;
+  }
+  html.js-motion [data-reveal-state="visible"] {
+    opacity: 1;
+    translate: 0 0;
+  }
+  html.js-motion [data-reveal-index="1"][data-reveal-state="visible"] { transition-delay: var(--oc-stagger); }
+  html.js-motion [data-reveal-index="2"][data-reveal-state="visible"] { transition-delay: calc(var(--oc-stagger) * 2); }
+}
+
+@keyframes oc-reveal-failsafe {
+  to { opacity: 1; translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-card[data-motion="lift"], [data-reveal-state] { transition: none; animation: none; transform: none; translate: none; opacity: 1; }
+}
+
+@media (forced-colors: active), print {
+  .oc-card[data-motion="lift"], [data-reveal-state] { transition: none; animation: none; transform: none; translate: none; opacity: 1; }
+  html.js-motion [data-reveal-state] { transition: none; animation: none; translate: none; opacity: 1; }
+  .oc-card[data-motion="lift"]:not([data-flat="true"]) { box-shadow: none; }
+}
