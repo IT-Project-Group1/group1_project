@@ -30,7 +30,8 @@ async function registerProfile(user: User, input: RegistrationInput): Promise<Ac
     if (existing) return existing;
     const count: unknown = quota.exists() ? quota.data().count : 0;
     if (typeof count !== "number" || !Number.isInteger(count) || count < 0) throw new AccountPolicyError("account/quota-unavailable");
-    if (count >= ACCOUNT_LIMITS[role]) throw capacityError(role);
+    const limit = ACCOUNT_LIMITS[role];
+    if (limit !== null && count >= limit) throw capacityError();
     const firstName = input.firstName.trim(), lastName = input.lastName.trim();
     transaction.set(accountRef, { role, firstName, lastName, registrationVersion: REGISTRATION_VERSION });
     transaction.set(quotaRef, { count: count + 1, lastAccountUid: user.uid });
@@ -93,7 +94,8 @@ export function createEmulatorAccountProvider(): AccountProvider {
           if (role) {
             try {
               const quota = await getDocFromServer(doc(db, "givingAccountQuotas", role));
-              if (quota.exists() && typeof quota.data().count === "number" && quota.data().count >= ACCOUNT_LIMITS[role]) failure = capacityError(role);
+              const limit = ACCOUNT_LIMITS[role];
+              if (limit !== null && quota.exists() && typeof quota.data().count === "number" && quota.data().count >= limit) failure = capacityError();
             } catch { /* Keep the original error if the server cannot confirm capacity. */ }
           }
         }

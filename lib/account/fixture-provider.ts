@@ -16,7 +16,8 @@ export function createFixtureAccountProvider(): AccountProvider {
       if (Object.keys(validateRegistration(input)).length) return Promise.reject(new Error("invalid_registration"));
       const email = normaliseEmail(input.email), role = roleForEmail(email)!;
       if (users.has(email)) return Promise.reject(new AccountPolicyError("auth/email-already-in-use"));
-      if (counts[role] >= ACCOUNT_LIMITS[role]) return Promise.reject(capacityError(role));
+      const limit = ACCOUNT_LIMITS[role];
+      if (limit !== null && counts[role] >= limit) return Promise.reject(capacityError());
       current = { id: `account-${users.size + 1}`, email, firstName: input.firstName.trim(), lastName: input.lastName.trim(), role };
       counts[role]++;
       users.set(email, { session: { ...current }, password: input.password });

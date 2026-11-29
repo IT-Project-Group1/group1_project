@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Wordmark } from "@/components/brand";
 import { Link } from "@/i18n/routing";
 import styles from "./ApplicationFooter.module.css";
+import { ParticipationLinks } from "./ParticipationLinks";
 
 export async function ApplicationFooter({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "Footer" });
@@ -20,18 +21,12 @@ export async function ApplicationFooter({ locale }: { locale: string }) {
           <li><Link className={styles.link} href="/rules">{t("rules")}</Link></li>
         </ul>
       </nav>
-      <nav aria-labelledby="footer-participate">
-        <h2 id="footer-participate" className={styles.heading}>{t("participate")}</h2>
-        <ul className={styles.list}>
-          <li><Link className={styles.link} href={{ pathname: "/giving", query: { view: "submit" } }}>{t("submit")}</Link></li>
-          <li><Link className={styles.link} href="/voting">{t("vote")}</Link></li>
-          <li><Link className={styles.link} href="/results">{t("results")}</Link></li>
-        </ul>
-      </nav>
+      <ParticipationLinks labels={{ participate: t("participate"), submit: t("submit"), vote: t("vote"), results: t("results") }} />
       <div>
         <h2 className={styles.heading}>{t("mail")}</h2>
         <p className={styles.contactNote}>{t("contactNote")}</p>
         <a className={styles.link} href="mailto:info@opencharities.com">{t("email")}</a>
+        <Link className={styles.link} href="/team">{t("team")}</Link>
       </div>
     </div>
     <div className={styles.bottom}>

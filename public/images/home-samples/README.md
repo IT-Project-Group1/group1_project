@@ -6,4 +6,4 @@ Temporary stock photos for layout preview; not actual university participants or
 - shared-study.jpg: Ludovic Delot, https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/
 
 Both source pages list the photographs as free to use. License: https://www.pexels.com/license/
-Downloaded at display sizes and stored locally. Visible sample labels and photographer credits are on the homepage. Replace with team photos when ready.
+Downloaded at display sizes and stored locally. Photographer credits are on the homepage. Replace with team photos when ready.

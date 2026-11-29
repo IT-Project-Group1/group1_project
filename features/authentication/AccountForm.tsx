@@ -38,7 +38,7 @@ export function AccountForm({ mode, requestedRole }: { mode: "sign-in" | "sign-u
       router.replace(input.email.trim().toLowerCase().endsWith("@student.uibk.ac.at") ? "/giving" : "/voting");
     } catch (caught) {
       const code = typeof caught === "object" && caught !== null && "code" in caught ? String(caught.code) : "";
-      setError(code === "account/student-limit" ? "studentLimitReached" : code === "account/organiser-limit" ? "organiserLimitReached" : code === "account/email-domain" ? "emailDomainError" : code === "account/profile-incomplete" ? "profileIncomplete" : code === "account/role-mismatch" ? "roleMismatch" : code === "auth/email-already-in-use" ? "emailUsed" : code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" ? "invalidCredentials" : "connectionError");
+      setError(code === "account/organiser-limit" ? "organiserLimitReached" : code === "account/email-domain" ? "emailDomainError" : code === "account/profile-incomplete" ? "profileIncomplete" : code === "account/role-mismatch" ? "roleMismatch" : code === "auth/email-already-in-use" ? "emailUsed" : code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" ? "invalidCredentials" : "connectionError");
     } finally { setBusy(false); lock.current = false; }
   }
   async function switchAccount() {
@@ -67,7 +67,6 @@ export function AccountForm({ mode, requestedRole }: { mode: "sign-in" | "sign-u
             <Input id="account-password" name="password" type="password" autoComplete={register ? "new-password" : "current-password"} label={t("password")} hint={register ? t("passwordHint") : undefined} required maxLength={128} disabled={busy || account.loading} error={errors.password ? t("errors.password") : undefined} />
             {register && <Input id="account-confirm" name="confirm" type="password" autoComplete="new-password" label={t("confirm")} required disabled={busy || account.loading} error={errors.confirm ? t("errors.confirm") : undefined} />}
             {register && <div className="grid gap-2"><label className="flex min-h-11 items-start gap-3" htmlFor="account-consent"><input id="account-consent" name="consent" type="checkbox" className="mt-1 h-5 w-5 shrink-0" required disabled={busy || account.loading} aria-describedby={errors.consent ? "account-consent-error" : undefined} aria-invalid={errors.consent || undefined} /><span>{t("consent")}</span></label>{errors.consent && <p id="account-consent-error" role="alert">{t("errors.consent")}</p>}</div>}
-            {register && <p className="oc-muted m-0">{t("registrationLimits")}</p>}
             <Button type="submit" disabled={busy || account.loading}>{t(busy ? "working" : register ? "signUp" : "signIn")}</Button>
           </form>
           {error && <p role="alert">{t(error)}</p>}

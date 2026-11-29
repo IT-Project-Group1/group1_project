@@ -1,18 +1,57 @@
-"use client";
+﻿"use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { Card } from "@/components/brand";
+import { Badge, Card } from "@/components/brand";
 import type { VotingResults } from "./provider";
+import { rankResults, type RankedResult } from "./result-ranking";
+import styles from "./PublishedResults.module.css";
 
 export function PublishedResults({ results, compact = false }: { results: VotingResults; compact?: boolean }) {
   const t = useTranslations("Voting"), format = useFormatter();
-  return <section aria-labelledby="voting-results" className="grid gap-4">
-    <h2 id="voting-results" className={compact ? "sr-only" : undefined}>{t("resultsTitle")}</h2>
-    <p className="m-0">{t("resultSummary", { ballots: results.ballotCount, points: results.totalPoints })}</p>
-    {(!compact || results.unallocatedCents > 0) && <p className="m-0">{t("unallocated", { amount: format.number(results.unallocatedCents / 100, { style: "currency", currency: "EUR" }) })}</p>}
-    <div className="grid gap-4 sm:grid-cols-2">{results.rows.map((row, index) => <Card key={row.projectId} data-motion={compact ? "none" : "lift"} data-reveal={compact ? undefined : "true"} data-reveal-index={index % 3} flat={compact} accent="mint" className="grid gap-3">
-      <h3 className="break-words">{row.title}</h3><p className="m-0">{t("points", { count: row.points })}</p>
-      <p className="m-0">{t("allocation", { amount: format.number(row.fundingCents / 100, { style: "currency", currency: "EUR" }) })}</p>
-    </Card>)}</div>
+  const rows = rankResults(results);
+  const leaders = rows.filter(row => row.rank !== null && row.rank <= 3);
+  const others = rows.filter(row => row.rank === null || row.rank > 3);
+  const money = (cents: number) => format.number(cents / 100, { style: "currency", currency: "EUR" });
+  const place = (row: RankedResult) => {
+    const label = row.rank === null ? t("ranking.noPoints") : row.rank <= 3 ? t(`ranking.places.${row.rank}`) : t("ranking.place", { rank: row.rank });
+    return row.rank !== null && row.tied ? t("ranking.shared", { place: label }) : label;
+  };
+  return <section aria-labelledby="voting-results" className={styles.section}>
+    <h2 id="voting-results" className="sr-only">{t("ranking.title")}</h2>
+    <dl className={styles.summary}>
+      <div><dt>{t("ranking.ballots")}</dt><dd>{format.number(results.ballotCount)}</dd></div>
+      <div><dt>{t("ranking.budget")}</dt><dd>{money(results.budgetCents)}</dd></div>
+      <div><dt>{t("ranking.fundedProjects")}</dt><dd>{format.number(results.rows.filter(row => row.fundingCents > 0).length)}</dd></div>
+    </dl>
+    {leaders.length ? <>
+      <p className="m-0">{t("ranking.fundingNote")}</p>
+      <ol className={styles.leaders} aria-label={t("ranking.leadingProjects")}>
+        {leaders.map(row => <li key={row.projectId}>
+          <Card flat={compact} accent={row.rank === 1 ? "mint" : row.rank === 2 ? "blue" : "lavender"} className={styles.leader}>
+            <div className={styles.place}>
+              <Badge tone={row.rank === 1 ? "success" : "info"}>{place(row)}</Badge>
+            </div>
+            <h3 className={styles.project}>{row.title}</h3>
+            <p className={styles.award}>{money(row.fundingCents)}</p>
+            <p className="oc-muted m-0">{t("ranking.funding")}</p>
+            <div className={styles.score}>
+              <span>{t("points", { count: row.points })}</span>
+              <span>{t("ranking.share", { share: format.number(row.share, { style: "percent", maximumFractionDigits: 1 }) })}</span>
+            </div>
+            <div className={styles.track} aria-hidden="true"><span style={{ width: `${row.share * 100}%` }} /></div>
+          </Card>
+        </li>)}
+      </ol>
+    </> : <Card flat={compact} accent="blue" className="grid gap-3"><h3>{t("ranking.noScoresTitle")}</h3><p className="m-0">{t("ranking.noScoresText")}</p></Card>}
+    {results.unallocatedCents > 0 && <p className="m-0">{t("unallocated", { amount: money(results.unallocatedCents) })}</p>}
+    {!!others.length && <section className="grid gap-4" aria-labelledby="other-project-results">
+      <h3 id="other-project-results">{t(leaders.length ? "ranking.otherProjects" : "ranking.allProjects")}</h3>
+      <ol className={styles.remaining}>{others.map(row => <li key={row.projectId}>
+        <Card flat className={styles.row}>
+          <div className="grid gap-2"><div><Badge>{place(row)}</Badge></div><h4 className={styles.name}>{row.title}</h4></div>
+          <dl className={styles.rowStats}><div><dt>{t("ranking.points")}</dt><dd>{format.number(row.points)}</dd></div><div><dt>{t("ranking.funding")}</dt><dd>{money(row.fundingCents)}</dd></div></dl>
+        </Card>
+      </li>)}</ol>
+    </section>}
   </section>;
 }

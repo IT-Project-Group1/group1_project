@@ -14,7 +14,7 @@ export function createFixtureVotingProvider(options: {
   budgetCents?: number;
 }): VotingProvider {
   const now = options.now ?? Date.now;
-  const records = new Map<string, { round: VotingRound; ballots: Map<string, Ballot>; results: VotingResults | null }>();
+  const records = new Map<string, { round: VotingRound; ballots: Map<string, Ballot>; results: VotingResults | null; countedResults: VotingResults | null }>();
   const demoProjects = new Map<string, VotingProject[]>();
   let current: string | undefined;
   let sequence = 0;
@@ -31,7 +31,8 @@ export function createFixtureVotingProvider(options: {
       if (roundId && !record) return Promise.reject(new VotingError("round-not-found"));
       return Promise.resolve(structuredClone({ round: record?.round ?? null,
         ballot: account?.role === "participant" ? record?.ballots.get(account.id) ?? null : null,
-        results: record?.round.status === "published" ? record.results : null, history, currentRoundId: current }));
+        results: record?.round.status === "published" ? record.results : null,
+        countedResults: account?.role === "organiser" && record?.round.status === "closed" ? record.countedResults : null, history, currentRoundId: current }));
     },
     cast(roundId, choices) {
       const account = options.account(), record = records.get(roundId);
@@ -52,12 +53,19 @@ export function createFixtureVotingProvider(options: {
           if (!configuration || !validConfiguration(configuration)) throw new VotingError("invalid-configuration");
           if (current && records.get(current)!.round.status !== "published") throw new VotingError("finish-current-round");
           current = `round-${++sequence}`;
-          records.set(current, { round: { id: current, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", method: configuration.method, status: "draft",
+          records.set(current, { round: { id: current, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", proposalSource: configuration.proposalSource ?? "students", method: configuration.method, status: "draft",
             manualVoting: true, opensAt: 1, closesAt: 253402300799999,
-            budgetCents: options.budgetCents ?? 10_000_000, projectIds: [], projects: [] }, ballots: new Map(), results: null });
+            budgetCents: options.budgetCents ?? 10_000_000, projectIds: [], projects: [] }, ballots: new Map(), results: null, countedResults: null });
           return Promise.resolve(current);
         }
         const record = roundId ? records.get(roundId) : undefined;
+        if (action === "delete-empty") {
+          if (!record && current !== roundId) return Promise.resolve(roundId ?? "");
+          if (!record || current !== roundId || record.round.status !== "draft") throw new VotingError("empty-draft-only");
+          if (record.round.projects.length || record.ballots.size || record.results || options.projects().length || demoProjects.get(roundId!)?.length) throw new VotingError("round-not-empty");
+          records.delete(roundId!); demoProjects.delete(roundId!); current = undefined;
+          return Promise.resolve(roundId!);
+        }
         if (action === "delete") {
           if (!record) return Promise.resolve(roundId ?? "");
           if (current === roundId && record.round.status !== "published") throw new VotingError("cannot-delete-current-round");
@@ -77,6 +85,7 @@ export function createFixtureVotingProvider(options: {
         } else if (action === "configure") {
           if (record.round.status !== "draft") throw new VotingError("method-locked");
           if (!configuration || !validConfiguration(configuration)) throw new VotingError("invalid-configuration");
+          if (configuration.proposalSource !== undefined && configuration.proposalSource !== (record.round.proposalSource ?? "students")) throw new VotingError("proposal-source-locked");
           record.round = { ...record.round, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", method: configuration.method };
         } else if (action === "open") {
           if (record.round.status !== "draft") throw new VotingError("method-locked");
@@ -90,10 +99,14 @@ export function createFixtureVotingProvider(options: {
         } else if (action === "close") {
           if (record.round.status !== "open") throw new VotingError("round-not-open");
           record.round = { ...record.round, status: "closed" };
+        } else if (action === "count") {
+          if (record.round.status !== "closed") throw new VotingError("close-before-counting");
+          record.countedResults ??= calculateResults(record.round, [...record.ballots.values()]);
         } else if (action === "publish") {
           if (record.round.status === "published") return Promise.resolve(record.round.id);
           if (record.round.status !== "closed") throw new VotingError("close-before-publishing");
-          record.results = calculateResults(record.round, [...record.ballots.values()]);
+          if (!record.countedResults) throw new VotingError("count-before-publishing");
+          record.results = structuredClone(record.countedResults);
           record.round = { ...record.round, status: "published" };
         } else throw new VotingError("invalid-request");
         return Promise.resolve(record.round.id);

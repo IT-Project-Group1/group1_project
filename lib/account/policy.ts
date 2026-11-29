@@ -1,7 +1,7 @@
 import type { AccountRole } from "./provider";
 
 export const ACCOUNT_DOMAINS = { participant: "student.uibk.ac.at", organiser: "organisors.uibk.ac.at" } as const;
-export const ACCOUNT_LIMITS = { participant: 20, organiser: 2 } as const;
+export const ACCOUNT_LIMITS = { participant: null, organiser: 3 } as const;
 export const REGISTRATION_VERSION = 1;
 
 export function normaliseEmail(email: string) { return email.trim().toLowerCase(); }
@@ -19,6 +19,6 @@ export class AccountPolicyError extends Error {
   constructor(readonly code: string) { super(code); this.name = "AccountPolicyError"; }
 }
 
-export function capacityError(role: AccountRole) {
-  return new AccountPolicyError(role === "participant" ? "account/student-limit" : "account/organiser-limit");
+export function capacityError() {
+  return new AccountPolicyError("account/organiser-limit");
 }

@@ -6,6 +6,12 @@ service firebase.storage {
       function ownPendingClaim() {
         return request.auth != null && claim().ownerUid == request.auth.uid && claim().status == 'pending';
       }
+      function permittedProjectAuthor() {
+        return firestore.get(/databases/(default)/documents/givingRoundSchedules/university).data.get('proposalSource', 'students') != 'organisers'
+          || (request.auth != null && request.auth.token.email.matches('^[^@]+@organisors[.]uibk[.]ac[.]at$')
+            && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.role == 'organiser'
+            && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.registrationVersion == 1);
+      }
       function publishedOrOrganiser() {
         let proposal = firestore.get(/databases/(default)/documents/givingProposals/$(proposalId)).data;
         return filename in ['image.webp', 'image.jpg'] && proposal.image.path == 'proposal-images/' + proposalId + '/' + filename && (proposal.status == 'published'
@@ -16,7 +22,7 @@ service firebase.storage {
       }
       allow get: if publishedOrOrganiser();
       allow list: if false;
-      allow create: if ownPendingClaim() && request.time.toMillis() < claim().expiresAt
+      allow create: if ownPendingClaim() && permittedProjectAuthor() && request.time.toMillis() < claim().expiresAt
         && !firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId))
         && request.resource.size > 0 && request.resource.size <= 2 * 1024 * 1024
         && ((filename == 'image.webp' && request.resource.contentType == 'image/webp')

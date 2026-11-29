@@ -119,7 +119,7 @@
       },
       "eligibility": {
         "title": "Who votes?",
-        "text": "The demo uses 20 generated voter identities. Each eligible voter submits one final ballot per round."
+        "text": "Eligible signed-in students can submit one final ballot per round."
       },
       "ballot": {
         "title": "How votes count",
@@ -300,6 +300,24 @@
       "reviewHelp": "How proposal review works",
       "proposalDetails": "Proposal details",
       "requested": "Requested funding: {amount}"
+    },
+    "flow": {
+      "addProject": "Add a project",
+      "saveProject": "Save project",
+      "saved": "Project saved. Publish it when it is ready for voting.",
+      "reviewProjects": "Review & publish projects",
+      "organiserProjects": "Organiser-provided projects",
+      "studentNote": "The organisers provide the projects for this round. Browse published projects and vote when voting opens.",
+      "preparationOpen": "Project preparation is open",
+      "preparationClosed": "Project preparation is closed",
+      "preparationClosedNote": "Project preparation is closed. Reopen it in Manage Funding Round to add more projects.",
+      "draftProject": "Draft project",
+      "publishHelp": "Publish projects when they are ready to appear in the student project list. Only published projects are included when voting opens."
+    },
+    "votingNext": {
+      "title": "Ready for voting?",
+      "note": "Finish reviewing the projects, then return to the round to close submissions or project preparation and open voting.",
+      "continue": "Continue to voting setup"
     }
   },
   "Navigation": {
@@ -386,7 +404,6 @@
     "photos": {
       "mainAlt": "Students collaborating around a table in a library.",
       "detailAlt": "Students discussing a book together.",
-      "sampleLabel": "Sample photos · layout preview",
       "credit": "Photos: <yan>Yan Krukau</yan> & <ludovic>Ludovic Delot</ludovic> / Pexels"
     }
   },
@@ -445,9 +462,7 @@
     "emailHint": "Students: @student.uibk.ac.at. Organisers: @organisors.uibk.ac.at.",
     "studentEmailHint": "Use your @student.uibk.ac.at email address.",
     "organiserEmailHint": "Use your @organisors.uibk.ac.at email address.",
-    "registrationLimits": "Registration is limited to 20 student accounts and 2 organiser accounts. Your email domain determines your role.",
-    "studentLimitReached": "All 20 student account slots are taken. No further student accounts can be registered.",
-    "organiserLimitReached": "Both organiser account slots are taken. No further organiser accounts can be registered.",
+    "organiserLimitReached": "Organiser registration is currently unavailable. Please contact your project team.",
     "emailDomainError": "Use an email ending in @student.uibk.ac.at or @organisors.uibk.ac.at.",
     "profileIncomplete": "Your account needs your first and last name. Open Sign Up and complete registration using your current email and password.",
     "chooseSignUpTitle": "Create your account",
@@ -457,8 +472,8 @@
     "studentSignUp": "Sign up as a student",
     "organiserSignUpTitle": "Create an organiser account",
     "studentSignUpTitle": "Create a student account",
-    "organiserSignUpLead": "Use your @organisors.uibk.ac.at email address. A maximum of 2 organiser accounts can register.",
-    "studentSignUpLead": "Use your @student.uibk.ac.at email address. A maximum of 20 student accounts can register.",
+    "organiserSignUpLead": "Use your @organisors.uibk.ac.at email address.",
+    "studentSignUpLead": "Use your @student.uibk.ac.at email address.",
     "editNameTitle": "Edit your profile",
     "editNameLead": "Update your private profile. Your email address and account role stay the same.",
     "saveName": "Save profile",
@@ -477,7 +492,7 @@
     "lead": "An open place for your proposals, with clear rules for review and simulated funding.",
     "accounts": {
       "title": "Who can propose?",
-      "text": "Students must use @student.uibk.ac.at (maximum 20 accounts). Organisers must use @organisors.uibk.ac.at (maximum 2 accounts). First name, last name, email and password are required. Your email domain determines your role, not the registration order. Names and email stay private."
+      "text": "Students must use @student.uibk.ac.at. Organisers must use @organisors.uibk.ac.at. First name, last name, email and password are required. Your email domain determines your role, not the registration order. Names and email stay private."
     },
     "projects": {
       "title": "What a proposal contains",
@@ -489,7 +504,7 @@
     },
     "funding": {
       "title": "How funding works",
-      "text": "The simulated EUR 100,000 budget is divided proportionally to project points. Largest remainders distribute leftover cents, with stable project-reference tie breaking. Requested amounts are not allocation caps. With no ballots, no funding is allocated. Results become public only after voting closes and the organiser publishes them; no real payment or transfer takes place."
+      "text": "The simulated EUR 100,000 budget is divided proportionally to project points. Largest remainders distribute leftover cents, with stable project-reference tie breaking. Each project is capped at its requested amount; excess funding remains unallocated. With no ballots, no funding is allocated. Results become public only after voting closes and the organiser publishes them; no real payment or transfer takes place."
     },
     "privacy": {
       "title": "What is public",
@@ -529,12 +544,12 @@
       "approval": "Each student selects one or more projects. Every selected project receives one point.",
       "ranked": "Each student ranks every project once. With N projects, ranks receive N, N-1, ... , 1 points."
     },
-    "fundingRule": "Funding is divided in proportion to total points, rounded to cents. Any leftover cents go by largest remainder, then project reference. Requested amounts are not funding caps. With no ballots, the budget remains unallocated.",
+    "fundingRule": "Funding follows each project?s share of the points, rounded to cents, and never exceeds its requested amount. Any excess remains unallocated. With no points, the budget remains unallocated.",
     "createRound": "Create round",
     "saveConfiguration": "Save round settings",
     "openRound": "Open voting",
     "closeRound": "Close voting",
-    "publishResults": "Count and publish results",
+    "publishResults": "Publish results",
     "methodLocked": "Voting has started. The round title, brief, method and project list are locked. Close voting when you are ready to count the results.",
     "working": "Please wait",
     "actionSaved": "Round updated.",
@@ -547,11 +562,15 @@
       },
       "close": {
         "title": "Close voting permanently?",
-        "text": "No more ballots will be accepted. This round cannot be reopened. You can count and publish results next."
+        "text": "Close voting for {title}? Students will no longer be able to vote. You can then count and privately review the results."
       },
       "publish": {
         "title": "Publish the final results?",
-        "text": "Ballots will be counted using the locked rules. Aggregate points and simulated funding shares will be public. Individual student choices will remain private."
+        "text": "Publish the reviewed results for {title}? Students will be able to see the final scores and funding."
+      },
+      "delete-empty": {
+        "title": "Delete this empty round?",
+        "text": "Delete “{title}”? This removes the empty round and its submission settings. Accounts and other rounds are kept. This cannot be undone."
       }
     },
     "states": {
@@ -620,7 +639,12 @@
       "demo-submissions-closed": "Open submissions for this round before adding demo proposals.",
       "cannot-delete-current-round": "An active round cannot be deleted. Close voting and publish its results first.",
       "delete-published-round-only": "Only completed rounds with published results can be deleted.",
-      "round-delete-incomplete": "Deletion could not finish. Check the emulator connection, including Storage for pictures, then use Retry cleanup."
+      "round-delete-incomplete": "Deletion could not finish. Check the emulator connection, including Storage for pictures, then use Retry cleanup.",
+      "empty-draft-only": "Only the current round can be removed this way, before voting starts.",
+      "round-not-empty": "This round contains proposals or voting records and cannot be deleted as an empty round.",
+      "proposal-source-locked": "The project source cannot be changed after this round is created.",
+      "close-before-counting": "Close voting before counting the ballots.",
+      "count-before-publishing": "Count and review the votes before publishing the results."
     },
     "resultsLead": "See the voting outcome and funding allocation after the organiser publishes the results.",
     "resultsWaiting": "Results are not published yet. They will appear here once the organiser publishes them.",
@@ -638,13 +662,13 @@
       "review": "Review proposals, publish shortlisted projects and close submissions.",
       "vote": "Open voting for the published projects.",
       "close": "Close voting when participation is complete.",
-      "results": "Count and publish the voting results."
+      "results": "Count and review the results, then publish them separately."
     },
     "reviewStepTitle": "Review proposals and start voting",
     "reviewStepNote": "Review student submissions and publish the projects that will appear on the ballot. You can continue reviewing after closing submissions.",
     "closeProposalsFirst": "Close proposal submissions before opening voting.",
     "readyToVote": "Once submissions are closed and at least one project is published, you can open voting.",
-    "closedNextStep": "Voting is closed. Count and publish the results when you are ready; students cannot see results before publication.",
+    "closedNextStep": "Voting is closed. Count and privately review the results, then publish them when ready.",
     "manualVotingNote": "The organiser opens and closes voting using the round controls.",
     "addDemoProposals": "Add 4 demo proposals",
     "demoNote": "Temporary testing: while submissions are open, this button adds four published demo proposals to this round. They are ready for student voting once you close submissions and open voting. Repeated clicks do not add duplicates.",
@@ -667,7 +691,7 @@
       "editSettings": "Edit round settings",
       "votingNext": "Students can vote. Close voting when you are ready to count the results.",
       "publishTitle": "Ready to publish results",
-      "publishNext": "Voting is closed. Count and publish the results to make them visible to students.",
+      "publishNext": "Count and review the votes first. Publish the reviewed results in a separate step.",
       "publishedNext": "View the published results, or set up the next round below.",
       "nextRound": "Create the next round",
       "howItWorks": "How it works",
@@ -681,6 +705,89 @@
       "roundDetails": "Round details",
       "viewResults": "View results for {title}",
       "cleanupPending": "Round cleanup needs to finish. Use Retry cleanup above before starting a new round."
+    },
+    "emptyRound": {
+      "delete": "Delete Empty Round",
+      "needsPublished": "Publish at least one proposal before opening voting.",
+      "proposalsUnavailable": "Proposal information is unavailable. Refresh this page to try again."
+    },
+    "screens": {
+      "back": "Back to Manage Funding Round",
+      "roundTools": "Round tools",
+      "settingsLink": "Round settings",
+      "testingLink": "Testing tools",
+      "editConfiguration": "Round configuration",
+      "openTitle": "Review projects for voting",
+      "openNote": "These published projects will appear on the ballot. Opening voting locks the voting method and project list.",
+      "publishTitle": "Ready to share the results?",
+      "publishNote": "Publish the reviewed count so students can see the results. This does not recount ballots.",
+      "titles": {
+        "settings": "Round settings",
+        "details": "Round details",
+        "testing": "Testing tools",
+        "open": "Open voting",
+        "publish": "Publish results",
+        "new": "Create a funding round",
+        "count": "Review vote count"
+      },
+      "votingAlreadyStarted": "Voting has already started for this round."
+    },
+    "ranking": {
+      "title": "Published results",
+      "ballots": "Students who voted",
+      "budget": "Round budget",
+      "fundingNote": "Each project receives up to its requested amount, based on its share of the points. Any excess budget remains unallocated.",
+      "leadingProjects": "Leading projects",
+      "places": {
+        "1": "1st",
+        "2": "2nd",
+        "3": "3rd"
+      },
+      "place": "Place {rank}",
+      "shared": "Joint {place}",
+      "funding": "Funding allocated",
+      "points": "Points",
+      "share": "{share} of total points",
+      "noPoints": "No points",
+      "otherProjects": "Other project results",
+      "allProjects": "Project results",
+      "fundedProjects": "Projects receiving funding",
+      "noScoresTitle": "No project scores this round",
+      "noScoresText": "No points were awarded. No funding is allocated and the budget remains available."
+    },
+    "flow": {
+      "chooseSource": "Allow student proposals?",
+      "sources": {
+        "students": {
+          "title": "Student proposals"
+        },
+        "organisers": {
+          "title": "Organiser-provided projects"
+        }
+      },
+      "sourceFixed": "The project source is fixed for this round. Create a new round to use the other workflow.",
+      "briefLabel": "Round description (optional)",
+      "briefHint": "Describe the themes or projects for this round.",
+      "sourceLabel": "Project source: {source}",
+      "prepareTitle": "Prepare voting projects",
+      "preparing": "Project preparation is open",
+      "prepared": "Project preparation is closed",
+      "addProject": "Add a project",
+      "reviewProjects": "Review & publish projects",
+      "finishPreparation": "Finish project preparation",
+      "reopenPreparation": "Reopen project preparation",
+      "preparationClosedNote": "Reopen project preparation in Manage Funding Round before adding more projects.",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "counting": {
+      "title": "Count & review votes",
+      "count": "Count votes",
+      "countAndReview": "Count & review votes",
+      "review": "Review vote count",
+      "beforeCount": "Voting is closed. Count the ballots to review project scores and funding before publishing.",
+      "privateNote": "Private organiser review. These totals and funding allocations are not visible to students until you publish them.",
+      "continueToPublish": "Continue to publication"
     }
   },
   "Footer": {
@@ -697,6 +804,19 @@
     "mail": "Mail us",
     "contactNote": "Contact OpenCharities",
     "email": "info@opencharities.com",
-    "prototype": "University of Innsbruck student prototype. Simulated funds only."
+    "prototype": "University of Innsbruck student prototype. Simulated funds only.",
+    "team": "Meet the Team"
+  },
+  "ProjectTeam": {
+    "title": "Meet the Team",
+    "technical": "Technical Team",
+    "business": "Business Team",
+    "members": {
+      "usama": "Usama Ali",
+      "elias": "Elias Jodok",
+      "hani": "Hani Ahmad",
+      "noah": "Noah Raffael",
+      "luialla": "Luialla Zanetti"
+    }
   }
 }

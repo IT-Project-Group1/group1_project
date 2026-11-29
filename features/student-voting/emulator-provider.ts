@@ -2,7 +2,7 @@ import { collection, doc, getDocFromServer, getDocsFromServer, query, runTransac
 import { getAccountProvider } from "@/lib/account";
 import { getDemoServices } from "@/lib/firebase/client";
 import { getValidatedUser } from "@/lib/firebase/session";
-import { decodeBallot, decodeRound } from "./decode";
+import { decodeBallot, decodeResults, decodeRound } from "./decode";
 import { validChoices, VotingError, votingState } from "./logic";
 import type { VotingProvider, VotingResults } from "./provider";
 
@@ -33,13 +33,14 @@ export function createEmulatorVotingProvider(): VotingProvider {
       if (round.status === "published") {
         const row = await getDocFromServer(doc(db, "givingVotingRounds", round.id, "results", "published"));
         if (!row.exists()) throw new Error("missing_voting_results");
-        results = row.data() as VotingResults;
-        if (results.roundId !== round.id || !Number.isSafeInteger(results.ballotCount) || results.ballotCount < 0
-          || !Array.isArray(results.rows) || results.rows.length !== round.projects.length
-          || results.rows.some(result => !round.projectIds.includes(result.projectId) || !Number.isSafeInteger(result.points) || result.points < 0 || !Number.isSafeInteger(result.fundingCents) || result.fundingCents < 0)
-          || results.rows.reduce((sum, result) => sum + result.fundingCents, results.unallocatedCents) !== round.budgetCents) throw new Error("invalid_voting_results");
+        results = decodeResults(round, row.data());
       }
-      return { round, ballot, results, history, currentRoundId };
+      let countedResults: VotingResults | null = null;
+      if (account?.role === "organiser" && round.status === "closed") {
+        const row = await getDocFromServer(doc(db, "givingVotingRounds", round.id, "results", "counted"));
+        if (row.exists()) countedResults = decodeResults(round, row.data());
+      }
+      return { round, ballot, results, countedResults, history, currentRoundId };
     },
     async cast(roundId, choices) {
       const account = await accounts.current();

@@ -300,6 +300,24 @@
       "reviewHelp": "Hoe voorstellen worden beoordeeld",
       "proposalDetails": "Voorsteldetails",
       "requested": "Aangevraagde financiering: {amount}"
+    },
+    "flow": {
+      "addProject": "Een project toevoegen",
+      "saveProject": "Project opslaan",
+      "saved": "Project opgeslagen. Publiceer het wanneer het klaar is voor de stemming.",
+      "reviewProjects": "Projecten beoordelen en publiceren",
+      "organiserProjects": "Projecten van organisatoren",
+      "studentNote": "De organisatoren leveren de projecten voor deze ronde. Bekijk gepubliceerde projecten en stem zodra de stemming opent.",
+      "preparationOpen": "Projectvoorbereiding is open",
+      "preparationClosed": "Projectvoorbereiding is gesloten",
+      "preparationClosedNote": "De projectvoorbereiding is gesloten. Heropen deze via Financieringsronde beheren om meer projecten toe te voegen.",
+      "draftProject": "Conceptproject",
+      "publishHelp": "Publiceer projecten zodra ze klaar zijn voor de openbare projectlijst. Alleen gepubliceerde projecten doen mee wanneer de stemming opent."
+    },
+    "votingNext": {
+      "title": "Klaar voor de stemming?",
+      "note": "Rond de beoordeling van de projecten af. Ga daarna terug naar de ronde om inzendingen of projectvoorbereiding te sluiten en de stemming te openen.",
+      "continue": "Verder naar de steminstellingen"
     }
   },
   "Navigation": {
@@ -386,7 +404,6 @@
     "photos": {
       "mainAlt": "Studenten werken samen aan een tafel in een bibliotheek.",
       "detailAlt": "Studenten bespreken samen een boek.",
-      "sampleLabel": "Voorbeeldfoto’s · lay-outvoorbeeld",
       "credit": "Foto’s: <yan>Yan Krukau</yan> & <ludovic>Ludovic Delot</ludovic> / Pexels"
     }
   },
@@ -445,9 +462,7 @@
     "emailHint": "Studenten: @student.uibk.ac.at. Organisatoren: @organisors.uibk.ac.at.",
     "studentEmailHint": "Gebruik je e-mailadres op @student.uibk.ac.at.",
     "organiserEmailHint": "Gebruik je e-mailadres op @organisors.uibk.ac.at.",
-    "registrationLimits": "Registratie is beperkt tot 20 studentenaccounts en 2 organisatoraccounts. Je e-maildomein bepaalt je rol.",
-    "studentLimitReached": "Alle 20 studentenplaatsen zijn bezet. Er kunnen geen nieuwe studentenaccounts worden geregistreerd.",
-    "organiserLimitReached": "Beide organisatorplaatsen zijn bezet. Er kunnen geen nieuwe organisatoraccounts worden geregistreerd.",
+    "organiserLimitReached": "Registratie als organisator is momenteel niet beschikbaar. Neem contact op met je projectteam.",
     "emailDomainError": "Gebruik een e-mailadres op @student.uibk.ac.at of @organisors.uibk.ac.at.",
     "profileIncomplete": "Je account mist je voornaam en achternaam. Open Registreren en voltooi de registratie met je huidige e-mailadres en wachtwoord.",
     "chooseSignUpTitle": "Maak je account",
@@ -457,8 +472,8 @@
     "studentSignUp": "Registreren als student",
     "organiserSignUpTitle": "Maak een organisatoraccount",
     "studentSignUpTitle": "Maak een studentenaccount",
-    "organiserSignUpLead": "Gebruik je e-mailadres bij @organisors.uibk.ac.at. Er kunnen maximaal 2 organisatoraccounts worden geregistreerd.",
-    "studentSignUpLead": "Gebruik je e-mailadres bij @student.uibk.ac.at. Er kunnen maximaal 20 studentenaccounts worden geregistreerd.",
+    "organiserSignUpLead": "Gebruik je e-mailadres bij @organisors.uibk.ac.at.",
+    "studentSignUpLead": "Gebruik je e-mailadres bij @student.uibk.ac.at.",
     "editNameTitle": "Bewerk je profiel",
     "editNameLead": "Werk je priveprofiel bij. Je e-mailadres en accountrol blijven hetzelfde.",
     "saveName": "Profiel opslaan",
@@ -477,7 +492,7 @@
     "lead": "Ruimte voor jouw voorstellen, met heldere regels voor beoordeling en gesimuleerde financiering.",
     "accounts": {
       "title": "Wie kan voorstellen indienen?",
-      "text": "Studenten gebruiken @student.uibk.ac.at (maximaal 20 accounts). Organisatoren gebruiken @organisors.uibk.ac.at (maximaal 2 accounts). Voornaam, achternaam, e-mailadres en wachtwoord zijn verplicht. Je e-maildomein bepaalt je rol, niet de registratievolgorde. Naam en e-mailadres blijven prive."
+      "text": "Studenten gebruiken @student.uibk.ac.at. Organisatoren gebruiken @organisors.uibk.ac.at. Voornaam, achternaam, e-mailadres en wachtwoord zijn verplicht. Je e-maildomein bepaalt je rol, niet de registratievolgorde. Naam en e-mailadres blijven prive."
     },
     "projects": {
       "title": "Wat bevat een voorstel?",
@@ -489,7 +504,7 @@
     },
     "funding": {
       "title": "Hoe werkt financiering?",
-      "text": "Het gesimuleerde budget van EUR 100.000 wordt naar verhouding van projectpunten verdeeld. Overgebleven centen gaan naar de grootste rest, met projectreferentie als vaste beslisregel bij gelijkheid. Aangevraagde bedragen zijn geen bovengrens. Zonder stembiljetten wordt geen financiering toegekend. Resultaten worden pas openbaar na sluiting en publicatie door de organisator. Er vindt geen echte betaling plaats."
+      "text": "Het gesimuleerde budget van EUR 100.000 wordt naar verhouding van projectpunten verdeeld. Overgebleven centen gaan naar de grootste rest, met projectreferentie als vaste beslisregel bij gelijkheid. Elk project ontvangt maximaal het aangevraagde bedrag; het overschot blijft onverdeeld. Zonder stembiljetten wordt geen financiering toegekend. Resultaten worden pas openbaar na sluiting en publicatie door de organisator. Er vindt geen echte betaling plaats."
     },
     "privacy": {
       "title": "Wat is openbaar?",
@@ -529,12 +544,12 @@
       "approval": "Elke student selecteert een of meer projecten. Elk geselecteerd project krijgt een punt.",
       "ranked": "Elke student rangschikt alle projecten een keer. Bij N projecten krijgen de plaatsen N, N-1, ... , 1 punten."
     },
-    "fundingRule": "Financiering wordt naar verhouding van de punten verdeeld en op centen afgerond. Overgebleven centen gaan naar de grootste rest, daarna op projectreferentie. Aangevraagde bedragen zijn geen bovengrens. Zonder stembiljetten blijft het budget onverdeeld.",
+    "fundingRule": "Financiering volgt het aandeel van elk project in de punten, afgerond op centen, en is nooit hoger dan het aangevraagde bedrag. Het overschot blijft onverdeeld. Zonder punten blijft het budget onverdeeld.",
     "createRound": "Ronde maken",
     "saveConfiguration": "Ronde-instellingen opslaan",
     "openRound": "Stemming openen",
     "closeRound": "Stemming sluiten",
-    "publishResults": "Resultaten tellen en publiceren",
+    "publishResults": "Resultaten publiceren",
     "methodLocked": "De stemming is gestart. De titel, toelichting, methode en projecten zijn vastgezet. Sluit de stemming wanneer je klaar bent om de stemmen te tellen.",
     "working": "Even geduld",
     "actionSaved": "Ronde bijgewerkt.",
@@ -547,11 +562,15 @@
       },
       "close": {
         "title": "Stemming definitief sluiten?",
-        "text": "Er worden geen stemmen meer geaccepteerd. Deze ronde kan niet opnieuw worden geopend. Daarna kun je de stemmen tellen en de resultaten publiceren."
+        "text": "De stemming voor {title} sluiten? Studenten kunnen daarna niet meer stemmen. Vervolgens kun je de stemmen tellen en de resultaten alleen voor organisatoren controleren."
       },
       "publish": {
         "title": "Definitieve resultaten publiceren?",
-        "text": "Stembiljetten worden volgens de vastgelegde regels geteld. Totale punten en gesimuleerde financiering worden openbaar. Individuele keuzes van studenten blijven prive."
+        "text": "De gecontroleerde resultaten voor {title} publiceren? Studenten kunnen daarna de definitieve scores en financiering zien."
+      },
+      "delete-empty": {
+        "title": "Deze lege ronde verwijderen?",
+        "text": "“{title}” verwijderen? De lege ronde en de indieninstellingen worden verwijderd. Accounts en andere rondes blijven behouden. Dit kan niet ongedaan worden gemaakt."
       }
     },
     "states": {
@@ -620,7 +639,12 @@
       "demo-submissions-closed": "Open de inzendingen voor deze ronde voordat je demovoorstellen toevoegt.",
       "cannot-delete-current-round": "Een actieve ronde kan niet worden verwijderd. Sluit de stemming en publiceer eerst de resultaten.",
       "delete-published-round-only": "Alleen afgeronde rondes met gepubliceerde resultaten kunnen worden verwijderd.",
-      "round-delete-incomplete": "Het verwijderen kon niet worden afgerond. Controleer de emulatorverbinding, inclusief Storage voor afbeeldingen, en probeer het opruimen opnieuw."
+      "round-delete-incomplete": "Het verwijderen kon niet worden afgerond. Controleer de emulatorverbinding, inclusief Storage voor afbeeldingen, en probeer het opruimen opnieuw.",
+      "empty-draft-only": "Alleen de huidige ronde kan zo worden verwijderd, voordat de stemming begint.",
+      "round-not-empty": "Deze ronde bevat voorstellen of stemgegevens en kan niet als lege ronde worden verwijderd.",
+      "proposal-source-locked": "De projectbron kan na het aanmaken van deze ronde niet meer worden gewijzigd.",
+      "close-before-counting": "Sluit de stemming voordat je de stemmen telt.",
+      "count-before-publishing": "Tel en controleer de stemmen voordat je de resultaten publiceert."
     },
     "resultsLead": "Bekijk de uitslag en de verdeling van het budget nadat de organisator de resultaten heeft gepubliceerd.",
     "resultsWaiting": "De resultaten zijn nog niet gepubliceerd. Ze verschijnen hier zodra de organisator ze publiceert.",
@@ -644,7 +668,7 @@
     "reviewStepNote": "Beoordeel inzendingen en publiceer de projecten die op het stembiljet komen. Beoordelen blijft mogelijk nadat de inzendingen zijn gesloten.",
     "closeProposalsFirst": "Sluit de inzendingen voordat je de stemming opent.",
     "readyToVote": "Als de inzendingen gesloten zijn en minstens een project gepubliceerd is, kun je de stemming openen.",
-    "closedNextStep": "De stemming is gesloten. Tel en publiceer de resultaten wanneer je klaar bent; studenten kunnen ze voor publicatie niet zien.",
+    "closedNextStep": "De stemming is gesloten. Tel en controleer de resultaten eerst alleen voor organisatoren en publiceer ze daarna.",
     "manualVotingNote": "De organisator opent en sluit de stemming met de rondeknoppen.",
     "addDemoProposals": "4 demovoorstellen toevoegen",
     "demoNote": "Tijdelijk testen: deze knop voegt vier gepubliceerde demovoorstellen toe terwijl inzendingen open zijn. Sluit daarna de inzendingen en open de stemming om met een studentaccount te testen. Opnieuw klikken voegt geen duplicaten toe.",
@@ -667,7 +691,7 @@
       "editSettings": "Ronde-instellingen aanpassen",
       "votingNext": "Studenten kunnen stemmen. Sluit de stemming wanneer je klaar bent om de stemmen te tellen.",
       "publishTitle": "Klaar om resultaten te publiceren",
-      "publishNext": "De stemming is gesloten. Tel en publiceer de resultaten om ze zichtbaar te maken voor studenten.",
+      "publishNext": "Tel en controleer eerst de stemmen. Publiceer de gecontroleerde resultaten in een aparte stap.",
       "publishedNext": "Bekijk de gepubliceerde resultaten of stel hieronder de volgende ronde in.",
       "nextRound": "De volgende ronde maken",
       "howItWorks": "Hoe het werkt",
@@ -681,6 +705,89 @@
       "roundDetails": "Rondedetails",
       "viewResults": "Bekijk resultaten voor {title}",
       "cleanupPending": "Het opruimen van de ronde moet nog worden afgerond. Kies hierboven Opruimen opnieuw proberen voordat je een nieuwe ronde start."
+    },
+    "emptyRound": {
+      "delete": "Lege ronde verwijderen",
+      "needsPublished": "Publiceer minstens één voorstel voordat je de stemming opent.",
+      "proposalsUnavailable": "Voorstelinformatie is niet beschikbaar. Vernieuw deze pagina om het opnieuw te proberen."
+    },
+    "screens": {
+      "back": "Terug naar financieringsronde beheren",
+      "roundTools": "Rondeopties",
+      "settingsLink": "Ronde-instellingen",
+      "testingLink": "Testhulpmiddelen",
+      "editConfiguration": "Ronde instellen",
+      "openTitle": "Projecten voor de stemming bekijken",
+      "openNote": "Deze gepubliceerde projecten verschijnen op het stembiljet. Na het openen kunnen de stemmethode en projectlijst niet meer worden aangepast.",
+      "publishTitle": "Klaar om de resultaten te delen?",
+      "publishNote": "Publiceer de gecontroleerde telling zodat studenten de resultaten kunnen zien. De stemmen worden niet opnieuw geteld.",
+      "titles": {
+        "settings": "Ronde-instellingen",
+        "details": "Rondedetails",
+        "testing": "Testhulpmiddelen",
+        "open": "Stemming openen",
+        "publish": "Resultaten publiceren",
+        "new": "Een financieringsronde aanmaken",
+        "count": "Stemtelling controleren"
+      },
+      "votingAlreadyStarted": "De stemming is voor deze ronde al gestart."
+    },
+    "ranking": {
+      "title": "Gepubliceerde resultaten",
+      "ballots": "Studenten die hebben gestemd",
+      "budget": "Rondebudget",
+      "fundingNote": "Elk project ontvangt maximaal het aangevraagde bedrag, op basis van zijn aandeel in de punten. Het resterende budget blijft onverdeeld.",
+      "leadingProjects": "Hoogst geplaatste projecten",
+      "places": {
+        "1": "1e",
+        "2": "2e",
+        "3": "3e"
+      },
+      "place": "Plaats {rank}",
+      "shared": "Gedeelde {place}",
+      "funding": "Toegewezen financiering",
+      "points": "Punten",
+      "share": "{share} van het puntentotaal",
+      "noPoints": "Geen punten",
+      "otherProjects": "Overige projectresultaten",
+      "allProjects": "Projectresultaten",
+      "fundedProjects": "Projecten met financiering",
+      "noScoresTitle": "Geen projectscores in deze ronde",
+      "noScoresText": "Er zijn geen punten toegekend. Er wordt geen financiering toegewezen en het budget blijft beschikbaar."
+    },
+    "flow": {
+      "chooseSource": "Voorstellen van studenten toestaan?",
+      "sources": {
+        "students": {
+          "title": "Voorstellen van studenten"
+        },
+        "organisers": {
+          "title": "Projecten van organisatoren"
+        }
+      },
+      "sourceFixed": "De projectbron staat voor deze ronde vast. Maak een nieuwe ronde aan om de andere werkwijze te gebruiken.",
+      "briefLabel": "Rondebeschrijving (optioneel)",
+      "briefHint": "Beschrijf de thema’s of projecten voor deze ronde.",
+      "sourceLabel": "Projectbron: {source}",
+      "prepareTitle": "Projecten voor de stemming voorbereiden",
+      "preparing": "Projectvoorbereiding is open",
+      "prepared": "Projectvoorbereiding is gesloten",
+      "addProject": "Een project toevoegen",
+      "reviewProjects": "Projecten beoordelen en publiceren",
+      "finishPreparation": "Projectvoorbereiding afronden",
+      "reopenPreparation": "Projectvoorbereiding heropenen",
+      "preparationClosedNote": "Heropen de projectvoorbereiding via Financieringsronde beheren om meer projecten toe te voegen.",
+      "yes": "Ja",
+      "no": "Nee"
+    },
+    "counting": {
+      "title": "Stemmen tellen en controleren",
+      "count": "Stemmen tellen",
+      "countAndReview": "Stemmen tellen en controleren",
+      "review": "Stemtelling controleren",
+      "beforeCount": "De stemming is gesloten. Tel de stemmen om de projectscores en financiering te controleren voordat je publiceert.",
+      "privateNote": "Alleen voor organisatoren. Studenten zien deze totalen en financiering pas nadat je ze publiceert.",
+      "continueToPublish": "Verder naar publicatie"
     }
   },
   "Footer": {
@@ -697,6 +804,19 @@
     "mail": "Mail ons",
     "contactNote": "Contact met OpenCharities",
     "email": "info@opencharities.com",
-    "prototype": "Studentenprototype van de Universiteit Innsbruck. Alleen gesimuleerde middelen."
+    "prototype": "Studentenprototype van de Universiteit Innsbruck. Alleen gesimuleerde middelen.",
+    "team": "Maak kennis met het team"
+  },
+  "ProjectTeam": {
+    "title": "Maak kennis met het team",
+    "technical": "Technisch team",
+    "business": "Business-team",
+    "members": {
+      "usama": "Usama Ali",
+      "elias": "Elias Jodok",
+      "hani": "Hani Ahmad",
+      "noah": "Noah Raffael",
+      "luialla": "Luialla Zanetti"
+    }
   }
 }

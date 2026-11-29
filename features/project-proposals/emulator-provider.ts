@@ -2,6 +2,7 @@ import { addDoc, collection, deleteDoc, doc, getDocFromServer, getDocsFromServer
 import { deleteObject, getBytes, ref, uploadBytes } from "firebase/storage";
 import { getAccountProvider } from "@/lib/account";
 import { getDemoServices, getDemoStorage } from "@/lib/firebase/client";
+import { canSubmitProposal, isProposalSource } from "@/lib/proposal-source";
 import type { Proposal, ProposalProvider } from "./provider";
 import { normaliseProposal } from "./validation";
 import { imageContentType, imagePath, MAX_IMAGE_BYTES, validImageReference, validImageUpload } from "./image-validation";
@@ -53,6 +54,9 @@ export function createEmulatorProposalProvider(): ProposalProvider {
       const { db } = getDemoServices();
       const schedule = await getDocFromServer(doc(db, "givingRoundSchedules", "university"));
       if (!schedule.exists()) throw new Error("proposal_window_required");
+      const source: unknown = schedule.data().proposalSource;
+      if (source !== undefined && !isProposalSource(source)) throw new Error("invalid_proposal_source");
+      if (!canSubmitProposal(source, account.role)) throw new Error("proposal_organiser_only");
       const scope = typeof schedule.data().activeRoundId === "string" ? { votingRoundId: schedule.data().activeRoundId as string } : {};
       if (image) {
         const record = doc(collection(db, "givingProposals"));

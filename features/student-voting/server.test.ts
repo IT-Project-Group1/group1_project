@@ -8,6 +8,23 @@ function store() {
   put("givingRounds/university", { budgetCents: 100 });
   put("givingRoundSchedules/university", { proposalOpensAt: 100, proposalClosesAt: 1000, votingOpensAt: 1000, votingClosesAt: 3000, submissionsEnabled: false });
   const api: ReturnType<typeof createVotingAdminStore> = {
+    async transaction(work) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const snapshot = structuredClone(docs), deletes: string[] = [];
+        const result = await work({
+          get: path => Promise.resolve(structuredClone(snapshot.get(path) ?? null)),
+          list: collection => Promise.resolve([...snapshot.entries()].filter(([path]) => path.startsWith(collection + "/") && path.split("/").length === collection.split("/").length + 1).map(([, row]) => structuredClone(row))),
+          erase: paths => { deletes.push(...paths); },
+        });
+        if (JSON.stringify([...snapshot]) !== JSON.stringify([...docs])) {
+          if (attempt < 2) continue;
+          throw new VotingServerError("round-changed", 409);
+        }
+        deletes.forEach(path => docs.delete(path));
+        return result;
+      }
+      throw new VotingServerError("round-changed", 409);
+    },
     get: path => Promise.resolve(structuredClone(docs.get(path) ?? null)),
     list: collection => Promise.resolve(structuredClone([...docs.entries()].filter(([path]) => path.startsWith(collection + "/") && path.split("/").length === collection.split("/").length + 1).map(([, doc]) => doc))),
     commit(writes) {
@@ -42,6 +59,85 @@ function deletionStore() {
   return s;
 }
 describe("trusted voting round management", () => {
+  it.each(["students", "organisers"] as const)("persists the %s project source and locks it after creation", async proposalSource => {
+    const s = store();
+    const configuration = { title: "Interview round", method: "single" as const, proposalSource };
+    const id = await manageVotingRound(s.api, { action: "create", configuration });
+    expect(s.docs.get(`givingVotingRounds/${id}`)?.data).toMatchObject({ proposalSource, includeLegacyProposals: proposalSource === "students" });
+    expect(s.docs.get("givingRoundSchedules/university")?.data).toMatchObject({ proposalSource, submissionsEnabled: proposalSource === "organisers" });
+    const before = structuredClone([...s.docs]);
+    await expect(manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { ...configuration, proposalSource: proposalSource === "students" ? "organisers" : "students" } })).rejects.toMatchObject({ code: "proposal-source-locked" });
+    expect([...s.docs]).toEqual(before);
+    await manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { title: "Updated description", method: "ranked" } });
+    expect(s.docs.get("givingRoundSchedules/university")?.data).toMatchObject({ proposalSource, submissionsEnabled: proposalSource === "organisers" });
+  });
+  it("defaults old clients to student proposals and rejects unknown sources", async () => {
+    const s = store();
+    await expect(manageVotingRound(s.api, { action: "create", configuration: { title: "Invalid source", method: "single", proposalSource: "everyone" } })).rejects.toMatchObject({ code: "invalid-configuration" });
+    const id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Old client", method: "single" } });
+    expect(s.docs.get(`givingVotingRounds/${id}`)?.data.proposalSource).toBe("students");
+  });
+  it("freezes only scoped projects after organiser preparation finishes", async () => {
+    const s = store();
+    const id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Organiser projects", method: "ranked", proposalSource: "organisers" } });
+    const project = { roundId: "university", status: "published", title: "Campus garden", description: "A shared garden on the university campus.", requestedCents: 100 };
+    s.put("givingProposals/legacy", project);
+    s.put("givingProposals/current", { ...project, votingRoundId: id });
+    await expect(manageVotingRound(s.api, { action: "open", roundId: id })).rejects.toMatchObject({ code: "proposals-still-open" });
+    s.put("givingRoundSchedules/university", { ...s.docs.get("givingRoundSchedules/university")!.data, submissionsEnabled: false });
+    await manageVotingRound(s.api, { action: "open", roundId: id });
+    expect(s.docs.get(`givingVotingRounds/${id}`)?.data.projectIds).toEqual(["current"]);
+  });
+  it.each([false, true])("deletes an empty current draft with submissions enabled=%s and preserves accounts", async submissionsEnabled => {
+    const s = store();
+    s.put("givingAccounts/student", { role: "participant" });
+    s.put("givingAccountQuotas/participant", { count: 1 });
+    const id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Empty round", method: "single" } }, 1500);
+    s.put("givingRoundSchedules/university", { ...s.docs.get("givingRoundSchedules/university")!.data, submissionsEnabled });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600)).rejects.toMatchObject({ code: "organiser-required" });
+    await manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser");
+    for (const path of [`givingVotingRounds/${id}`, "givingVotingSettings/university", "givingRoundSchedules/university"]) expect(s.docs.has(path)).toBe(false);
+    for (const path of ["givingAccounts/student", "givingAccountQuotas/participant", "givingRounds/university"]) expect(s.docs.has(path)).toBe(true);
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1700, "organiser")).resolves.toBe(id);
+    await expect(manageVotingRound(s.api, { action: "create", configuration: { title: "New round", method: "approval" } }, 1800)).resolves.not.toBe(id);
+  });
+  it.each(["submitted", "shortlisted", "rejected", "published"])("refuses empty-round deletion with a %s proposal without changing data", async status => {
+    const s = store(), id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Not empty", method: "single" } });
+    s.put("givingProposals/project", { votingRoundId: id, status });
+    const before = structuredClone([...s.docs]);
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "round-not-empty" });
+    expect([...s.docs]).toEqual(before);
+  });
+  it.each(["open", "closed", "published"])("does not cancel a %s round even without ballots", async status => {
+    const s = store(), id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Voting phase", method: "single" } });
+    s.put(`givingVotingRounds/${id}`, { ...s.docs.get(`givingVotingRounds/${id}`)!.data, status });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "empty-draft-only" });
+    expect(s.docs.has(`givingVotingRounds/${id}`)).toBe(true);
+  });
+  it.each(["ballots/student", "results/published"])("protects an inconsistent draft with existing %s", async suffix => {
+    const s = store(), id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Existing records", method: "single" } });
+    s.put(`givingVotingRounds/${id}/${suffix}`, { choices: [] });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "round-not-empty" });
+    expect(s.docs.has(`givingVotingRounds/${id}/${suffix}`)).toBe(true);
+  });
+  it("protects legacy proposals but ignores proposals explicitly belonging to another round", async () => {
+    const s = store(), id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Legacy scope", method: "single" } });
+    s.put("givingProposals/legacy", { status: "submitted" });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "round-not-empty" });
+    s.put(`givingVotingRounds/${id}`, { ...s.docs.get(`givingVotingRounds/${id}`)!.data, includeLegacyProposals: false });
+    s.put("givingProposals/other", { votingRoundId: "another-round", status: "submitted" });
+    await manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser");
+    expect(s.docs.has("givingProposals/legacy")).toBe(true);
+    expect(s.docs.has("givingProposals/other")).toBe(true);
+  });
+  it("never clears another current round or mismatched submission settings", async () => {
+    const s = store(), id = await manageVotingRound(s.api, { action: "create", configuration: { title: "Changed round", method: "single" } });
+    s.put("givingRoundSchedules/university", { ...s.docs.get("givingRoundSchedules/university")!.data, activeRoundId: "different" });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "round-changed" });
+    s.put("givingVotingSettings/university", { roundId: "different" });
+    await expect(manageVotingRound(s.api, { action: "delete-empty", roundId: id }, 1600, "organiser")).rejects.toMatchObject({ code: "empty-draft-only" });
+    expect(s.docs.get("givingVotingSettings/university")?.data.roundId).toBe("different");
+  });
   it("deletes previous round data while preserving accounts, current data and shared pictures", async () => {
     const s = deletionStore(), images = vi.spyOn(s.api, "deleteImage");
     const current = structuredClone(s.docs.get("givingVotingRounds/current")!.data);
@@ -140,6 +236,7 @@ describe("trusted voting round management", () => {
     expect(s.docs.get(`givingVotingRounds/${first}`)?.data.opensAt).toBe(1700);
     await manageVotingRound(s.api, { action: "close", roundId: first }, 1800);
     expect(s.docs.has(`givingVotingRounds/${first}/results/published`)).toBe(false);
+    await manageVotingRound(s.api, { action: "count", roundId: first }, 1900);
     await manageVotingRound(s.api, { action: "publish", roundId: first }, 1900);
     const second = await manageVotingRound(s.api, { action: "create", configuration: { title: "Winter 2026", method: "ranked" } }, 2000);
     await expect(manageVotingRound(s.api, { action: "open", roundId: second }, 2100)).rejects.toMatchObject({ code: "no-published-projects" });
@@ -195,10 +292,22 @@ describe("trusted voting round management", () => {
     expect(JSON.stringify(s.docs.get(path)?.data)).not.toContain("private-owner");
     await expect(manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { title: "New title", method: "approval" } }, 1500)).rejects.toMatchObject({ code: "method-locked" });
     s.put(`${path}/ballots/student-uid`, { choices: ["a"], castAt: 1500 });
+    await expect(manageVotingRound(s.api, { action: "count", roundId: id }, 1600)).rejects.toMatchObject({ code: "close-before-counting" });
     await expect(manageVotingRound(s.api, { action: "publish", roundId: id }, 1600)).rejects.toMatchObject({ code: "close-before-publishing" });
     await manageVotingRound(s.api, { action: "close", roundId: id }, 1600);
     await expect(manageVotingRound(s.api, { action: "open", roundId: id }, 1600)).rejects.toMatchObject({ code: "method-locked" });
+    await expect(manageVotingRound(s.api, { action: "publish", roundId: id }, 1600)).rejects.toMatchObject({ code: "count-before-publishing" });
+    expect(s.docs.has(`${path}/results/published`)).toBe(false);
+    await manageVotingRound(s.api, { action: "count", roundId: id }, 1600);
+    const counted = structuredClone(s.docs.get(`${path}/results/counted`));
+    expect(s.docs.get(path)?.data.status).toBe("closed");
+    expect(s.docs.has(`${path}/results/published`)).toBe(false);
+    await manageVotingRound(s.api, { action: "count", roundId: id }, 1600);
+    expect(s.docs.get(`${path}/results/counted`)).toEqual(counted);
+    const readBallots = vi.spyOn(s.api, "list");
     await manageVotingRound(s.api, { action: "publish", roundId: id }, 1600);
+    expect(readBallots).not.toHaveBeenCalled();
+    expect(s.docs.get(`${path}/results/published`)?.data).toEqual(counted?.data);
     const result = s.docs.get(`${path}/results/published`)!.data;
     expect(result.ballotCount).toBe(1); expect(result.totalPoints).toBe(1);
     expect(JSON.stringify(result)).not.toContain("student-uid");

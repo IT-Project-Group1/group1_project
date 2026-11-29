@@ -8,6 +8,22 @@ const input = { title: "Student meals", description: "A proposal to provide more
 const owner: AccountSession = { id: "owner", email: "owner@organisors.uibk.ac.at", firstName: "Test", lastName: "Owner", role: "organiser" };
 
 describe("proposal review and publication", () => {
+  it("reserves organiser-provided projects for organisers and publishes without student shortlisting", async () => {
+    let account: AccountSession = { ...owner, role: "participant" };
+    const provider = createFixtureProposalProvider([], () => account, () => "organisers");
+    await expect(provider.submit(input, imageUpload())).rejects.toThrow("proposal_organiser_only");
+    expect(await provider.list()).toEqual([]);
+    account = owner;
+    const project = await provider.submit(input, imageUpload());
+    account = { ...owner, role: "participant" };
+    expect(await provider.list()).toEqual([]);
+    await expect(provider.publish(project.id)).rejects.toThrow("proposal_organiser_required");
+    account = owner;
+    await provider.publish(project.id);
+    account = { ...owner, role: "participant" };
+    expect(await provider.list()).toEqual([{ ...project, status: "published" }]);
+    expect(await provider.imageBytes(project.image!)).toEqual(imageUpload().bytes);
+  });
   it("keeps pictures optional and hides stored pictures until publication", async () => {
     let account: AccountSession | null = owner;
     const provider = createFixtureProposalProvider([], () => account);

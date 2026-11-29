@@ -36,18 +36,26 @@ describe("account eligibility and capacity", () => {
     expect(owner).toMatchObject({ role: "organiser", firstName: "Test", lastName: "Account" });
     await expect(provider.signUp(registration)).rejects.toThrow("auth/email-already-in-use");
     expect((await provider.signUp({ ...registration, email: "second@organisors.uibk.ac.at" })).role).toBe("organiser");
-    await expect(provider.signUp({ ...registration, email: "third@organisors.uibk.ac.at" })).rejects.toMatchObject({ code: "account/organiser-limit" });
+    expect((await provider.signUp({ ...registration, email: "third@organisors.uibk.ac.at" })).role).toBe("organiser");
+    await expect(provider.signUp({ ...registration, email: "fourth@organisors.uibk.ac.at" })).rejects.toMatchObject({ code: "account/organiser-limit" });
   });
-  it("allows 20 students and only one winner racing for the final place", async () => {
+  it("keeps student registration open beyond the former limit without using organiser places", async () => {
     const provider = createFixtureAccountProvider();
-    for (let i = 0; i < 19; i++) await provider.signUp({ ...registration, email: `student${i}@student.uibk.ac.at` });
+    for (let i = 0; i < 100; i++) await provider.signUp({ ...registration, email: `student${i}@student.uibk.ac.at` });
     const results = await Promise.allSettled(["a", "b"].map(name => provider.signUp({ ...registration, email: `${name}@student.uibk.ac.at` })));
-    expect(results.filter(result => result.status === "fulfilled")).toHaveLength(1);
-    expect(results.find(result => result.status === "rejected")).toMatchObject({ reason: { code: "account/student-limit" } });
+    expect(results.filter(result => result.status === "fulfilled")).toHaveLength(2);
     await provider.signOut();
     await provider.signIn("student0@student.uibk.ac.at", registration.password);
-    await expect(provider.signUp({ ...registration, email: "extra@student.uibk.ac.at" })).rejects.toMatchObject({ code: "account/student-limit" });
+    await expect(provider.signUp({ ...registration, email: "extra@student.uibk.ac.at" })).resolves.toMatchObject({ role: "participant" });
     expect((await provider.signUp(registration)).role).toBe("organiser");
+  });
+  it("allows only one registration to take the third organiser place", async () => {
+    const provider = createFixtureAccountProvider();
+    await provider.signUp(registration);
+    await provider.signUp({ ...registration, email: "second@organisors.uibk.ac.at" });
+    const results = await Promise.allSettled(["a", "b"].map(name => provider.signUp({ ...registration, email: `${name}@organisors.uibk.ac.at` })));
+    expect(results.filter(result => result.status === "fulfilled")).toHaveLength(1);
+    expect(results.find(result => result.status === "rejected")).toMatchObject({ reason: { code: "account/organiser-limit" } });
   });
   it("signs in/out without changing capacity, exposes copies and notifies listeners", async () => {
     const provider = createFixtureAccountProvider();

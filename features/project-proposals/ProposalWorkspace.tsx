@@ -12,6 +12,7 @@ import { parseEuros, validateProposal } from "./validation";
 import type { Proposal, ProposalErrors, ProposalImageUpload, ReviewDecision } from "./provider";
 import { prepareProposalImage } from "./prepare-image";
 import { ProposalPicture } from "./ProposalPicture";
+import { canSubmitProposal } from "@/lib/proposal-source";
 
 function formText(data: FormData, name: string) {
   const value = data.get(name);
@@ -30,7 +31,9 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
   const [loading, setLoading] = useState(true);
   const { session, loading: accountLoading } = useAccount();
   const round = useRoundSchedule(session?.id, accountLoading);
-  const submissionsOpen = !round.loading && !round.failed && submissionState(round.schedule, round.now) === "open";
+  const organiserProvided = round.schedule?.proposalSource === "organisers";
+  const collectionOpen = !round.loading && !round.failed && submissionState(round.schedule, round.now) === "open";
+  const submissionsOpen = collectionOpen && canSubmitProposal(round.schedule?.proposalSource, session?.role);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const [errors, setErrors] = useState<ProposalErrors>({});
@@ -127,12 +130,14 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
   const scoped = round.schedule?.activeRoundId ? saved.filter(proposal => proposal.votingRoundId === round.schedule!.activeRoundId || (!proposal.votingRoundId && round.schedule!.includeLegacyProposals)) : saved;
   const visible = managing ? scoped : scoped.filter(proposal => proposal.status === "published");
   const disabled = busy || loading || accountLoading || !session || !connected || !submissionsOpen;
+  const statusLabel = organiserProvided ? organiser ? collectionOpen ? "flow.preparationOpen" : "flow.preparationClosed" : "flow.organiserProjects"
+    : collectionOpen ? "timeline.states.open" : "timeline.states.closed";
   return (
     <section className="grid gap-6" aria-labelledby="workspace-heading">
       <Card accent="blue" className="grid gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 id="workspace-heading" className="m-0 break-words">{round.schedule?.roundTitle ?? t("title")}</h1>
-          {!round.loading && !round.failed && <Badge tone={submissionsOpen ? "success" : "neutral"}>{t(submissionsOpen ? "timeline.states.open" : "timeline.states.closed")}</Badge>}
+          {!round.loading && !round.failed && <Badge tone={organiserProvided && !organiser ? "info" : collectionOpen ? "success" : "neutral"}>{t(statusLabel)}</Badge>}
         </div>
         {round.loading && <p role="status" className="m-0">{t("timeline.loading")}</p>}
         {round.failed && <div className="grid gap-3"><p role="alert" className="m-0">{t("clarity.roundLoadError")}</p><div><Button variant="secondary" onClick={() => window.location.reload()}>{t("retry")}</Button></div></div>}
@@ -142,17 +147,17 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
       </Card>
       <nav aria-label={t("sectionNavigation")} className="flex flex-wrap gap-3">
         <Link href="/giving" className={buttonClassName} data-variant={view === "published" ? "primary" : "secondary"} aria-current={view === "published" ? "page" : undefined}>{t("publishedTab")}</Link>
-        <Link href={{ pathname: "/giving", query: { view: "submit" } }} className={buttonClassName} data-variant={view === "submit" ? "primary" : "secondary"} aria-current={view === "submit" ? "page" : undefined}>{t("submitTab")}</Link>
+        {!round.loading && (!organiserProvided || organiser) && <Link href={{ pathname: "/giving", query: { view: "submit" } }} className={buttonClassName} data-variant={view === "submit" ? "primary" : "secondary"} aria-current={view === "submit" ? "page" : undefined}>{t(organiserProvided ? "flow.addProject" : "submitTab")}</Link>}
         {organiser && <Link href={{ pathname: "/giving", query: { view: "manage" } }} className={buttonClassName} data-variant={view === "manage" ? "primary" : "secondary"} aria-current={view === "manage" ? "page" : undefined}>{t("manageTab")}</Link>}
       </nav>
       {view === "manage" && !organiser && !accountLoading && <Card accent="yellow">{t("manageOnly")}</Card>}
       {accountLoading && <p role="status">{t("loading")}</p>}
       {(view === "published" || managing) && loading && <p role="status">{t("loading")}</p>}
       {!loading && !connected && <div><Button variant="secondary" onClick={reconnect} disabled={busy}>{t("retry")}</Button></div>}
-      {view === "submit" && <Card accent="mint" className="grid gap-4">
-        <h2>{t("formTitle")}</h2>
+      {view === "submit" && (organiserProvided && !organiser ? <Card accent="blue" className="grid gap-4"><h2>{t("flow.organiserProjects")}</h2><p className="m-0">{t("flow.studentNote")}</p><div><Link href="/voting" className={buttonClassName}>{t("clarity.goToVoting")}</Link></div></Card> : <Card accent="mint" className="grid gap-4">
+        <h2>{t(organiserProvided ? "flow.addProject" : "formTitle")}</h2>
         {!accountLoading && !session && <div className="grid gap-3"><p className="m-0">{t("signInFirst")}</p><div><Link href="/sign-in" className={buttonClassName}>{t("signIn")}</Link></div></div>}
-        {session && !round.loading && !round.failed && !submissionsOpen && <p className="m-0">{t("clarity.closedFormNote")}</p>}
+        {session && !round.loading && !round.failed && !submissionsOpen && <p className="m-0">{t(organiserProvided ? "flow.preparationClosedNote" : "clarity.closedFormNote")}</p>}
         <form onSubmit={submit} noValidate className={session && submissionsOpen ? "grid gap-4" : "hidden"} aria-busy={busy}>
           <Input id="proposal-title" name="title" label={t("fields.title")} hint={t("hints.title")} maxLength={120} required disabled={disabled} error={errors.title ? t("errors.title") : undefined} />
           <Input id="proposal-description" name="description" label={t("fields.description")} hint={t("hints.description")} maxLength={2000} required disabled={disabled} error={errors.description ? t("errors.description") : undefined} />
@@ -162,19 +167,20 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
           {image && <div className="grid gap-3"><p className="m-0 font-semibold">{t("imagePreview")}</p><ProposalPicture preview={image} title={t("formTitle")} /></div>}
           {imageSelected && <div><Button variant="secondary" disabled={busy} onClick={removeImage}>{t("removeImage")}</Button></div>}
           <p className="oc-muted m-0">{t("requestNote")}</p>
-          <div><Button type="submit" disabled={disabled || preparingImage || !!imageError}>{busy ? t("working") : t("submit")}</Button></div>
+          <div><Button type="submit" disabled={disabled || preparingImage || !!imageError}>{busy ? t("working") : t(organiserProvided ? "flow.saveProject" : "submit")}</Button></div>
         </form>
-      </Card>}
-      {notice && <p role={notice === "saved" || notice === "reviewed" || notice === "published" ? "status" : "alert"} className="m-0">{t(notice)}</p>}
+      </Card>)}
+      {notice && <p role={notice === "saved" || notice === "reviewed" || notice === "published" ? "status" : "alert"} className="m-0">{t(notice === "saved" && organiserProvided ? "flow.saved" : notice)}</p>}
+      {notice === "saved" && organiserProvided && organiser && <div><Link href={{ pathname: "/giving", query: { view: "manage" } }} className={buttonClassName}>{t("flow.reviewProjects")}</Link></div>}
       {(view === "published" || managing) && !round.loading && !round.failed && <div className="grid gap-4">
         <h2 className="sr-only">{t(managing ? "organiserListTitle" : "publishedListTitle", { count: visible.length })}</h2>
-        {managing && <details><summary className="min-h-11 cursor-pointer py-2 font-semibold">{t("clarity.reviewHelp")}</summary><p>{t("reviewProcess")}</p></details>}
+        {managing && <details><summary className="min-h-11 cursor-pointer py-2 font-semibold">{t("clarity.reviewHelp")}</summary><p>{t(organiserProvided ? "flow.publishHelp" : "reviewProcess")}</p></details>}
         {!loading && connected && visible.length === 0 && <Card accent="blue">{t(managing ? "empty" : "noPublished")}</Card>}
         <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2">
           {visible.map((proposal, index) => (
             <li key={proposal.id} data-reveal="true" data-reveal-index={index % 3}>
               <Card accent={proposal.status === "published" ? "mint" : "blue"} data-motion={managing ? "none" : "lift"} className="grid gap-3">
-                {managing && <div><Badge tone={proposal.status === "published" ? "success" : proposal.status === "rejected" ? "neutral" : proposal.status === "shortlisted" ? "info" : "warning"}>{t(`statuses.${proposal.status}`)}</Badge></div>}
+                {managing && <div><Badge tone={proposal.status === "published" ? "success" : proposal.status === "rejected" ? "neutral" : proposal.status === "shortlisted" ? "info" : "warning"}>{t(organiserProvided && proposal.status === "submitted" ? "flow.draftProject" : `statuses.${proposal.status}`)}</Badge></div>}
                 <h3 className="break-words">{proposal.title}</h3>
                 {proposal.image && <ProposalPicture image={proposal.image} title={proposal.title} />}
                 <p className="m-0 break-words whitespace-pre-wrap">{proposal.description}</p>
@@ -182,16 +188,20 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
                 {managing && <details><summary className="min-h-11 cursor-pointer py-2">{t("clarity.proposalDetails")}</summary><div className="grid gap-2 pt-2"><p className="oc-muted m-0">{t("reference", { id: proposal.id })}</p><p className="oc-muted m-0">{t(proposal.status === "published" ? "locked" : "editable")}</p></div></details>}
                 {managing && proposal.status !== "published" && (
                   <div className="flex flex-wrap gap-4" role="group" aria-label={t("reviewProject", { title: proposal.title })}>
-                    <Button onClick={() => void review(proposal.id, "shortlisted")} disabled={busy || loading || proposal.status === "shortlisted"}>{t("approve")}</Button>
+                    {!organiserProvided && <Button onClick={() => void review(proposal.id, "shortlisted")} disabled={busy || loading || proposal.status === "shortlisted"}>{t("approve")}</Button>}
                     <Button variant="secondary" onClick={() => void review(proposal.id, "rejected")} disabled={busy || loading || proposal.status === "rejected"}>{t("reject")}</Button>
-                    {proposal.status !== "submitted" && <Button variant="secondary" onClick={() => void review(proposal.id, "submitted")} disabled={busy || loading}>{t("returnToReview")}</Button>}
-                    {proposal.status === "shortlisted" && <Button onClick={() => void publish(proposal.id)} disabled={busy || loading}>{t("publish")}</Button>}
+                    {proposal.status !== "submitted" && (!organiserProvided || proposal.status === "rejected") && <Button variant="secondary" onClick={() => void review(proposal.id, "submitted")} disabled={busy || loading}>{t("returnToReview")}</Button>}
+                    {(proposal.status === "shortlisted" || (organiserProvided && proposal.status === "submitted")) && <Button onClick={() => void publish(proposal.id)} disabled={busy || loading}>{t("publish")}</Button>}
                   </div>
                 )}
               </Card>
             </li>
           ))}
         </ul>
+        {managing && !loading && connected && visible.some(proposal => proposal.status === "published") && <Card accent="mint" className="grid gap-4">
+          <h2>{t("votingNext.title")}</h2><p className="m-0">{t("votingNext.note")}</p>
+          <div><Link href="/voting" className={buttonClassName}>{t("votingNext.continue")}</Link></div>
+        </Card>}
       </div>}
     </section>
   );

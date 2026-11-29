@@ -14,24 +14,39 @@ function setup() {
   return { provider, projects, account: (value: AccountSession | null) => { account = value; }, time: (value: number) => { time = value; } };
 }
 describe("one final student ballot per configurable round", () => {
+  it("lets only an organiser remove an empty draft and create a fresh round", async () => {
+    const s = setup(); s.projects.splice(0);
+    const id = await s.provider.manage("create", undefined, { title: "Empty draft", method: "single" });
+    s.account(student);
+    await expect(s.provider.manage("delete-empty", id)).rejects.toMatchObject({ code: "organiser-required" });
+    s.account(owner); await s.provider.manage("delete-empty", id);
+    expect((await s.provider.load()).round).toBeNull();
+    await expect(s.provider.manage("create", undefined, { title: "Fresh round", method: "ranked" })).resolves.not.toBe(id);
+  });
+  it("refuses cancelling rounds with projects or after voting starts", async () => {
+    const s = setup(), id = await s.provider.manage("create", undefined, { title: "Existing proposals", method: "single" });
+    await expect(s.provider.manage("delete-empty", id)).rejects.toMatchObject({ code: "round-not-empty" });
+    await s.provider.manage("open", id);
+    await expect(s.provider.manage("delete-empty", id)).rejects.toMatchObject({ code: "empty-draft-only" });
+  });
   it("lets only organisers delete older published rounds and preserves the current round", async () => {
     const s = setup();
     const first = await s.provider.manage("create", undefined, { title: "First round", method: "single" });
     await expect(s.provider.manage("delete", first)).rejects.toMatchObject({ code: "cannot-delete-current-round" });
-    await s.provider.manage("open", first); await s.provider.manage("close", first); await s.provider.manage("publish", first);
+    await s.provider.manage("open", first); await s.provider.manage("close", first); await s.provider.manage("count", first); await s.provider.manage("publish", first);
     const second = await s.provider.manage("create", undefined, { title: "Second round", method: "single" });
     s.account(student);
     await expect(s.provider.manage("delete", first)).rejects.toMatchObject({ code: "organiser-required" });
     s.account(owner); await s.provider.manage("delete", first);
     expect((await s.provider.load()).round?.id).toBe(second);
     expect((await s.provider.load()).history).toEqual([]);
-    await s.provider.manage("open", second); await s.provider.manage("close", second); await s.provider.manage("publish", second);
+    await s.provider.manage("open", second); await s.provider.manage("close", second); await s.provider.manage("count", second); await s.provider.manage("publish", second);
     expect(await s.provider.manage("create", undefined, { title: "Third round", method: "single" })).not.toBe(second);
   });
   it("allows deleting the sole published round and starting fresh", async () => {
     const s = setup();
     const id = await s.provider.manage("create", undefined, { title: "Completed round", method: "single" });
-    await s.provider.manage("open", id); await s.provider.manage("close", id); await s.provider.manage("publish", id);
+    await s.provider.manage("open", id); await s.provider.manage("close", id); await s.provider.manage("count", id); await s.provider.manage("publish", id);
     await s.provider.manage("delete", id);
     expect(await s.provider.load()).toMatchObject({ round: null, history: [] });
     expect(await s.provider.manage("create", undefined, { title: "Fresh round", method: "single" })).not.toBe(id);
@@ -64,13 +79,21 @@ describe("one final student ballot per configurable round", () => {
     await s.provider.cast(id, ["a"]);
     s.account(owner);
     await s.provider.manage("close", id);
+    await expect(s.provider.manage("publish", id)).rejects.toMatchObject({ code: "count-before-publishing" });
+    await s.provider.manage("count", id);
+    const count = (await s.provider.load(id)).countedResults;
+    expect(count).toMatchObject({ ballotCount: 1, totalPoints: 1 });
+    expect((await s.provider.load(id)).results).toBeNull();
+    await s.provider.manage("count", id);
+    expect((await s.provider.load(id)).countedResults).toEqual(count);
     for (const account of [student, null]) {
       s.account(account);
-      expect(await s.provider.load(id)).toMatchObject({ results: null, history: [] });
+      expect(await s.provider.load(id)).toMatchObject({ results: null, countedResults: null, history: [] });
+      await expect(s.provider.manage("count", id)).rejects.toMatchObject({ code: "organiser-required" });
       await expect(s.provider.manage("publish", id)).rejects.toMatchObject({ code: "organiser-required" });
     }
     s.account(owner);
-    await s.provider.manage("publish", id);
+    await s.provider.manage("count", id); await s.provider.manage("publish", id);
     s.account(student);
     expect(await s.provider.load(id)).toMatchObject({ results: { ballotCount: 1 }, history: [{ id, title: "Student results" }] });
     s.account(owner);
@@ -93,7 +116,7 @@ describe("one final student ballot per configurable round", () => {
     expect((await s.provider.load()).ballot).toBeNull();
     await expect(s.provider.manage("configure", id, { title: "Changed", method: "single" })).rejects.toMatchObject({ code: "method-locked" });
     await expect(s.provider.manage("publish", id)).rejects.toMatchObject({ code: "close-before-publishing" });
-    await s.provider.manage("close", id); await s.provider.manage("publish", id);
+    await s.provider.manage("close", id); await s.provider.manage("count", id); await s.provider.manage("publish", id);
     const result = (await s.provider.load()).results!;
     expect(result.ballotCount).toBe(1);
     expect(result.rows.reduce((sum, row) => sum + row.fundingCents, result.unallocatedCents)).toBe(10_000_000);
@@ -117,7 +140,7 @@ describe("one final student ballot per configurable round", () => {
     await s.provider.manage("open", first); s.projects[0].title = "Later edit";
     expect((await s.provider.load()).round?.projects[0].title).toBe("a");
     s.account(student); await s.provider.cast(first, ["a"]);
-    s.account(owner); await s.provider.manage("close", first); await s.provider.manage("publish", first);
+    s.account(owner); await s.provider.manage("close", first); await s.provider.manage("count", first); await s.provider.manage("publish", first);
     const second = await s.provider.manage("create", undefined, { title: "Second round", method: "ranked" });
     await s.provider.manage("open", second); s.account(student); await s.provider.cast(second, ["a", "b", "c"]);
     expect((await s.provider.load(first)).ballot?.choices).toEqual(["a"]);

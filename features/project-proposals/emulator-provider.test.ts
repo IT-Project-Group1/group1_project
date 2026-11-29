@@ -22,6 +22,17 @@ describe("account-backed proposal storage", () => {
     await expect(createEmulatorProposalProvider().submit(input)).rejects.toThrow("proposal_membership_required");
     expect(mocks.add).not.toHaveBeenCalled();
   });
+  it("rejects student projects and uploads in organiser-only rounds before any write", async () => {
+    mocks.read.mockResolvedValue({ exists: () => true, data: () => ({ proposalSource: "organisers", proposalClosesAt: 10000 }) });
+    const image = { bytes: new Uint8Array([82, 73, 70, 70, 5, 0, 0, 0, 87, 69, 66, 80, 0]), width: 600, height: 400 };
+    await expect(createEmulatorProposalProvider().submit(input, image)).rejects.toThrow("proposal_organiser_only");
+    expect(mocks.add).not.toHaveBeenCalled();
+    expect(mocks.set).not.toHaveBeenCalled();
+    expect(mocks.upload).not.toHaveBeenCalled();
+    mocks.current.mockResolvedValue({ id: "owner", role: "organiser" });
+    mocks.add.mockResolvedValue({ id: "saved" });
+    await expect(createEmulatorProposalProvider().submit(input)).resolves.toMatchObject({ id: "saved", status: "submitted" });
+  });
   it("uploads before atomically attaching the image and keeps author IDs out of the public reference", async () => {
     const batch = { set: vi.fn(), update: vi.fn(), commit: vi.fn().mockResolvedValue(undefined) };
     mocks.batch.mockReturnValue(batch);

@@ -1,11 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { decodeSchedule, manualProposals, proposalCollectionActive } from "@/lib/round-timing";
 import { calculateResults, validConfiguration } from "./logic";
-import { decodeBallot, decodeRound } from "./decode";
+import { decodeBallot, decodeResults, decodeRound } from "./decode";
 import type { RoundAction, RoundConfiguration, VotingProject, VotingRound } from "./provider";
 import { createVotingAdminStore, VotingServerError } from "./server-rest";
 import { demoProposals } from "./demo-proposals";
 import { deleteCompletedRound } from "./delete-round";
+import { deleteEmptyDraftRound } from "./delete-empty-round";
 
 type Store = ReturnType<typeof createVotingAdminStore>;
 function requireId(value: unknown): string {
@@ -15,7 +16,7 @@ function requireId(value: unknown): string {
 export async function manageVotingRound(store: Store, input: unknown, now: number = Date.now(), organiserUid?: string): Promise<string> {
   if (!input || typeof input !== "object") throw new VotingServerError("invalid-request");
   const body = input as { action?: unknown; roundId?: unknown; configuration?: unknown };
-  if (!["create", "configure", "open", "close", "publish", "demo-proposals", "delete"].includes(String(body.action))) throw new VotingServerError("invalid-request");
+  if (!["create", "configure", "open", "close", "count", "publish", "demo-proposals", "delete", "delete-empty"].includes(String(body.action))) throw new VotingServerError("invalid-request");
   const action = body.action as RoundAction;
   const pointer = await store.get("givingVotingSettings/university");
   const configuration = body.configuration as RoundConfiguration | undefined;
@@ -33,16 +34,18 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
     const budgetCents = source?.data.budgetCents;
     if (!Number.isSafeInteger(budgetCents) || (budgetCents as number) < 0) throw new VotingServerError("invalid-budget");
     const id = randomUUID();
-    const round: VotingRound = { id, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", method: configuration.method, status: "draft",
-      manualVoting: true, includeLegacyProposals: !pointer,
+    const proposalSource = configuration.proposalSource ?? "students";
+    const round: VotingRound = { id, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", proposalSource, method: configuration.method, status: "draft",
+      manualVoting: true, includeLegacyProposals: !pointer && proposalSource === "students",
       opensAt: 1, closesAt: 253402300799999,
       budgetCents: budgetCents as number, projectIds: [], projects: [] };
     await store.commit([{ path: path(id), data: { ...round }, version: null }, { path: "givingVotingSettings/university", data: { roundId: id }, version: pointer?.updateTime ?? null },
-      { path: "givingRoundSchedules/university", data: { ...manualProposals(schedule, false), activeRoundId: id,
-        roundTitle: round.title, proposalBrief: round.proposalBrief!, includeLegacyProposals: round.includeLegacyProposals! }, version: scheduleRecord?.updateTime ?? null }]);
+      { path: "givingRoundSchedules/university", data: { ...manualProposals(schedule, proposalSource === "organisers"), activeRoundId: id,
+        roundTitle: round.title, proposalBrief: round.proposalBrief!, proposalSource, includeLegacyProposals: round.includeLegacyProposals! }, version: scheduleRecord?.updateTime ?? null }]);
     return id;
   }
   const id = requireId(body.roundId);
+  if (action === "delete-empty") return deleteEmptyDraftRound(store, id, organiserUid);
   if (action === "delete") return deleteCompletedRound(store, id, pointer, organiserUid);
   if (pointer?.data.roundId !== id) throw new VotingServerError("not-current-round", 409);
   const record = await store.get(path(id));
@@ -65,12 +68,13 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
   } else if (action === "configure") {
     if (round.status !== "draft") throw new VotingServerError("method-locked", 409);
     if (!configuration || !validConfiguration(configuration)) throw new VotingServerError("invalid-configuration");
+    if (configuration.proposalSource !== undefined && configuration.proposalSource !== (round.proposalSource ?? "students")) throw new VotingServerError("proposal-source-locked", 409);
     const schedule = await store.get("givingRoundSchedules/university");
     const title = configuration.title.trim(), proposalBrief = configuration.proposalBrief?.trim() ?? "";
     const priorSchedule = decodeSchedule(schedule?.data);
     await store.commit([{ path: path(id), data: { ...round, title, proposalBrief, manualVoting: true, method: configuration.method }, version: record.updateTime },
       { path: "givingRoundSchedules/university", data: { ...manualProposals(priorSchedule, priorSchedule?.submissionsEnabled ?? false),
-        activeRoundId: id, roundTitle: title, proposalBrief, includeLegacyProposals: round.includeLegacyProposals ?? true }, version: schedule?.updateTime ?? null }]);
+        activeRoundId: id, roundTitle: title, proposalBrief, proposalSource: round.proposalSource ?? "students", includeLegacyProposals: round.includeLegacyProposals ?? true }, version: schedule?.updateTime ?? null }]);
   } else if (action === "open") {
     if (round.status !== "draft") throw new VotingServerError("method-locked", 409);
     const scheduleRecord = await store.get("givingRoundSchedules/university");
@@ -90,11 +94,21 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
   } else if (action === "close") {
     if (round.status !== "open") throw new VotingServerError("round-not-open", 409);
     await store.commit([{ path: path(id), data: { ...round, status: "closed" }, version: record.updateTime }]);
+  } else if (action === "count") {
+    if (round.status !== "closed") throw new VotingServerError("close-before-counting", 409);
+    const countedPath = `${path(id)}/results/counted`;
+    const counted = await store.get(countedPath);
+    if (counted) { decodeResults(round, counted.data); return id; }
+    const ballots = (await store.list(`${path(id)}/ballots`)).map(doc => decodeBallot(round, doc.data));
+    const results = calculateResults(round, ballots);
+    await store.commit([{ path: countedPath, data: { ...results }, version: null },
+      { path: path(id), data: { ...round }, version: record.updateTime }]);
   } else {
     if (round.status === "published") return id;
     if (round.status !== "closed") throw new VotingServerError("close-before-publishing", 409);
-    const ballots = (await store.list(`${path(id)}/ballots`)).map(doc => decodeBallot(round, doc.data));
-    const results = calculateResults(round, ballots);
+    const counted = await store.get(`${path(id)}/results/counted`);
+    if (!counted) throw new VotingServerError("count-before-publishing", 409);
+    const results = decodeResults(round, counted.data);
     await store.commit([{ path: `${path(id)}/results/published`, data: { ...results }, version: null },
       { path: path(id), data: { ...round, status: "published" }, version: record.updateTime }]);
   }

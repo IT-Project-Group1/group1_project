@@ -2,9 +2,10 @@ import type { AccountSession } from "@/lib/account";
 import type { Proposal, ProposalProvider } from "./provider";
 import { normaliseProposal } from "./validation";
 import { imageContentType, imagePath, validImageUpload } from "./image-validation";
+import { canSubmitProposal, type ProposalSource } from "@/lib/proposal-source";
 
 /** Offline reference only. Empty unless a test explicitly supplies records and a session. */
-export function createFixtureProposalProvider(seed: Proposal[] = [], session: () => AccountSession | null = () => null): ProposalProvider {
+export function createFixtureProposalProvider(seed: Proposal[] = [], session: () => AccountSession | null = () => null, source: () => ProposalSource = () => "students"): ProposalProvider {
   const proposals = structuredClone(seed);
   let sequence = 0;
   const images = new Map<string, Uint8Array>();
@@ -25,6 +26,7 @@ export function createFixtureProposalProvider(seed: Proposal[] = [], session: ()
       const clean = normaliseProposal(input);
       if (image && !validImageUpload(image)) return Promise.reject(new Error("invalid_proposal_image"));
       if (!session()) return Promise.reject(new Error("proposal_membership_required"));
+      if (!canSubmitProposal(source(), session()?.role)) return Promise.reject(new Error("proposal_organiser_only"));
       let id: string;
       do { id = `LOCAL-PROPOSAL-${++sequence}`; } while (proposals.some(proposal => proposal.id === id));
       const path = image ? imagePath(id, imageContentType(image.bytes)!) : undefined;
@@ -38,7 +40,7 @@ export function createFixtureProposalProvider(seed: Proposal[] = [], session: ()
       if (session()?.role !== "organiser") return Promise.reject(new Error("proposal_organiser_required"));
       const proposal = proposals.find(proposal => proposal.id === id);
       if (!proposal) return Promise.reject(new Error("proposal_not_found"));
-      if (proposal.status !== "shortlisted") return Promise.reject(new Error("proposal_not_shortlisted"));
+      if (proposal.status !== "shortlisted" && !(source() === "organisers" && proposal.status === "submitted")) return Promise.reject(new Error("proposal_not_shortlisted"));
       proposal.status = "published";
       emit();
       return Promise.resolve();

@@ -27,7 +27,7 @@ Next: proposal submission and local emulator state. Follow with voting, counting
 ## Proposed rules — team review required
 
 - Eligible demo participants may propose; the organiser reviews before shortlisting.
-- Up to 20 user-created student accounts and two organisers on local emulators; one immutable ballot per student account per voting round. No generated application accounts.
+- User-created student accounts without a registration cap and up to three organisers on local emulators; one immutable ballot per student account per voting round. No generated application accounts.
 - Organisers select single-choice, multiple-selection (approval), or complete-ranking voting per round. The user accepted Borda N-to-one scoring for rankings and one point per selected project for the other methods. Rules/project snapshots lock when voting starts. The old quadratic sandbox example is not used.
 - Secret ballot: no public voter-to-choice links. Private eligibility records must be kept separate from public audit data.
 - The user accepted proportional distribution of the simulated EUR 100,000 budget by project points. Integer-cent largest remainders reconcile the budget; equal remainders use stable project-ID ordering. Requested amounts are not allocation caps. With zero ballots, all funds remain unallocated.
@@ -105,3 +105,19 @@ feat/delete-previous-rounds lets organisers delete earlier published rounds thro
 ## Discoverable completed-round deletion and concise results
 
 feat/personal-signout-clear-results personalises sign-out with the current profile name and collapses organiser result explanations. Published round deletion is visible near the top and now allows the sole/current published round; active or unpublished rounds remain protected. Current-round cleanup clears its pointer/settings, preserves accounts, supports retry and guards concurrent new-round creation. This supersedes the earlier requirement to create another round before deleting a completed one. Validation: 138 tests, lint/typecheck/build and isolated production-browser/API checks.
+
+Empty draft lifecycle: Manage Funding Round now offers confirmed Delete Empty Round for an organiser when no proposal, ballot, result or frozen project belongs to the current draft. The server rechecks these constraints and clears matching round/schedule pointers in one transaction, preserving accounts/quotas/budget and unrelated data. Open voting is disabled and explained until a proposal is published. Existing published-round cleanup remains unchanged. Validation: 156 tests, lint, typecheck, build and isolated organiser/student browser/emulator flow. New copy awaits team review; changes remain on main until end-of-day commit/push.
+
+Organiser/result presentation refinement: the overview keeps only round context and stage controls. Settings/details/testing/open-voting review/publication/next-round setup use separate URL-addressable panels with back navigation. Published results highlight score-based places and funding, correctly share ties and avoid no-vote winners; existing proportional allocation and release permissions remain unchanged. Validation includes 163 offline tests and an isolated organiser/student publication walkthrough. Copy awaits team review; changes remain on main pending end-of-day commit/push.
+
+
+Interview refinement: round setup selects Student proposals or Organiser-provided projects. The second path reserves project/image submission for organisers, permits direct project publication, and replaces student submission controls with project preparation and voting. Source is immutable once created; old rounds default to students. UI, provider/server validation and Firestore/Storage rules enforce the choice. New EN/NL copy awaits team review. Validation: 173 tests, lint, typecheck, production build and isolated organiser/student emulator/browser checks. Local changes on main only.
+
+
+Registration refinement supersedes earlier capacity notes: students have no registration cap; organisers are capped at three. English/Dutch account-count notices have been removed. Provider and Firestore enforcement verified with 174 tests, lint, typecheck, production build and separate emulator registration checks. Existing accounts/counters preserved; no reset needed.
+
+
+Organiser workflow refinement: proposal review now offers Continue to voting setup. Voting closure leads to a private count/review step; publishing is a later separate confirmed action using the saved reviewed aggregate, never a combined recount/publication. Students/guests cannot read counted results before publication. Existing one-ballot constraints, scoring and proportional allocation remain. New copy awaits team review.
+
+
+Funding refinement: cap each proportional allocation at the frozen project request, leaving excess unallocated. Normalize older result views using the same cap without rewriting historical snapshots. Results use numbered places only, with no winner/trophy wording. Combined count/review/publication and cap validation: 178 tests, lint, typecheck, build and isolated browser/API/rule checks, including EUR 20,000 awarded from EUR 100,000 with EUR 80,000 unallocated. Existing workspace data preserved.

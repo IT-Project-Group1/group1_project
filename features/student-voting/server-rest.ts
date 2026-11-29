@@ -4,6 +4,11 @@ import { normaliseEmail, roleForEmail, validName } from "@/lib/account/policy";
 type Value = { nullValue?: null; booleanValue?: boolean; integerValue?: string; doubleValue?: number; stringValue?: string; timestampValue?: string; arrayValue?: { values?: Value[] }; mapValue?: { fields?: Record<string, Value> } };
 export interface StoredDocument { id: string; data: Record<string, unknown>; updateTime: string; }
 export interface AdminWrite { path: string; data: Record<string, unknown>; version: string | null; }
+export interface VotingTransaction {
+  get(path: string): Promise<StoredDocument | null>;
+  list(collection: string): Promise<StoredDocument[]>;
+  erase(paths: string[]): void;
+}
 export class VotingServerError extends Error {
   readonly status: number;
   constructor(readonly code: string, status = 400) { super(code); this.status = status; }
@@ -48,6 +53,44 @@ export function createVotingAdminStore(fetchImpl: typeof fetch = fetch) {
     return fetchImpl(url, { ...init, cache: "no-store", signal: AbortSignal.timeout(15000), headers: { "Content-Type": "application/json", Authorization: "Bearer owner", ...init.headers } });
   }
   return {
+    async transaction<T>(work: (transaction: VotingTransaction) => Promise<T>): Promise<T> {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const started = await request(`${base}:beginTransaction`, { method: "POST", body: JSON.stringify({ options: { readWrite: {} } }) });
+        if (!started.ok) throw new VotingServerError("storage-unavailable", 503);
+        const { transaction } = await started.json() as { transaction: string };
+        const deletes: string[] = [];
+        try {
+          const value = await work({
+            async get(path) {
+              const response = await request(`${base}:batchGet`, { method: "POST", body: JSON.stringify({ transaction, documents: [`${resource}/${safePath(path)}`] }) });
+              if (!response.ok) throw new VotingServerError(response.status === 409 ? "round-changed" : "storage-unavailable", response.status === 409 ? 409 : 503);
+              const rows = await response.json() as { found?: Parameters<typeof stored>[0]; missing?: string }[];
+              const row = rows.find(row => row.found || row.missing);
+              if (!row) throw new VotingServerError("storage-unavailable", 503);
+              return row.found ? stored(row.found) : null;
+            },
+            async list(collectionPath) {
+              safePath(collectionPath);
+              const segments = collectionPath.split("/"), collectionId = segments.pop()!;
+              const parent = segments.length ? `${base}/${segments.join("/")}` : base;
+              const response = await request(`${parent}:runQuery`, { method: "POST", body: JSON.stringify({ transaction, structuredQuery: { from: [{ collectionId }] } }) });
+              if (!response.ok) throw new VotingServerError(response.status === 409 ? "round-changed" : "storage-unavailable", response.status === 409 ? 409 : 503);
+              const rows = await response.json() as { document?: Parameters<typeof stored>[0] }[];
+              return rows.flatMap(row => row.document ? [stored(row.document)] : []);
+            },
+            erase(paths) { deletes.push(...paths.map(safePath)); },
+          });
+          const committed = await request(`${base}:commit`, { method: "POST", body: JSON.stringify({ transaction, writes: deletes.map(path => ({ delete: `${resource}/${path}` })) }) });
+          if (!committed.ok) throw new VotingServerError(committed.status === 409 || committed.status === 412 ? "round-changed" : "storage-unavailable", committed.status === 409 || committed.status === 412 ? 409 : 503);
+          return value;
+        } catch (error) {
+          await request(`${base}:rollback`, { method: "POST", body: JSON.stringify({ transaction }) }).catch(() => {});
+          if (error instanceof VotingServerError && error.code === "round-changed" && attempt < 2) continue;
+          throw error;
+        }
+      }
+      throw new VotingServerError("round-changed", 409);
+    },
     async get(path: string): Promise<StoredDocument | null> {
       const response = await request(`${base}/${safePath(path)}`);
       if (response.status === 404) return null;

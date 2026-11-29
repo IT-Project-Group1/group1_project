@@ -2,6 +2,7 @@ export interface ScheduleInput {
   activeRoundId?: string;
   roundTitle?: string;
   proposalBrief?: string;
+  proposalSource?: "students" | "organisers";
   includeLegacyProposals?: boolean;
   proposalMode?: "manual";
   proposalOpensAt: number;
@@ -20,6 +21,7 @@ export function validSchedule(input: ScheduleInput): boolean {
     && (input.roundTitle === undefined || (typeof input.roundTitle === "string" && input.roundTitle.length >= 3 && input.roundTitle.length <= 120))
     && (input.proposalBrief === undefined || (typeof input.proposalBrief === "string" && input.proposalBrief.length <= 2000))
     && (input.includeLegacyProposals === undefined || typeof input.includeLegacyProposals === "boolean")
+    && (input.proposalSource === undefined || input.proposalSource === "students" || input.proposalSource === "organisers")
     && validTime(input.proposalOpensAt) && validTime(input.proposalClosesAt)
     && input.proposalOpensAt < input.proposalClosesAt
     && ((input.votingOpensAt === null && input.votingClosesAt === null)
@@ -34,6 +36,7 @@ export function decodeSchedule(value: Record<string, unknown> | undefined): Roun
     ...(input.activeRoundId !== undefined ? { activeRoundId: input.activeRoundId } : {}),
     ...(input.roundTitle !== undefined ? { roundTitle: input.roundTitle } : {}),
     ...(input.proposalBrief !== undefined ? { proposalBrief: input.proposalBrief } : {}),
+    ...(input.proposalSource !== undefined ? { proposalSource: input.proposalSource } : {}),
     ...(input.includeLegacyProposals !== undefined ? { includeLegacyProposals: input.includeLegacyProposals } : {}),
     ...(input.proposalMode === "manual" ? { proposalMode: "manual" as const } : {}),
     votingOpensAt: input.votingOpensAt, votingClosesAt: input.votingClosesAt, submissionsEnabled: input.submissionsEnabled };

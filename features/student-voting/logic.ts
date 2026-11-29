@@ -3,6 +3,7 @@ import type { Ballot, RoundConfiguration, VotingMethod, VotingResults, VotingRou
 export function isVotingMethod(value: unknown): value is VotingMethod { return value === "single" || value === "approval" || value === "ranked"; }
 export function validConfiguration(value: RoundConfiguration) {
   return typeof value.title === "string" && value.title.trim().length >= 3 && value.title.trim().length <= 120 && isVotingMethod(value.method)
+    && (value.proposalSource === undefined || value.proposalSource === "students" || value.proposalSource === "organisers")
     && (value.proposalBrief === undefined || (typeof value.proposalBrief === "string" && value.proposalBrief.trim().length <= 2000));
 }
 export function validChoices(method: VotingMethod, projectIds: string[], choices: unknown): choices is string[] {
@@ -17,6 +18,18 @@ export function votingState(round: VotingRound | null, now: number) {
   if (round.status !== "open") return round.status;
   if (now < round.opensAt) return "scheduled";
   return now >= round.closesAt ? "ended" : "open";
+}
+export function capFundingToRequests(round: VotingRound, results: VotingResults): VotingResults {
+  const requests = new Map(round.projects.map(project => {
+    if (!Number.isSafeInteger(project.requestedCents) || project.requestedCents <= 0) throw new Error("invalid_project_request");
+    return [project.id, project.requestedCents] as const;
+  }));
+  const rows = results.rows.map(row => {
+    const requested = requests.get(row.projectId);
+    if (requested === undefined) throw new Error("invalid_result_project");
+    return { ...row, fundingCents: Math.min(row.fundingCents, requested) };
+  });
+  return { ...results, rows, unallocatedCents: round.budgetCents - rows.reduce((sum, row) => sum + row.fundingCents, 0) };
 }
 export function calculateResults(round: VotingRound, ballots: Ballot[]): VotingResults {
   if (!Number.isSafeInteger(round.budgetCents) || round.budgetCents < 0) throw new Error("invalid_voting_budget");
@@ -38,8 +51,8 @@ export function calculateResults(round: VotingRound, ballots: Ballot[]): VotingR
     for (const row of priority) { if (remaining <= 0) break; row.fundingCents++; remaining--; }
   }
   rows.sort((a, b) => b.points - a.points || (a.projectId < b.projectId ? -1 : a.projectId > b.projectId ? 1 : 0));
-  return { roundId: round.id, ballotCount: ballots.length, totalPoints, budgetCents: round.budgetCents,
-    unallocatedCents: totalPoints === 0 ? round.budgetCents : 0, rows };
+  return capFundingToRequests(round, { roundId: round.id, ballotCount: ballots.length, totalPoints, budgetCents: round.budgetCents,
+    unallocatedCents: totalPoints === 0 ? round.budgetCents : 0, rows });
 }
 
 export class VotingError extends Error {

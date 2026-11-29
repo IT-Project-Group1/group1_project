@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { ArrowRight, Lightbulb, Vote, Trophy } from "lucide-react";
+import { ArrowRight, Lightbulb, Vote, ChartColumn } from "lucide-react";
 import { Link } from "@/i18n/routing";
 import { Card, buttonClassName } from "@/components/brand";
 import styles from "./ApplicationHome.module.css";
@@ -8,7 +8,7 @@ import styles from "./ApplicationHome.module.css";
 const journey = [
   { key: "propose", accent: "blue", icon: Lightbulb, href: { pathname: "/giving", query: { view: "submit" } } },
   { key: "vote", accent: "mint", icon: Vote, href: "/voting" },
-  { key: "results", accent: "lavender", icon: Trophy, href: "/results" },
+  { key: "results", accent: "lavender", icon: ChartColumn, href: "/results" },
 ] as const;
 const process = ["account", "propose", "review", "vote", "results"] as const;
 
@@ -32,8 +32,7 @@ export async function ApplicationHome({ locale }: { locale: string }) {
           </Card>
         </Card>
         <figcaption className={styles.photoCaption}>
-          <span>{t("photos.sampleLabel")}</span>
-          <span>{t.rich("photos.credit", { yan: chunks => <a href="https://www.pexels.com/photo/people-inside-the-library-8199630/">{chunks}</a>, ludovic: chunks => <a href="https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/">{chunks}</a> })}</span>
+          {t.rich("photos.credit", { yan: chunks => <a href="https://www.pexels.com/photo/people-inside-the-library-8199630/">{chunks}</a>, ludovic: chunks => <a href="https://www.pexels.com/photo/a-group-of-students-sitting-in-a-library-and-studying-16420457/">{chunks}</a> })}
         </figcaption>
       </figure>
     </section>

@@ -29,7 +29,7 @@ service cloud.firestore {
         && get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.role == emailRole()
         && validNames(get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data);
     }
-    function capacity(role) { return role == 'participant' ? 20 : role == 'organiser' ? 2 : 0; }
+    function withinCapacity(role, count) { return role == 'participant' || (role == 'organiser' && count <= 3); }
     function priorCount(role) {
       return exists(/databases/$(database)/documents/givingAccountQuotas/$(role))
         ? get(/databases/$(database)/documents/givingAccountQuotas/$(role)).data.count : 0;
@@ -37,7 +37,7 @@ service cloud.firestore {
     function slotIncremented(role, uid) {
       let quota = getAfter(/databases/$(database)/documents/givingAccountQuotas/$(role)).data;
       return quota.count is int && quota.count == priorCount(role) + 1
-        && quota.count <= capacity(role) && quota.lastAccountUid == uid;
+        && withinCapacity(role, quota.count) && quota.lastAccountUid == uid;
     }
     function registrationFields(uid) {
       return signedInAccount() && request.auth.uid == uid
@@ -55,13 +55,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasAll(['count', 'lastAccountUid'])
         && request.resource.data.count is int
         && request.resource.data.count == priorCount(role) + 1
-        && request.resource.data.count <= capacity(role)
+        && withinCapacity(role, request.resource.data.count)
         && request.resource.data.lastAccountUid == request.auth.uid
         && account.registrationVersion == 1 && account.role == role;
     }
     function proposalsOpen() {
       let schedule = get(/databases/$(database)/documents/givingRoundSchedules/university).data;
       return proposalReviewAllowed() && schedule.submissionsEnabled
+        && (schedule.get('proposalSource', 'students') != 'organisers' || organiser())
         && (schedule.get('proposalMode', '') == 'manual'
           || (request.time.toMillis() >= schedule.proposalOpensAt
             && request.time.toMillis() < schedule.proposalClosesAt));
@@ -85,7 +86,8 @@ service cloud.firestore {
     }
     function validSchedule() {
       let data = request.resource.data;
-      return data.keys().hasOnly(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals', 'proposalMode', 'proposalOpensAt', 'proposalClosesAt', 'votingOpensAt', 'votingClosesAt', 'submissionsEnabled'])
+      return data.keys().hasOnly(['activeRoundId', 'roundTitle', 'proposalBrief', 'proposalSource', 'includeLegacyProposals', 'proposalMode', 'proposalOpensAt', 'proposalClosesAt', 'votingOpensAt', 'votingClosesAt', 'submissionsEnabled'])
+        && (!data.keys().hasAny(['proposalSource']) || data.proposalSource in ['students', 'organisers'])
         && data.keys().hasAll(['proposalOpensAt', 'proposalClosesAt', 'votingOpensAt', 'votingClosesAt', 'submissionsEnabled'])
         && data.submissionsEnabled is bool
         && (!data.keys().hasAny(['proposalMode']) || data.proposalMode == 'manual')
@@ -132,9 +134,9 @@ service cloud.firestore {
     match /givingRoundSchedules/{id} {
       allow read: if id == 'university';
       allow create: if id == 'university' && organiser() && validSchedule() && votingRoundUnlocked()
-        && !request.resource.data.keys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals']);
+        && !request.resource.data.keys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'proposalSource', 'includeLegacyProposals']);
       allow update: if id == 'university' && organiser() && validSchedule() && votingRoundUnlocked()
-        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'includeLegacyProposals'])
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['activeRoundId', 'roundTitle', 'proposalBrief', 'proposalSource', 'includeLegacyProposals'])
         && (!resource.data.keys().hasAny(['activeRoundId'])
           || get(/databases/$(database)/documents/givingVotingRounds/$(resource.data.activeRoundId)).data.status == 'draft');
       allow delete: if false;
@@ -189,7 +191,8 @@ service cloud.firestore {
         allow update, delete: if false;
       }
       match /results/{id} {
-        allow read: if id == 'published' && get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data.status == 'published';
+        allow read: if (id == 'published' && get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data.status == 'published')
+          || (id == 'counted' && organiser() && get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data.status == 'closed');
         allow write: if false;
       }
     }
@@ -228,7 +231,8 @@ service cloud.firestore {
         && resource.data.status in ['submitted', 'shortlisted', 'rejected']
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
         && (request.resource.data.status in ['submitted', 'shortlisted', 'rejected']
-          || (resource.data.status == 'shortlisted' && request.resource.data.status == 'published'));
+          || (request.resource.data.status == 'published' && (resource.data.status == 'shortlisted'
+            || (resource.data.status == 'submitted' && get(/databases/$(database)/documents/givingRoundSchedules/university).data.get('proposalSource', 'students') == 'organisers'))));
       allow delete: if false;
     }
   }

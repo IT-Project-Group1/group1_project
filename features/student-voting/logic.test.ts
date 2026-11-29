@@ -1,12 +1,39 @@
 import { describe, expect, it } from "vitest";
 import { calculateResults, validChoices, votingState } from "./logic";
+import { decodeResults } from "./decode";
 import type { VotingMethod, VotingRound } from "./provider";
 
 export function round(method: VotingMethod = "single", budgetCents = 100): VotingRound {
   return { id: "round", title: "University round", method, status: "open", opensAt: 1000, closesAt: 2000, budgetCents,
-    projectIds: ["a", "b", "c"], projects: ["a", "b", "c"].map(id => ({ id, title: id, description: "A published university project.", requestedCents: 100 })) };
+    projectIds: ["a", "b", "c"], projects: ["a", "b", "c"].map(id => ({ id, title: id, description: "A published university project.", requestedCents: Math.max(budgetCents, 1) })) };
 }
 describe("ballot scoring and funding", () => {
+  it.each([1_000_000, 2_000_000])("caps a sole supported project at its %s-cent request", requestedCents => {
+    const input = round("single", 10_000_000);
+    input.projects[0].requestedCents = requestedCents;
+    const result = calculateResults(input, [{ choices: ["a"], castAt: 1500 }]);
+    expect(result.rows[0]).toMatchObject({ projectId: "a", fundingCents: requestedCents });
+    expect(result.rows.slice(1).every(row => row.fundingCents === 0)).toBe(true);
+    expect(result.unallocatedCents).toBe(10_000_000 - requestedCents);
+  });
+  it("caps proportional shares after cent rounding and leaves excess unallocated", () => {
+    const input = round("approval", 1000);
+    input.projects[0].requestedCents = 100;
+    input.projects[1].requestedCents = 200;
+    const result = calculateResults(input, [{ choices: ["a", "b"], castAt: 1500 }, { choices: ["b"], castAt: 1501 }]);
+    expect(result.rows.map(row => row.fundingCents)).toEqual([200, 100, 0]);
+    expect(result.unallocatedCents).toBe(700);
+  });
+  it("applies request caps to existing results without mutating the stored snapshot", () => {
+    const input = round("single", 1000);
+    const oldResult = calculateResults(input, [{ choices: ["a"], castAt: 1500 }]);
+    const original = structuredClone(oldResult);
+    input.projects[0].requestedCents = 100;
+    const decoded = decodeResults(input, { ...oldResult });
+    expect(decoded.rows[0].fundingCents).toBe(100);
+    expect(decoded.unallocatedCents).toBe(900);
+    expect(oldResult).toEqual(original);
+  });
   it("requires one project for single choice and unique eligible selections for approval", () => {
     expect(validChoices("single", ["a", "b"], ["a"])).toBe(true);
     expect(validChoices("single", ["a", "b"], ["a", "b"])).toBe(false);

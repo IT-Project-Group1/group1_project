@@ -87,7 +87,7 @@
 .mainPhoto { aspect-ratio: 4 / 3; }
 .detailPhoto { aspect-ratio: 3 / 2; }
 .photos .photoInset[data-flat="true"] { position: relative; width: 64%; margin: calc(var(--oc-space-8) * -1) 0 0 auto; }
-.photoCaption { display: grid; gap: var(--oc-space-1); margin-top: var(--oc-space-4); color: var(--oc-text-muted); font-size: var(--oc-type-label-size); }
+.photoCaption { margin-top: var(--oc-space-4); color: var(--oc-text-muted); font-size: var(--oc-type-eyebrow-size); }
 @media (min-width: 1000px) {
   .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--oc-space-7); }
 }

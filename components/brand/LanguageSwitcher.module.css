@@ -21,7 +21,7 @@
 }
 
 .languageLink[aria-current] .label {
-  color: var(--oc-purple);
-  text-decoration: underline;
-  text-underline-offset: var(--oc-space-1);
+  background: var(--oc-purple);
+  color: var(--oc-white);
+  border-radius: calc(var(--oc-radius-base) / 2);
 }
