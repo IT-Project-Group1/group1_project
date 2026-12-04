@@ -788,6 +788,9 @@
       "beforeCount": "De stemming is gesloten. Tel de stemmen om de projectscores en financiering te controleren voordat je publiceert.",
       "privateNote": "Alleen voor organisatoren. Studenten zien deze totalen en financiering pas nadat je ze publiceert.",
       "continueToPublish": "Verder naar publicatie"
+    },
+    "remainingBudget": {
+      "title": "Resterend budget"
     }
   },
   "Footer": {
@@ -812,11 +815,11 @@
     "technical": "Technisch team",
     "business": "Business-team",
     "members": {
-      "usama": "Usama Ali",
-      "elias": "Elias Jodok",
-      "hani": "Hani Ahmad",
-      "noah": "Noah Raffael",
-      "luialla": "Luialla Zanetti"
+      "usama": "Usama",
+      "elias": "Elias",
+      "hani": "Hani",
+      "noah": "Noah",
+      "lucilla": "Lucilla"
     }
   }
 }

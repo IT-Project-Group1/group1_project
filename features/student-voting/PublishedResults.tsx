@@ -21,6 +21,7 @@ export function PublishedResults({ results, compact = false }: { results: Voting
     <dl className={styles.summary}>
       <div><dt>{t("ranking.ballots")}</dt><dd>{format.number(results.ballotCount)}</dd></div>
       <div><dt>{t("ranking.budget")}</dt><dd>{money(results.budgetCents)}</dd></div>
+      <div><dt>{t("remainingBudget.title")}</dt><dd>{money(results.unallocatedCents)}</dd></div>
       <div><dt>{t("ranking.fundedProjects")}</dt><dd>{format.number(results.rows.filter(row => row.fundingCents > 0).length)}</dd></div>
     </dl>
     {leaders.length ? <>
@@ -43,7 +44,6 @@ export function PublishedResults({ results, compact = false }: { results: Voting
         </li>)}
       </ol>
     </> : <Card flat={compact} accent="blue" className="grid gap-3"><h3>{t("ranking.noScoresTitle")}</h3><p className="m-0">{t("ranking.noScoresText")}</p></Card>}
-    {results.unallocatedCents > 0 && <p className="m-0">{t("unallocated", { amount: money(results.unallocatedCents) })}</p>}
     {!!others.length && <section className="grid gap-4" aria-labelledby="other-project-results">
       <h3 id="other-project-results">{t(leaders.length ? "ranking.otherProjects" : "ranking.allProjects")}</h3>
       <ol className={styles.remaining}>{others.map(row => <li key={row.projectId}>

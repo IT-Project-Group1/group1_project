@@ -5,13 +5,14 @@ import styles from "./ProjectTeam.module.css";
 
 const groups = [
   { key: "technical", accent: "blue", members: ["usama", "elias", "hani"] },
-  { key: "business", accent: "mint", members: ["noah", "luialla"] },
+  { key: "business", accent: "mint", members: ["noah", "lucilla"] },
 ] as const;
 
 const portraits: Partial<Record<string, string>> = {
   usama: "/images/team/usama-neutral-background.png",
   elias: "/images/team/elias-neutral-background.png",
   hani: "/images/team/hani-neutral-background.png",
+  lucilla: "/images/team/lucilla-neutral-background.png",
 };
 
 export async function ProjectTeam({ locale }: { locale: string }) {

@@ -788,6 +788,9 @@
       "beforeCount": "Voting is closed. Count the ballots to review project scores and funding before publishing.",
       "privateNote": "Private organiser review. These totals and funding allocations are not visible to students until you publish them.",
       "continueToPublish": "Continue to publication"
+    },
+    "remainingBudget": {
+      "title": "Remaining budget"
     }
   },
   "Footer": {
@@ -812,11 +815,11 @@
     "technical": "Technical Team",
     "business": "Business Team",
     "members": {
-      "usama": "Usama Ali",
-      "elias": "Elias Jodok",
-      "hani": "Hani Ahmad",
-      "noah": "Noah Raffael",
-      "luialla": "Luialla Zanetti"
+      "usama": "Usama",
+      "elias": "Elias",
+      "hani": "Hani",
+      "noah": "Noah",
+      "lucilla": "Lucilla"
     }
   }
 }
