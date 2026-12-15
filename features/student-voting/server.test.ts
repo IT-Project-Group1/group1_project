@@ -51,6 +51,8 @@ function deletionStore() {
   for (const id of ["owned", "shared", "pending"]) {
     s.put(`givingProposals/${id}`, { ...project(id), roundId: "university", votingRoundId: "old", status: id === "pending" ? "submitted" : "published" });
     s.put(`givingProposalImages/${id}`, { ownerUid: "student", status: "attached" });
+    s.put(`givingProposalEvidence/${id}`, { creatorUid: "student", file: { path: `proposal-evidence/${id}/attachment.pdf`, name: "costs.pdf", contentType: "application/pdf", size: 100 } });
+    s.put(`givingEvidenceUploads/${id}`, { ownerUid: "student", status: "attached" });
   }
   s.put("givingProposals/untouched", { roundId: "university", votingRoundId: "current", status: "submitted" });
   s.put("givingVotingRounds/old/ballots/student", { choices: ["owned"], castAt: 1500 });
@@ -142,10 +144,10 @@ describe("trusted voting round management", () => {
     const s = deletionStore(), images = vi.spyOn(s.api, "deleteImage");
     const current = structuredClone(s.docs.get("givingVotingRounds/current")!.data);
     await manageVotingRound(s.api, { action: "delete", roundId: "old" }, 5000, "organiser");
-    for (const path of ["givingVotingRounds/old", "givingVotingRounds/old/ballots/student", "givingVotingRounds/old/results/published", "givingProposals/owned", "givingProposals/pending", "givingProposalImages/owned", "givingRoundDeletions/old"]) expect(s.docs.has(path)).toBe(false);
+    for (const path of ["givingVotingRounds/old", "givingVotingRounds/old/ballots/student", "givingVotingRounds/old/results/published", "givingProposals/owned", "givingProposals/pending", "givingProposalImages/owned", "givingProposalEvidence/owned", "givingProposalEvidence/pending", "givingEvidenceUploads/owned", "givingEvidenceUploads/pending", "givingRoundDeletions/old"]) expect(s.docs.has(path)).toBe(false);
     expect(s.docs.get("givingVotingRounds/current")!.data).toEqual(current);
-    for (const path of ["givingAccounts/student", "givingProposals/untouched", "givingProposals/shared", "givingProposalImages/shared", "givingVotingRounds/other"]) expect(s.docs.has(path)).toBe(true);
-    expect(images.mock.calls.map(call => call[0]).sort()).toEqual(["proposal-images/owned/image.webp", "proposal-images/pending/image.webp"]);
+    for (const path of ["givingAccounts/student", "givingProposals/untouched", "givingProposals/shared", "givingProposalImages/shared", "givingProposalEvidence/shared", "givingEvidenceUploads/shared", "givingVotingRounds/other"]) expect(s.docs.has(path)).toBe(true);
+    expect(images.mock.calls.map(call => call[0]).sort()).toEqual(["proposal-evidence/owned/attachment.pdf", "proposal-evidence/pending/attachment.pdf", "proposal-images/owned/image.webp", "proposal-images/pending/image.webp"]);
     await expect(manageVotingRound(s.api, { action: "delete", roundId: "old" }, 5000, "organiser")).resolves.toBe("old");
   });
   it.each(["draft", "open", "closed"])("rejects deleting a %s current round or unauthenticated deletion without changing data", async status => {
@@ -201,7 +203,7 @@ describe("trusted voting round management", () => {
     await manageVotingRound(s.api, { action: "delete", roundId: "old" }, 5000, "organiser");
     expect(s.docs.has("givingVotingRounds/old")).toBe(false);
     expect(s.docs.has("givingRoundDeletions/old")).toBe(false);
-    expect(images).toHaveBeenCalledTimes(3);
+    expect(images).toHaveBeenCalledTimes(5);
   });
   it("adds exactly four published demo proposals once, only to the current open draft", async () => {
     const s = store();

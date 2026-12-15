@@ -4,8 +4,9 @@ import { getAccountProvider } from "@/lib/account";
 import { getDemoServices, getDemoStorage } from "@/lib/firebase/client";
 import { canSubmitProposal, isProposalSource } from "@/lib/proposal-source";
 import type { Proposal, ProposalProvider } from "./provider";
-import { normaliseProposal } from "./validation";
+import { normaliseProposal, splitProposalInput } from "./validation";
 import { imageContentType, imagePath, MAX_IMAGE_BYTES, validImageReference, validImageUpload } from "./image-validation";
+import { decodeEvidence, evidenceContentType, evidenceFile, MAX_EVIDENCE_BYTES, validEvidenceUpload } from "./evidence-file";
 
 function decode(result: QuerySnapshot): Proposal[] {
   return result.docs.map<Proposal>(record => {
@@ -19,6 +20,12 @@ function decode(result: QuerySnapshot): Proposal[] {
 
 export function createEmulatorProposalProvider(): ProposalProvider {
   const accounts = getAccountProvider();
+  async function loadEvidence(id: string) {
+    if ((await accounts.current())?.role !== "organiser") throw new Error("proposal_organiser_required");
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new Error("invalid_proposal_id");
+    const row = await getDocFromServer(doc(getDemoServices().db, "givingProposalEvidence", id));
+    return row.exists() ? decodeEvidence(row.data(), id) : null;
+  }
   async function visibleSource() {
     const account = await accounts.current();
     const source = collection(getDemoServices().db, "givingProposals");
@@ -26,6 +33,14 @@ export function createEmulatorProposalProvider(): ProposalProvider {
   }
   return {
     source: "emulator",
+    evidence: loadEvidence,
+    async evidenceBytes(id) {
+      const evidence = await loadEvidence(id);
+      if (!evidence?.file) throw new Error("proposal_evidence_file_unavailable");
+      const bytes = new Uint8Array(await getBytes(ref(getDemoStorage(), evidence.file.path), MAX_EVIDENCE_BYTES));
+      if (bytes.length !== evidence.file.size || evidenceContentType(bytes) !== evidence.file.contentType) throw new Error("invalid_stored_evidence_file");
+      return bytes;
+    },
     async list() { return decode(await getDocsFromServer(await visibleSource())); },
     watch(next, error) {
       let active = true;
@@ -46,9 +61,10 @@ export function createEmulatorProposalProvider(): ProposalProvider {
       await accounts.current();
       return new Uint8Array(await getBytes(ref(getDemoStorage(), image.path), MAX_IMAGE_BYTES));
     },
-    async submit(input, image) {
-      const clean = normaliseProposal(input);
+    async submit(input, image, attachment) {
+      const { proposal: clean, evidence } = splitProposalInput(input);
       if (image && !validImageUpload(image)) throw new Error("invalid_proposal_image");
+      if (attachment && !validEvidenceUpload(attachment)) throw new Error("invalid_proposal_evidence_file");
       const account = await accounts.current();
       if (!account) throw new Error("proposal_membership_required");
       const { db } = getDemoServices();
@@ -58,26 +74,42 @@ export function createEmulatorProposalProvider(): ProposalProvider {
       if (source !== undefined && !isProposalSource(source)) throw new Error("invalid_proposal_source");
       if (!canSubmitProposal(source, account.role)) throw new Error("proposal_organiser_only");
       const scope = typeof schedule.data().activeRoundId === "string" ? { votingRoundId: schedule.data().activeRoundId as string } : {};
-      if (image) {
+      if (image || attachment) {
         const record = doc(collection(db, "givingProposals"));
-        const claim = doc(db, "givingProposalImages", record.id);
-        const contentType = imageContentType(image.bytes)!;
-        const storageRef = ref(getDemoStorage(), imagePath(record.id, contentType));
-        const metadata = { path: imagePath(record.id, contentType), width: image.width, height: image.height };
-        await setDoc(claim, { ownerUid: account.id, status: "pending", createdAt: serverTimestamp(), expiresAt: schedule.data().proposalClosesAt });
+        const claim = image ? doc(db, "givingProposalImages", record.id) : null;
+        const fileClaim = attachment ? doc(db, "givingEvidenceUploads", record.id) : null;
+        const contentType = image ? imageContentType(image.bytes)! : null;
+        const metadata = image ? { path: imagePath(record.id, contentType!), width: image.width, height: image.height } : null;
+        const file = attachment ? evidenceFile(record.id, attachment) : null;
+        const storageRef = metadata ? ref(getDemoStorage(), metadata.path) : null;
+        const fileRef = file ? ref(getDemoStorage(), file.path) : null;
+        const pending = { ownerUid: account.id, status: "pending", createdAt: serverTimestamp(), expiresAt: schedule.data().proposalClosesAt };
         try {
-          await uploadBytes(storageRef, image.bytes, { contentType, customMetadata: {} });
+          if (claim) await setDoc(claim, pending);
+          if (fileClaim) await setDoc(fileClaim, pending);
+          if (storageRef && image) await uploadBytes(storageRef, image.bytes, { contentType: contentType!, customMetadata: {} });
+          if (fileRef && attachment) await uploadBytes(fileRef, attachment.bytes, { contentType: attachment.contentType, customMetadata: {} });
           const batch = writeBatch(db);
-          batch.set(record, { ...clean, ...scope, creatorUid: account.id, status: "submitted", roundId: "university", image: metadata });
-          batch.update(claim, { status: "attached" });
+          batch.set(record, { ...clean, ...scope, creatorUid: account.id, status: "submitted", roundId: "university", ...(metadata ? { image: metadata } : {}) });
+          if (claim) batch.update(claim, { status: "attached" });
+          if (fileClaim) batch.update(fileClaim, { status: "attached" });
+          if (evidence || file) batch.set(doc(db, "givingProposalEvidence", record.id), { ...evidence, ...(file ? { file } : {}), creatorUid: account.id });
           await batch.commit();
-          return { ...clean, ...scope, id: record.id, status: "submitted", image: metadata };
+          return { ...clean, ...scope, id: record.id, status: "submitted", ...(metadata ? { image: metadata } : {}) };
         } catch (error) {
-          // Rules deny cleanup of a committed image if an acknowledgement was interrupted.
-          await deleteObject(storageRef).catch(() => {});
-          await deleteDoc(claim).catch(() => {});
+          // Rules deny cleanup of committed assets if an acknowledgement was interrupted.
+          for (const asset of [storageRef, fileRef]) if (asset) await deleteObject(asset).catch(() => {});
+          for (const pendingClaim of [claim, fileClaim]) if (pendingClaim) await deleteDoc(pendingClaim).catch(() => {});
           throw error;
         }
+      }
+      if (evidence) {
+        const record = doc(collection(db, "givingProposals"));
+        const batch = writeBatch(db);
+        batch.set(record, { ...clean, ...scope, creatorUid: account.id, status: "submitted", roundId: "university" });
+        batch.set(doc(db, "givingProposalEvidence", record.id), { ...evidence, creatorUid: account.id });
+        await batch.commit();
+        return { ...clean, ...scope, id: record.id, status: "submitted" };
       }
       const record = await addDoc(collection(db, "givingProposals"), { ...clean, ...scope, creatorUid: account.id, status: "submitted", roundId: "university" });
       return { ...clean, ...scope, id: record.id, status: "submitted" };

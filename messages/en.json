@@ -1,7 +1,7 @@
 {
   "Common": {
     "home": "OpenCharities home",
-    "footer": "University giving. Simulated funds only.",
+    "footer": "University giving.",
     "back": "Back to examples",
     "testModeOnly": "Test mode only"
   },
@@ -48,6 +48,7 @@
     }
   },
   "Api": {
+    "connectionError": "The request could not be completed. Check your connection and try again.",
     "title": "Sandbox API",
     "lead": "Your browser calls a route in this app. That route adds your group key on the server and calls the sandbox API. Below is what really went over the wire (the key is hidden).",
     "endpoint": "Endpoint",
@@ -66,6 +67,7 @@
     "error": "Could not load NGOs from the API: {message}"
   },
   "Stripe": {
+    "connectionError": "Checkout is unavailable. Check your connection and try again.",
     "title": "Stripe test checkout",
     "lead": "Creates a Checkout Session in test mode. Use the test card 4242 4242 4242 4242 with any future date and any CVC. No real money moves.",
     "amount": "Amount (EUR)",
@@ -88,6 +90,10 @@
     "faucet": "Test ETH has no value. Get some from a Sepolia faucet."
   },
   "Firebase": {
+    "signedIn": "Connected to a separate diagnostic session.",
+    "written": "Diagnostic note saved.",
+    "readSuccess": "Diagnostic notes loaded.",
+    "connectionError": "The diagnostic request failed. Check that the local emulators are running and try again.",
     "title": "Firebase emulators",
     "lead": "Start the emulators with npm run emulators, then use the buttons. Project demo-oc-innsbruck has no cloud backend.",
     "signIn": "Sign in anonymously",
@@ -179,6 +185,7 @@
     "empty": "No rounds are available for this source."
   },
   "Proposals": {
+    "attachmentSaveError": "We could not confirm that your proposal and supporting file were saved. Your form is unchanged. Check your connection, then refresh before retrying.",
     "title": "Project proposals",
     "intro": "Share your project and request funding for the university round. Published proposals are public; keep personal details out of project text.",
     "reviewNote": "The organiser reviews submissions and may change decisions before publishing shortlisted proposals. Published proposals are final.",
@@ -190,9 +197,9 @@
       "participant": "Student",
       "organiser": "Organiser"
     },
-    "loading": "Connecting to the local emulator...",
+    "loading": "Loading projects...",
     "refresh": "Refresh saved proposals",
-    "retry": "Reconnect to emulator",
+    "retry": "Try again",
     "formTitle": "Submit a Proposal",
     "fields": {
       "title": "Project title",
@@ -227,7 +234,7 @@
       "rejected": "Rejected",
       "published": "Published"
     },
-    "requested": "Requested simulated funding: {amount}",
+    "requested": "Requested funding: {amount}",
     "reference": "Proposal reference: {id}",
     "reviewProject": "Review {title}",
     "approve": "Shortlist",
@@ -279,6 +286,7 @@
       "saveVoting": "Save voting dates"
     },
     "imageLabel": "Project picture (optional)",
+    "attachImage": "Add picture",
     "imageHint": "JPEG, PNG or WebP, up to 2 MB. Choose an illustration of your idea without personal or sensitive information.",
     "imagePreview": "Picture preview",
     "removeImage": "Remove picture",
@@ -290,7 +298,7 @@
     "imageLoadError": "The project picture could not be loaded. Check that the local image storage is running.",
     "retryImage": "Retry picture",
     "imageAlt": "Project picture for {title}",
-    "imageSaveError": "We could not confirm that your proposal and picture were saved. Your form is unchanged. Check that the local Firebase Storage emulator is running, then refresh before retrying.",
+    "imageSaveError": "We could not confirm that your proposal and picture were saved. Your form is unchanged. Check your connection, then refresh before retrying.",
     "manageRound": "Manage Funding Round",
     "clarity": {
       "goToVoting": "Go to voting",
@@ -318,6 +326,34 @@
       "title": "Ready for voting?",
       "note": "Finish reviewing the projects, then return to the round to close submissions or project preparation and open voting.",
       "continue": "Continue to voting setup"
+    },
+    "supporting": {
+      "fileTitle": "Supporting file",
+      "attachFile": "Attach file",
+      "title": "Supporting evidence (optional)",
+      "fileLabel": "Upload a supporting file or picture",
+      "fileHint": "Optional. One PDF, JPEG, PNG or WebP, up to 5 MB. Add a quote, plan or other evidence supporting your proposal.",
+      "filePreparing": "Preparing your supporting file...",
+      "fileTypeError": "Choose a valid PDF, JPEG, PNG or WebP file.",
+      "fileSizeError": "Choose a non-empty supporting file up to 5 MB.",
+      "fileReadError": "We could not read this file. Choose it again or select another file.",
+      "removeFile": "Remove supporting file",
+      "downloadFile": "Download supporting file",
+      "fileDownloading": "Downloading...",
+      "fileDownloadError": "The file could not be downloaded. Check your connection and try again.",
+      "privacy": "Only organisers can see these details, including after your project is published. Do not include passwords or sensitive personal information.",
+      "urlLabel": "Website or supporting link",
+      "urlHint": "Paste a full http:// or https:// link, or upload a supporting file below.",
+      "informationLabel": "Additional information",
+      "informationHint": "Share details about feasibility, estimated costs, partners or previous work. Up to 2,000 characters.",
+      "urlError": "Enter a valid HTTP or HTTPS link without login credentials, up to 2,048 characters.",
+      "informationError": "Keep additional information within 2,000 characters.",
+      "reviewTitle": "Supporting evidence",
+      "reviewNote": "Private organiser information. Links and claims need review; they do not prove a project is genuine.",
+      "loading": "Loading supporting information...",
+      "loadError": "Supporting information could not be loaded.",
+      "retry": "Try again",
+      "empty": "No supporting information was supplied."
     }
   },
   "Navigation": {
@@ -344,6 +380,7 @@
     "pageLinksLabel": "Page navigation",
     "myProfile": "My profile",
     "languageLabel": "Language",
+    "languageNames": { "en": "English", "nl": "Nederlands", "de-AT": "Deutsch (Österreich)" },
     "voting": "Vote",
     "results": "Voting Results",
     "rounds": "Manage Funding Round"
@@ -368,7 +405,7 @@
       "text": "Organisers evaluate the proposals and publish selected projects for students to explore before voting."
     },
     "fundingTitle": "A clear funding decision",
-    "fundingText": "The aim is to turn student proposals and votes into a published funding decision. This university prototype uses a simulated budget of EUR 100,000; no real payments take place.",
+    "fundingText": "Student ideas and votes shape each funding decision. Explore the projects, take part in your round and see how the budget is allocated when results are published.",
     "rules": "Read the round rules",
     "howLead": "Students bring the ideas. Organisers prepare the voting list. The student vote will help decide which projects receive funding.",
     "step": "Step {number}",
@@ -439,7 +476,6 @@
     "emailUsed": "An account already uses this email address. Sign in instead.",
     "invalidCredentials": "The email or password is incorrect. Please try again.",
     "connectionError": "We could not complete this request. Check your connection and that the local Firebase services are running, then try signing in again.",
-    "localStorage": "Accounts and proposals are stored locally, not in the cloud. Start the services with npm run emulators and stop them normally to save your workspace for next time.",
     "errors": {
       "email": "Use @student.uibk.ac.at or @organisors.uibk.ac.at; other domains are not accepted.",
       "password": "Use a password between 8 and 128 characters.",
@@ -488,8 +524,7 @@
   },
   "RoundRules": {
     "title": "Round rules",
-    "review": "First-pass rules for team review",
-    "lead": "An open place for your proposals, with clear rules for review and simulated funding.",
+    "lead": "An open place for your proposals, with clear rules for review, voting and funding.",
     "accounts": {
       "title": "Who can propose?",
       "text": "Students must use @student.uibk.ac.at. Organisers must use @organisors.uibk.ac.at. First name, last name, email and password are required. Your email domain determines your role, not the registration order. Names and email stay private."
@@ -504,15 +539,11 @@
     },
     "funding": {
       "title": "How funding works",
-      "text": "The simulated EUR 100,000 budget is divided proportionally to project points. Largest remainders distribute leftover cents, with stable project-reference tie breaking. Each project is capped at its requested amount; excess funding remains unallocated. With no ballots, no funding is allocated. Results become public only after voting closes and the organiser publishes them; no real payment or transfer takes place."
+      "text": "The EUR 100,000 round budget is allocated in proportion to project points. Amounts are rounded to cents using largest remainders, with project reference as the tie-breaker. Each project receives no more than its requested amount; any excess remains unallocated. With no ballots, no funding is allocated. Results become public after the organiser closes voting, counts and reviews the results, and publishes them."
     },
     "privacy": {
       "title": "What is public",
       "text": "Only published proposals are visible to voters and visitors. The organiser sees all review states. Published titles, descriptions, requested amounts and status are public. Sign-in emails stay private; do not include sensitive details in public project text."
-    },
-    "next": {
-      "title": "What comes next",
-      "text": "This version supports proposal review, configurable student voting and published funding results. Notification delivery and consented student usability research remain future work."
     },
     "voting": {
       "title": "Voting rules",
@@ -584,7 +615,7 @@
     },
     "methodLabel": "Method: {method}",
     "window": "Voting window: {start} to {end} ({zone})",
-    "budget": "Simulated round budget: {amount}",
+    "budget": "Round budget: {amount}",
     "ballotTitle": "Your ballot",
     "instructions": {
       "single": "Choose exactly one project. Your choice receives one point.",
@@ -610,7 +641,7 @@
     "resultSummary": "{ballots, plural, one {# final ballot counted} other {# final ballots counted}}. {points} points in total.",
     "unallocated": "Unallocated budget: {amount}",
     "points": "{count, plural, one {# point} other {# points}}",
-    "allocation": "Simulated funding share: {amount}",
+    "allocation": "Funding allocated: {amount}",
     "historyTitle": "Published rounds",
     "currentRound": "View the current round",
     "errors": {
@@ -639,7 +670,7 @@
       "demo-submissions-closed": "Open submissions for this round before adding demo proposals.",
       "cannot-delete-current-round": "An active round cannot be deleted. Close voting and publish its results first.",
       "delete-published-round-only": "Only completed rounds with published results can be deleted.",
-      "round-delete-incomplete": "Deletion could not finish. Check the emulator connection, including Storage for pictures, then use Retry cleanup.",
+      "round-delete-incomplete": "Deletion could not finish. Check your connection, then use Retry cleanup.",
       "empty-draft-only": "Only the current round can be removed this way, before voting starts.",
       "round-not-empty": "This round contains proposals or voting records and cannot be deleted as an empty round.",
       "proposal-source-locked": "The project source cannot be changed after this round is created.",
@@ -807,7 +838,6 @@
     "mail": "Mail us",
     "contactNote": "Contact OpenCharities",
     "email": "info@opencharities.com",
-    "prototype": "University of Innsbruck student prototype. Simulated funds only.",
     "team": "Meet the Team"
   },
   "ProjectTeam": {

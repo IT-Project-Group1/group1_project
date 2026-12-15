@@ -3,6 +3,17 @@ rules_version = '2';
 // Local emulator app. Domain roles, private names and capacity are checked at the storage boundary.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Isolated developer diagnostics; anonymous sessions never gain app membership.
+    match /emulatorDemoNotes/{uid}/notes/{id} {
+      function ownDiagnosticSession() { return request.auth != null && request.auth.uid == uid && request.auth.token.firebase.sign_in_provider == 'anonymous'; }
+      allow read: if ownDiagnosticSession();
+      allow create: if ownDiagnosticSession()
+        && request.resource.data.keys().hasOnly(['text', 'createdAt'])
+        && request.resource.data.keys().hasAll(['text', 'createdAt'])
+        && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 120
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
     function emailRole() {
       return request.auth != null && request.auth.token.email is string
         ? (request.auth.token.email.lower().matches('^[^\\s@]+@student\\.uibk\\.ac\\.at$') ? 'participant'
@@ -147,6 +158,58 @@ service cloud.firestore {
     }
     match /givingRoundDeletions/{id} {
       allow read, write: if false;
+    }
+    match /givingProposalEvidence/{id} {
+      function validFile(file) {
+        return file is map && file.keys().hasOnly(['path', 'name', 'contentType', 'size'])
+          && file.keys().hasAll(['path', 'name', 'contentType', 'size'])
+          && file.name is string && file.name.size() > 0 && file.name.size() <= 160
+          && !file.name.matches('.*[/\\\\].*')
+          && file.size is int && file.size >= 12 && file.size <= 5 * 1024 * 1024
+          && ((file.contentType == 'application/pdf' && file.path == 'proposal-evidence/' + id + '/attachment.pdf' && file.name.matches('.*[.]pdf$'))
+            || (file.contentType == 'image/jpeg' && file.path == 'proposal-evidence/' + id + '/attachment.jpg' && file.name.matches('.*[.]jpg$'))
+            || (file.contentType == 'image/png' && file.path == 'proposal-evidence/' + id + '/attachment.png' && file.name.matches('.*[.]png$'))
+            || (file.contentType == 'image/webp' && file.path == 'proposal-evidence/' + id + '/attachment.webp' && file.name.matches('.*[.]webp$')))
+          && getAfter(/databases/$(database)/documents/givingEvidenceUploads/$(id)).data.status == 'attached'
+          && getAfter(/databases/$(database)/documents/givingEvidenceUploads/$(id)).data.ownerUid == request.auth.uid;
+      }
+      function validEvidence() {
+        let data = request.resource.data;
+        return data.keys().hasOnly(['creatorUid', 'supportingUrl', 'supportingInformation', 'file'])
+          && data.keys().hasAll(['creatorUid']) && data.keys().hasAny(['supportingUrl', 'supportingInformation', 'file'])
+          && data.creatorUid == request.auth.uid
+          && (!data.keys().hasAny(['supportingUrl']) || (data.supportingUrl is string && data.supportingUrl.size() <= 2048
+            && data.supportingUrl.matches('^https?://[^\\s/@?#]+([/?#][^\\s]*)?$')))
+          && (!data.keys().hasAny(['supportingInformation']) || (data.supportingInformation is string
+            && data.supportingInformation.size() > 0 && data.supportingInformation.size() <= 2000
+            && data.supportingInformation.matches('^\\S$|^\\S[\\s\\S]*\\S$')))
+          && (!data.keys().hasAny(['file']) || validFile(data.file));
+      }
+      allow get: if organiser() && exists(/databases/$(database)/documents/givingProposals/$(id));
+      allow list: if false;
+      allow create: if accountMember() && proposalsOpen() && id.matches('^[A-Za-z0-9_-]{1,128}$') && validEvidence()
+        && !exists(/databases/$(database)/documents/givingProposals/$(id))
+        && getAfter(/databases/$(database)/documents/givingProposals/$(id)).data.creatorUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/givingProposals/$(id)).data.status == 'submitted';
+      allow update, delete: if false;
+    }
+    match /givingEvidenceUploads/{id} {
+      allow get: if accountMember() && resource.data.ownerUid == request.auth.uid;
+      allow list: if false;
+      allow create: if accountMember() && proposalsOpen() && id.matches('^[A-Za-z0-9_-]{1,128}$')
+        && !exists(/databases/$(database)/documents/givingProposals/$(id))
+        && request.resource.data.keys().hasOnly(['ownerUid', 'status', 'createdAt', 'expiresAt'])
+        && request.resource.data.keys().hasAll(['ownerUid', 'status', 'createdAt', 'expiresAt'])
+        && request.resource.data.ownerUid == request.auth.uid && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt == get(/databases/$(database)/documents/givingRoundSchedules/university).data.proposalClosesAt;
+      allow update: if accountMember() && proposalsOpen() && resource.data.ownerUid == request.auth.uid && resource.data.status == 'pending'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status == 'attached' && resource.data.expiresAt > request.time.toMillis()
+        && getAfter(/databases/$(database)/documents/givingProposals/$(id)).data.creatorUid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/givingProposalEvidence/$(id)).data.file.path in ['proposal-evidence/' + id + '/attachment.pdf', 'proposal-evidence/' + id + '/attachment.jpg', 'proposal-evidence/' + id + '/attachment.png', 'proposal-evidence/' + id + '/attachment.webp'];
+      allow delete: if accountMember() && resource.data.ownerUid == request.auth.uid && resource.data.status == 'pending'
+        && !exists(/databases/$(database)/documents/givingProposals/$(id));
     }
     match /givingProposalImages/{id} {
       allow get: if accountMember() && resource.data.ownerUid == request.auth.uid;

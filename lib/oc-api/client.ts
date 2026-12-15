@@ -81,6 +81,7 @@ export function createOcApiClient(options: OcApiClientOptions) {
       headers,
       body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
       cache: "no-store",
+      signal: AbortSignal.timeout(10000),
     });
     const text = await res.text();
     let json: unknown;

@@ -1,7 +1,7 @@
 .section { display: grid; gap: var(--oc-space-5); }
 .summary { display: grid; gap: var(--oc-space-5); margin: 0; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .summary dt, .rowStats dt { color: var(--oc-text-muted); font-size: var(--oc-type-label-size); }
-.summary dd { margin: var(--oc-space-1) 0 0; font-size: var(--oc-type-h2-size); font-weight: var(--oc-type-h2-weight); overflow-wrap: anywhere; }
+.summary dd { margin: var(--oc-space-1) 0 0; font-size: var(--oc-type-h3-size); font-weight: var(--oc-type-h2-weight); white-space: nowrap; }
 .leaders, .remaining { display: grid; gap: var(--oc-space-5); list-style: none; padding: 0; margin: 0; }
 .leader { display: flex; flex-direction: column; height: 100%; gap: var(--oc-space-3); }
 .place { display: flex; align-items: center; flex-wrap: wrap; gap: var(--oc-space-3); }

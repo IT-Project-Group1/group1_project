@@ -15,6 +15,10 @@ export default async function FirebaseExamplePage({ params }: { params: Promise<
           read: t("read"),
           status: t("status"),
           notes: t("notes"),
+          signedIn: t("signedIn"),
+          written: t("written"),
+          readSuccess: t("readSuccess"),
+          connectionError: t("connectionError"),
         }}
       />
     </div>

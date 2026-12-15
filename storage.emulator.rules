@@ -1,6 +1,33 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    match /proposal-evidence/{proposalId}/{filename} {
+      function claim() { return firestore.get(/databases/(default)/documents/givingEvidenceUploads/$(proposalId)).data; }
+      function ownPending() { return request.auth != null && claim().ownerUid == request.auth.uid && claim().status == 'pending'; }
+      function organiser() {
+        return request.auth != null && request.auth.token.email.matches('^[^@]+@organisors[.]uibk[.]ac[.]at$')
+          && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.role == 'organiser'
+          && firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.registrationVersion == 1;
+      }
+      function uploadsOpen() {
+        let schedule = firestore.get(/databases/(default)/documents/givingRoundSchedules/university).data;
+        return schedule.submissionsEnabled && (schedule.get('proposalSource', 'students') != 'organisers' || organiser());
+      }
+      allow get: if organiser()
+        && firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId))
+        && firestore.get(/databases/(default)/documents/givingProposalEvidence/$(proposalId)).data.file.path == 'proposal-evidence/' + proposalId + '/' + filename;
+      allow list: if false;
+      allow create: if ownPending() && uploadsOpen() && request.time.toMillis() < claim().expiresAt
+        && !firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId))
+        && request.resource.size >= 12 && request.resource.size <= 5 * 1024 * 1024
+        && ((filename == 'attachment.pdf' && request.resource.contentType == 'application/pdf')
+          || (filename == 'attachment.jpg' && request.resource.contentType == 'image/jpeg')
+          || (filename == 'attachment.png' && request.resource.contentType == 'image/png')
+          || (filename == 'attachment.webp' && request.resource.contentType == 'image/webp'))
+        && request.resource.metadata.size() == 0;
+      allow update: if false;
+      allow delete: if ownPending() && !firestore.exists(/databases/(default)/documents/givingProposals/$(proposalId));
+    }
     match /proposal-images/{proposalId}/{filename} {
       function claim() { return firestore.get(/databases/(default)/documents/givingProposalImages/$(proposalId)).data; }
       function ownPendingClaim() {

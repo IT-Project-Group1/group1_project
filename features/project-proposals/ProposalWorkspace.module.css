@@ -1,0 +1,15 @@
+.compactPicker:global(.oc-btn) {
+  padding-inline: var(--oc-space-2);
+  font-size: var(--oc-type-eyebrow-size);
+}
+
+.pickerLabel {
+  margin: 0;
+  font-size: var(--oc-type-label-size);
+  font-weight: var(--oc-type-label-weight);
+}
+
+.picturePicker:global(.oc-btn) {
+  padding-inline: var(--oc-space-1);
+  font-size: var(--oc-type-eyebrow-size);
+}

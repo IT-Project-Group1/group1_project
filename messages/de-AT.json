@@ -1,0 +1,859 @@
+{
+  "Navigation": {
+    "label": "Hauptnavigation",
+    "home": "Startseite",
+    "proposals": "Vorschläge",
+    "rules": "Grundregeln",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "account": "Mein Konto",
+    "openMenu": "Navigationsmenü öffnen",
+    "closeMenu": "Navigationsmenü schließen",
+    "explore": "Entdecken",
+    "accountSection": "Konto",
+    "signOut": "Abmelden",
+    "signingOut": "Abmeldung läuft …",
+    "loadingAccount": "Konto wird geladen …",
+    "signOutError": "Abmeldung fehlgeschlagen. Bitte versuche es erneut.",
+    "openProfile": "Profilmenü öffnen",
+    "closeProfile": "Profilmenü schließen",
+    "profileLabel": "Anmeldeoptionen",
+    "organiserLogin": "Als Organisation anmelden",
+    "studentLogin": "Als Studierende anmelden",
+    "pageLinksLabel": "Seitennavigation",
+    "myProfile": "Mein Profil",
+    "languageLabel": "Sprache",
+    "languageNames": {
+      "en": "English",
+      "nl": "Nederlands",
+      "de-AT": "Deutsch (Österreich)"
+    },
+    "voting": "Abstimmen",
+    "results": "Abstimmungsergebnisse",
+    "rounds": "Förderrunde verwalten"
+  },
+  "ApplicationHome": {
+    "eyebrow": "Universität Innsbruck",
+    "title": "Deine Idee zählt.",
+    "lead": "Teile deine Projektidee, entdecke die von der Organisation veröffentlichten Vorschläge und entscheide mit, welche Projekte eine Förderung der Universität erhalten.",
+    "explore": "Vorschläge entdecken",
+    "join": "Konto erstellen",
+    "howTitle": "Von deiner Idee zur gemeinsamen Entscheidung",
+    "account": {
+      "title": "Erstelle dein Konto",
+      "text": "Registriere dich mit deiner universitären E-Mail-Adresse. Melde dich an, um einen Vorschlag einzureichen und nach Beginn der Abstimmung mitzuentscheiden."
+    },
+    "propose": {
+      "title": "Teile deinen Vorschlag",
+      "text": "Beschreibe dein Projekt, wem es hilft und welche Förderung es benötigt. Reiche deine Idee zur Prüfung ein."
+    },
+    "review": {
+      "title": "Prüfung und Veröffentlichung",
+      "text": "Die Organisation bewertet die Vorschläge und veröffentlicht ausgewählte Projekte, damit Studierende sie vor der Abstimmung kennenlernen können."
+    },
+    "fundingTitle": "Eine nachvollziehbare Förderentscheidung",
+    "fundingText": "Ideen und Stimmen von Studierenden prägen jede Förderentscheidung. Entdecke die Projekte, nimm an deiner Runde teil und sieh nach der Veröffentlichung der Ergebnisse, wie das Budget aufgeteilt wird.",
+    "rules": "Rundenregeln lesen",
+    "howLead": "Studierende bringen Ideen ein. Die Organisation bereitet die Projektliste vor. Die Abstimmung hilft zu entscheiden, welche Projekte eine Förderung erhalten.",
+    "step": "Schritt {number}",
+    "vote": {
+      "title": "Stimme über Ideen ab",
+      "text": "Angemeldete Studierende stimmen mit dem von der Organisation gewählten Verfahren über veröffentlichte Projekte ab. Pro Runde gibt jede Person einen endgültigen Stimmzettel ab."
+    },
+    "results": {
+      "title": "Ergebnisse ansehen",
+      "text": "Nach Ende der Abstimmung zählt die Organisation die Stimmen aus und veröffentlicht Ergebnisse und Förderanteile. Alle Studierenden können das Ergebnis auf der Abstimmungsseite ansehen."
+    },
+    "visual": {
+      "browse": "Projekte entdecken",
+      "signIn": "Anmelden",
+      "journeyTitle": "Von einer Idee zur gemeinsamen Entscheidung",
+      "fullProcess": "So funktioniert eine Förderrunde",
+      "propose": {
+        "title": "Schlage eine Idee vor",
+        "text": "Melde dich an, um ein universitäres Projekt einzureichen. Die Organisation prüft Ideen vor der Veröffentlichung.",
+        "action": "Vorschlag einreichen"
+      },
+      "vote": {
+        "title": "Wähle deine Projekte",
+        "text": "Stimme über veröffentlichte Projekte ab, sobald die Organisation die Abstimmung für deine Runde öffnet.",
+        "action": "Zur Abstimmung"
+      },
+      "results": {
+        "title": "Entdecke das Ergebnis",
+        "text": "Sieh dir die veröffentlichten Abstimmungsergebnisse und die Verteilung des Rundenbudgets an.",
+        "action": "Ergebnisse ansehen"
+      }
+    },
+    "photos": {
+      "mainAlt": "Studierende arbeiten gemeinsam an einem Tisch in einer Bibliothek.",
+      "detailAlt": "Studierende besprechen gemeinsam ein Buch.",
+      "credit": "Fotos: <yan>Yan Krukau</yan> & <ludovic>Ludovic Delot</ludovic> / Pexels"
+    }
+  },
+  "Account": {
+    "signUpTitle": "Erstelle dein Konto",
+    "signInTitle": "Willkommen zurück",
+    "signUpLead": "Registriere dich mit deiner universitären E-Mail-Adresse sowie Vor- und Nachnamen. Deine E-Mail-Domain bestimmt, ob du als Studierende oder als Organisation teilnimmst.",
+    "signInLead": "Melde dich an, um fortzufahren.",
+    "email": "E-Mail-Adresse",
+    "password": "Passwort",
+    "confirm": "Passwort bestätigen",
+    "passwordHint": "Verwende 8 bis 128 Zeichen. Wähle dein eigenes Passwort.",
+    "consent": "Ich stimme der Verwendung meines Vor- und Nachnamens sowie meiner E-Mail-Adresse für mein privates Konto in diesem Universitätsprojekt zu.",
+    "signUp": "Konto erstellen",
+    "signIn": "Anmelden",
+    "signOut": "Abmelden",
+    "working": "Bitte warten",
+    "haveAccount": "Du hast bereits ein Konto?",
+    "needAccount": "Neu hier?",
+    "alreadySignedIn": "Du bist bereits angemeldet.",
+    "openAccount": "Mein Konto öffnen",
+    "accountTitle": "Mein Profil",
+    "role": "Rolle",
+    "roles": {
+      "participant": "Studierende",
+      "organiser": "Organisation"
+    },
+    "organiserInfo": "Du verwaltest diesen Bereich, prüfst Vorschläge und veröffentlichst ausgewählte Projekte. Prüfentscheidungen können bis zur Veröffentlichung geändert werden.",
+    "participantInfo": "Du kannst Projektvorschläge einreichen und die von der Organisation veröffentlichten Projekte entdecken.",
+    "openProposals": "Vorschläge ansehen",
+    "signedOut": "Melde dich an, um dein Konto anzusehen und Vorschläge einzureichen.",
+    "loading": "Dein Konto wird geladen …",
+    "emailUsed": "Diese E-Mail-Adresse wird bereits von einem Konto verwendet. Melde dich stattdessen an.",
+    "invalidCredentials": "E-Mail-Adresse oder Passwort ist falsch. Bitte versuche es erneut.",
+    "connectionError": "Die Anfrage konnte nicht abgeschlossen werden. Prüfe deine Verbindung und ob die lokalen Firebase-Dienste laufen, und melde dich erneut an.",
+    "errors": {
+      "email": "Verwende @student.uibk.ac.at oder @organisors.uibk.ac.at; andere Domains sind nicht zugelassen.",
+      "password": "Verwende ein Passwort mit 8 bis 128 Zeichen.",
+      "confirm": "Die Passwörter stimmen nicht überein.",
+      "consent": "Bitte stimme der Verwendung deines Namens und deiner E-Mail-Adresse für dein privates Konto zu.",
+      "firstName": "Gib deinen Vornamen ein (1 bis 80 Zeichen).",
+      "lastName": "Gib deinen Nachnamen ein (1 bis 80 Zeichen).",
+      "studentEmail": "Für die Anmeldung als Studierende benötigst du eine E-Mail-Adresse mit @student.uibk.ac.at.",
+      "organiserEmail": "Für die Anmeldung als Organisation benötigst du eine E-Mail-Adresse mit @organisors.uibk.ac.at."
+    },
+    "organiserSignInTitle": "Anmeldung für die Organisation",
+    "studentSignInTitle": "Anmeldung für Studierende",
+    "organiserSignInLead": "Melde dich mit deinem Organisationskonto an, um die Förderrunde zu verwalten.",
+    "studentSignInLead": "Melde dich mit deinem Studierendenkonto an, um Vorschläge einzureichen und zu entdecken.",
+    "roleMismatch": "Dieses Konto passt nicht zur gewählten Anmeldeart. Wähle die passende Option oder verwende ein anderes Konto.",
+    "switchAccountRequired": "Du bist mit einem anderen Kontotyp angemeldet. Melde dich zuerst ab, um diese Anmeldeoption zu verwenden.",
+    "switchAccount": "Abmelden und Konto wechseln",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "emailHint": "Studierende: @student.uibk.ac.at. Organisation: @organisors.uibk.ac.at.",
+    "studentEmailHint": "Verwende deine E-Mail-Adresse mit @student.uibk.ac.at.",
+    "organiserEmailHint": "Verwende deine E-Mail-Adresse mit @organisors.uibk.ac.at.",
+    "organiserLimitReached": "Die Registrierung für die Organisation ist derzeit nicht verfügbar. Wende dich bitte an dein Projektteam.",
+    "emailDomainError": "Verwende eine E-Mail-Adresse mit @student.uibk.ac.at oder @organisors.uibk.ac.at.",
+    "profileIncomplete": "Deinem Konto fehlen Vor- und Nachname. Öffne die Registrierung und schließe sie mit deiner bisherigen E-Mail-Adresse und deinem Passwort ab.",
+    "chooseSignUpTitle": "Erstelle dein Konto",
+    "chooseSignUpLead": "Wähle deinen Kontotyp, um mit der Registrierung fortzufahren.",
+    "registrationNavigation": "Registrierungsoptionen",
+    "organiserSignUp": "Als Organisation registrieren",
+    "studentSignUp": "Als Studierende registrieren",
+    "organiserSignUpTitle": "Organisationskonto erstellen",
+    "studentSignUpTitle": "Studierendenkonto erstellen",
+    "organiserSignUpLead": "Verwende deine E-Mail-Adresse mit @organisors.uibk.ac.at.",
+    "studentSignUpLead": "Verwende deine E-Mail-Adresse mit @student.uibk.ac.at.",
+    "editNameTitle": "Profil bearbeiten",
+    "editNameLead": "Aktualisiere dein privates Profil. Deine E-Mail-Adresse und Kontorolle bleiben gleich.",
+    "saveName": "Profil speichern",
+    "backToProfile": "Zurück zu meinem Profil",
+    "nameSaved": "Dein Profil wurde gespeichert.",
+    "nameSaveFailed": "Dein Profil konnte nicht gespeichert werden. Prüfe deine Verbindung und versuche es erneut.",
+    "signOutQuestion": "Möchtest du dich wirklich abmelden?",
+    "signOutYes": "Ja, abmelden",
+    "signOutNo": "Nein, angemeldet bleiben",
+    "signOutFailed": "Du konntest nicht abgemeldet werden. Versuche es erneut oder wähle Nein, um angemeldet zu bleiben.",
+    "signOutNamedQuestion": "{name}, möchtest du dich wirklich abmelden?"
+  },
+  "RoundRules": {
+    "title": "Rundenregeln",
+    "lead": "Raum für deine Vorschläge, mit klaren Regeln für Prüfung, Abstimmung und Förderung.",
+    "accounts": {
+      "title": "Wer kann Vorschläge einreichen?",
+      "text": "Studierende verwenden @student.uibk.ac.at, die Organisation @organisors.uibk.ac.at. Vorname, Nachname, E-Mail-Adresse und Passwort sind erforderlich. Die E-Mail-Domain bestimmt deine Rolle, nicht die Reihenfolge der Registrierung. Name und E-Mail-Adresse bleiben privat."
+    },
+    "projects": {
+      "title": "Was ein Vorschlag enthält",
+      "text": "Gib deinem Projekt einen Titel mit 5 bis 120 Zeichen, eine Beschreibung mit 20 bis 2.000 Zeichen und beantrage eine Förderung zwischen 0,01 EUR und 100.000,00 EUR. Beträge können höchstens zwei Dezimalstellen haben."
+    },
+    "reviewing": {
+      "title": "So läuft die Prüfung ab",
+      "text": "Die Organisation benennt zuerst die Runde, beschreibt die gesuchten Vorschläge und wählt ein Abstimmungsverfahren. Sie öffnet und schließt die Einreichung manuell, prüft Vorschläge und veröffentlicht ausgewählte Projekte. Die Abstimmung beginnt nach dem Einreichungsende und sperrt Rundeneinstellungen und Projekte. Jede neue Runde hat eigene Vorschläge und Stimmzettel. Ergebnisse werden erst öffentlich, nachdem die Organisation die Abstimmung geschlossen und die Ergebnisse veröffentlicht hat."
+    },
+    "funding": {
+      "title": "So funktioniert die Förderung",
+      "text": "Das Rundenbudget von 100.000 EUR wird im Verhältnis der Projektpunkte aufgeteilt. Die Beträge werden nach den größten Resten auf Cent gerundet, bei Gleichstand entscheidet die Projektreferenz. Kein Projekt erhält mehr als beantragt; überschüssiges Budget bleibt unvergeben. Ohne Stimmzettel wird keine Förderung zugeteilt. Ergebnisse werden öffentlich, nachdem die Organisation die Abstimmung geschlossen, die Ergebnisse ausgezählt und geprüft und anschließend veröffentlicht hat."
+    },
+    "privacy": {
+      "title": "Was öffentlich ist",
+      "text": "Für Abstimmende und Gäste sind nur veröffentlichte Vorschläge sichtbar. Die Organisation sieht alle Prüfzustände. Veröffentlichte Titel, Beschreibungen, beantragte Beträge und Status sind öffentlich. E-Mail-Adressen zur Anmeldung bleiben privat. Gib im öffentlichen Projekttext keine sensiblen Daten an."
+    },
+    "voting": {
+      "title": "Abstimmungsregeln",
+      "text": "Die Organisation wählt für jede Runde Einfachauswahl, Mehrfachauswahl oder Rangreihenfolge. Studierende geben jeweils einen endgültigen Stimmzettel ab. Bei Einfach- und Mehrfachauswahl erhält jedes gewählte Projekt einen Punkt. Bei der Rangreihenfolge wird jedes Projekt genau einmal gereiht und erhält N, N-1, …, 1 Punkte. Verfahren, Termine und Projekte werden beim Abstimmungsbeginn gesperrt; die Serverzeit bestimmt das Abstimmungsfenster. Nur zusammengefasste Ergebnisse werden veröffentlicht."
+    }
+  },
+  "ApplicationMetadata": {
+    "title": "OpenCharities | Universitäre Förderung",
+    "description": "Schlage Projekte vor und gestalte die Förderrunde deiner Universität mit OpenCharities."
+  },
+  "Footer": {
+    "home": "Startseite",
+    "description": "Studentische Ideen. Gemeinsame Entscheidungen. Zusammen an der Universität fördern.",
+    "officialWebsite": "Über OpenCharities",
+    "explore": "Entdecken",
+    "projects": "Projekte entdecken",
+    "rules": "Grundregeln",
+    "participate": "Mitmachen",
+    "submit": "Vorschlag einreichen",
+    "vote": "Über Projekte abstimmen",
+    "results": "Abstimmungsergebnisse",
+    "mail": "Schreib uns",
+    "contactNote": "OpenCharities kontaktieren",
+    "email": "info@opencharities.com",
+    "team": "Unser Team"
+  },
+  "ProjectTeam": {
+    "title": "Unser Team",
+    "technical": "Technisches Team",
+    "business": "Business-Team",
+    "members": {
+      "usama": "Usama",
+      "elias": "Elias",
+      "hani": "Hani",
+      "noah": "Noah",
+      "lucilla": "Lucilla"
+    }
+  },
+  "Voting": {
+    "title": "Abstimmung für Studierende",
+    "lead": "Stimme über die veröffentlichten Projekte deiner Runde ab. Jede studierende Person kann pro Runde einen endgültigen Stimmzettel abgeben.",
+    "loading": "Abstimmungsrunde wird geladen …",
+    "refresh": "Runde aktualisieren",
+    "noRound": "Es wurde noch keine Runde eingerichtet.",
+    "manageTitle": "Runde einrichten",
+    "manageLead": "Benenne zuerst die Runde und wähle das Abstimmungsverfahren. Öffne dann die Einreichung, prüfe und veröffentliche Vorschläge, schließe die Einreichung und öffne die Abstimmung. Schließe die Abstimmung anschließend und veröffentliche die Ergebnisse.",
+    "editTimeline": "Vorschläge prüfen",
+    "roundTitle": "Titel der Runde",
+    "chooseMethod": "Abstimmungsverfahren",
+    "methods": {
+      "single": "Ein Projekt auswählen",
+      "approval": "Mehrere Projekte auswählen",
+      "ranked": "Alle Projekte reihen"
+    },
+    "methodDescriptions": {
+      "single": "Jede Person wählt ein Projekt aus. Dieses Projekt erhält einen Punkt.",
+      "approval": "Jede Person wählt ein oder mehrere Projekte aus. Jedes ausgewählte Projekt erhält einen Punkt.",
+      "ranked": "Jede Person reiht jedes Projekt genau einmal. Bei N Projekten erhalten die Plätze N, N-1, …, 1 Punkte."
+    },
+    "fundingRule": "Die Förderung richtet sich nach dem Punkteanteil jedes Projekts, wird auf Cent gerundet und überschreitet nie den beantragten Betrag. Überschüssiges Budget bleibt unvergeben. Ohne Punkte bleibt das gesamte Budget unvergeben.",
+    "createRound": "Runde erstellen",
+    "saveConfiguration": "Rundeneinstellungen speichern",
+    "openRound": "Abstimmung öffnen",
+    "closeRound": "Abstimmung schließen",
+    "publishResults": "Ergebnisse veröffentlichen",
+    "methodLocked": "Die Abstimmung hat begonnen. Titel, Beschreibung, Verfahren und Projektliste sind gesperrt. Schließe die Abstimmung, wenn du die Stimmen auszählen möchtest.",
+    "working": "Bitte warten",
+    "actionSaved": "Runde aktualisiert.",
+    "confirmAction": "Bestätigen",
+    "cancel": "Abbrechen",
+    "confirmActions": {
+      "open": {
+        "title": "Diese Abstimmungsrunde starten?",
+        "text": "Damit werden die Rundeneinstellungen und veröffentlichten Projekte fixiert. Studierende können einen endgültigen Stimmzettel abgeben. Einreichung und Prüfung bleiben bis zum Abschluss dieser Runde gesperrt."
+      },
+      "close": {
+        "title": "Abstimmung endgültig schließen?",
+        "text": "Abstimmung für {title} schließen? Studierende können danach nicht mehr abstimmen. Du kannst anschließend die Ergebnisse auszählen und vertraulich prüfen."
+      },
+      "publish": {
+        "title": "Endgültige Ergebnisse veröffentlichen?",
+        "text": "Die geprüften Ergebnisse für {title} veröffentlichen? Studierende können dann die endgültigen Punktzahlen und Förderbeträge sehen."
+      },
+      "delete-empty": {
+        "title": "Diese leere Runde löschen?",
+        "text": "„{title}“ löschen? Die leere Runde und ihre Einreichungseinstellungen werden entfernt. Konten und andere Runden bleiben erhalten. Dies kann nicht rückgängig gemacht werden."
+      }
+    },
+    "states": {
+      "unconfigured": "Nicht eingerichtet",
+      "draft": "Rundenentwurf",
+      "scheduled": "Die Abstimmung öffnet zum geplanten Zeitpunkt",
+      "open": "Abstimmung offen",
+      "ended": "Abstimmungsfrist abgelaufen",
+      "closed": "Abstimmung geschlossen",
+      "published": "Ergebnisse veröffentlicht"
+    },
+    "methodLabel": "Verfahren: {method}",
+    "window": "Abstimmungszeitraum: {start} bis {end} ({zone})",
+    "budget": "Rundenbudget: {amount}",
+    "ballotTitle": "Dein Stimmzettel",
+    "instructions": {
+      "single": "Wähle genau ein Projekt aus. Deine Auswahl erhält einen Punkt.",
+      "approval": "Wähle ein oder mehrere Projekte aus. Jedes gewählte Projekt erhält einen Punkt.",
+      "ranked": "Reihe alle {count} Projekte. Verwende jeden Platz von 1 bis {count} genau einmal. Platz 1 erhält die meisten Punkte, der letzte Platz einen Punkt."
+    },
+    "finalBallotNote": "Du kannst deine Auswahl vor der Abgabe prüfen. Ein abgegebener Stimmzettel ist endgültig: Du kannst ihn nicht bearbeiten oder in dieser Runde erneut abstimmen.",
+    "chooseProjects": "Projekte auf diesem Stimmzettel",
+    "rankFor": "Platz für {title}",
+    "projectDetails": "Projektbeschreibung lesen",
+    "reviewBallot": "Meinen Stimmzettel prüfen",
+    "confirmBallotTitle": "Endgültigen Stimmzettel abgeben?",
+    "confirmBallotText": "Prüfe deine Auswahl unten. Bei einer Rangreihenfolge steht die Liste vom ersten bis zum letzten Platz. Nach der Abgabe kann dieser Stimmzettel weder geändert noch erneut abgegeben werden.",
+    "submitFinalBallot": "Stimmzettel endgültig abgeben",
+    "backToBallot": "Zurück zu meiner Auswahl",
+    "ballotSaved": "Dein Stimmzettel wurde erfasst",
+    "alreadyVotedNote": "Du hast in dieser Runde bereits abgestimmt. Deine endgültige Auswahl steht unten; ein weiterer Stimmzettel wird nicht angenommen.",
+    "notOpen": "Du kannst nur während der offenen Abstimmung einen Stimmzettel abgeben. Prüfe Termine und Status der Runde.",
+    "studentSignIn": "Melde dich zum Abstimmen mit deinem Studierendenkonto an. Gäste können veröffentlichte Ergebnisse ansehen.",
+    "signIn": "Anmeldung für Studierende",
+    "organiserCannotVote": "Die Organisation verwaltet die Runde und veröffentlicht die Ergebnisse; nur Studierendenkonten können abstimmen.",
+    "resultsTitle": "Veröffentlichte Abstimmungsergebnisse",
+    "resultSummary": "{ballots, plural, one {# endgültiger Stimmzettel ausgezählt} other {# endgültige Stimmzettel ausgezählt}}. Insgesamt {points} Punkte.",
+    "unallocated": "Unvergebenes Budget: {amount}",
+    "points": "{count, plural, one {# Punkt} other {# Punkte}}",
+    "allocation": "Zugeteilte Förderung: {amount}",
+    "historyTitle": "Veröffentlichte Runden",
+    "currentRound": "Aktuelle Runde ansehen",
+    "errors": {
+      "invalid-ballot": "Wähle gültige Projekte ohne Dopplungen. Bei Einfachauswahl ist genau ein Projekt erforderlich; bei Rangreihenfolge muss jedes Projekt einen eindeutigen Platz erhalten.",
+      "already-voted": "Dein Stimmzettel wurde bereits erfasst. Du kannst in derselben Runde nicht zweimal abstimmen.",
+      "voting-not-open": "Die Abstimmung ist nicht offen. Die Organisation hat die Runde möglicherweise geschlossen oder die Frist ist abgelaufen.",
+      "cast-failed": "Dein Stimmzettel konnte nicht bestätigt werden. Aktualisiere die Runde und prüfe vor einem erneuten Versuch, ob er erfasst wurde.",
+      "voting-unavailable": "Diese Anfrage konnte nicht abgeschlossen werden. Prüfe deine Verbindung und ob die lokale App und Firebase-Dienste laufen, und aktualisiere die Seite.",
+      "invalid-configuration": "Gib einen Rundentitel mit 3 bis 120 Zeichen ein, wähle ein Abstimmungsverfahren und beschränke die Vorschlagsbeschreibung auf 2.000 Zeichen.",
+      "voting-dates-required": "Speichere unten Beginn und Ende der Abstimmung. Das Ende muss in der Zukunft liegen.",
+      "finish-current-round": "Schließe die aktuelle Runde ab und veröffentliche ihre Ergebnisse, bevor du eine neue erstellst.",
+      "proposals-still-open": "Schließe die Projekteinreichung, bevor du die Abstimmung startest.",
+      "no-published-projects": "Veröffentliche mindestens einen Vorschlag, bevor du die Abstimmung startest.",
+      "method-locked": "Abstimmungsverfahren und Projektliste sind nach dem Abstimmungsbeginn gesperrt.",
+      "round-changed": "Die Runde wurde während deiner Bearbeitung geändert. Aktualisiere die Seite, bevor du es erneut versuchst.",
+      "close-before-publishing": "Schließe die Abstimmung, bevor du Ergebnisse auszählst und veröffentlichst.",
+      "round-not-open": "Diese Runde ist nicht offen. Aktualisiere die Seite, um den Status zu prüfen.",
+      "not-current-round": "Nur die aktuelle Runde kann verwaltet werden.",
+      "round-not-found": "Diese Abstimmungsrunde wurde nicht gefunden.",
+      "student-required": "Nur angemeldete Studierende können abstimmen.",
+      "organiser-required": "Nur die Organisation kann Abstimmungsrunden verwalten.",
+      "sign-in-required": "Melde dich erneut an, um fortzufahren.",
+      "invalid-budget": "Das Rundenbudget ist nicht verfügbar.",
+      "invalid-id": "Die Rundenreferenz ist ungültig.",
+      "invalid-request": "Die Anfrage konnte nicht angenommen werden.",
+      "demo-submissions-closed": "Öffne die Einreichung für diese Runde, bevor du Demovorschläge hinzufügst.",
+      "cannot-delete-current-round": "Eine aktive Runde kann nicht gelöscht werden. Schließe zuerst die Abstimmung und veröffentliche ihre Ergebnisse.",
+      "delete-published-round-only": "Nur abgeschlossene Runden mit veröffentlichten Ergebnissen können gelöscht werden.",
+      "round-delete-incomplete": "Das Löschen konnte nicht abgeschlossen werden. Prüfe deine Verbindung und wähle Bereinigung erneut versuchen.",
+      "empty-draft-only": "Nur die aktuelle Runde kann auf diese Weise vor dem Abstimmungsbeginn entfernt werden.",
+      "round-not-empty": "Diese Runde enthält Vorschläge oder Abstimmungsdaten und kann nicht als leere Runde gelöscht werden.",
+      "proposal-source-locked": "Die Herkunft der Projekte kann nach dem Erstellen der Runde nicht geändert werden.",
+      "close-before-counting": "Schließe die Abstimmung, bevor du die Stimmzettel auszählst.",
+      "count-before-publishing": "Zähle und prüfe die Stimmen, bevor du die Ergebnisse veröffentlichst."
+    },
+    "resultsLead": "Sieh dir das Abstimmungsergebnis und die Förderzuteilung an, nachdem die Organisation die Ergebnisse veröffentlicht hat.",
+    "resultsWaiting": "Die Ergebnisse sind noch nicht veröffentlicht. Sie erscheinen hier nach der Veröffentlichung durch die Organisation.",
+    "sectionsLabel": "Abstimmung und Ergebnisse",
+    "voteTab": "Abstimmen",
+    "viewPublishedResults": "Veröffentlichte Abstimmungsergebnisse ansehen",
+    "workspaceTitle": "Förderrunde verwalten",
+    "workspaceLead": "Verwalte deine Runde vom ersten Vorschlag bis zur veröffentlichten Förderentscheidung.",
+    "roundTitleHint": "Zum Beispiel Sommer 2026. Wähle einen Namen, den Studierende wiedererkennen.",
+    "proposalBriefLabel": "Welche Art von Vorschlägen suchst du? (optional)",
+    "proposalBriefHint": "Beschreibe Thema, Ziele oder Kriterien. Studierende sehen diese Angaben vor der Einreichung. Höchstens 2.000 Zeichen.",
+    "workflowSteps": {
+      "setup": "Benenne die Runde und wähle ihr Abstimmungsverfahren.",
+      "proposals": "Öffne die Projekteinreichung.",
+      "review": "Prüfe Vorschläge, veröffentliche ausgewählte Projekte und schließe die Einreichung.",
+      "vote": "Öffne die Abstimmung über veröffentlichte Projekte.",
+      "close": "Schließe die Abstimmung, wenn die Teilnahme abgeschlossen ist.",
+      "results": "Zähle und prüfe die Ergebnisse und veröffentliche sie anschließend in einem eigenen Schritt."
+    },
+    "reviewStepTitle": "Vorschläge prüfen und Abstimmung starten",
+    "reviewStepNote": "Prüfe die Einreichungen und veröffentliche Projekte für den Stimmzettel. Die Prüfung kann auch nach dem Einreichungsende fortgesetzt werden.",
+    "closeProposalsFirst": "Schließe die Projekteinreichung, bevor du die Abstimmung öffnest.",
+    "readyToVote": "Sobald die Einreichung geschlossen und mindestens ein Projekt veröffentlicht ist, kannst du die Abstimmung öffnen.",
+    "closedNextStep": "Die Abstimmung ist geschlossen. Zähle und prüfe die Ergebnisse vertraulich und veröffentliche sie, wenn sie bereit sind.",
+    "manualVotingNote": "Die Organisation öffnet und schließt die Abstimmung über die Rundeneinstellungen.",
+    "addDemoProposals": "4 Demovorschläge hinzufügen",
+    "demoNote": "Vorübergehend zum Testen: Während die Einreichung offen ist, fügt diese Schaltfläche vier veröffentlichte Demovorschläge zur Runde hinzu. Nach dem Schließen der Einreichung und Öffnen der Abstimmung können Studierende darüber abstimmen. Wiederholtes Klicken erzeugt keine Duplikate.",
+    "deleteRound": "Rundendaten löschen",
+    "retryDeleteRound": "Bereinigung erneut versuchen",
+    "deletionPending": "Löschen läuft; Bereinigung muss abgeschlossen werden",
+    "deleteRoundTitle": "Diese abgeschlossene Runde löschen?",
+    "deleteRoundDescription": "„{title}“, die Stimmzettel, Ergebnisse sowie zugehörige Vorschläge und Bilder dauerhaft löschen? Dies kann nicht rückgängig gemacht werden. Konten und von anderen Runden verwendete Daten bleiben erhalten.",
+    "confirmDeleteRound": "Ja, Rundendaten löschen",
+    "roundDeleted": "Die abgeschlossene Runde und ihre zugehörigen Daten wurden gelöscht.",
+    "clarity": {
+      "workspaceLead": "Verwalte den aktuellen Abschnitt deiner Runde.",
+      "manageTab": "Förderrunde verwalten",
+      "titleHint": "Zum Beispiel Sommer 2026.",
+      "briefHint": "Ein kurzes öffentliches Thema oder Kriterien. Höchstens 2.000 Zeichen.",
+      "setupNote": "Wähle einen Rundennamen, eine optionale Vorschlagsbeschreibung und ein Abstimmungsverfahren.",
+      "collectingNext": "Studierende können Projekte einreichen. Prüfe sie hier und schließe die Einreichung, wenn du die Abstimmung starten möchtest.",
+      "closedProposalsNext": "Öffne die Einreichung, um Projekte zu sammeln, oder prüfe und veröffentliche Projekte, bevor du die Abstimmung öffnest.",
+      "temporaryTesting": "Vorübergehender Testbereich",
+      "editSettings": "Rundeneinstellungen bearbeiten",
+      "votingNext": "Studierende können abstimmen. Schließe die Abstimmung, wenn du die Ergebnisse auszählen möchtest.",
+      "publishTitle": "Bereit zur Veröffentlichung",
+      "publishNext": "Zähle und prüfe zuerst die Stimmen. Veröffentliche die geprüften Ergebnisse in einem eigenen Schritt.",
+      "publishedNext": "Sieh dir die veröffentlichten Ergebnisse an oder richte unten die nächste Runde ein.",
+      "nextRound": "Nächste Runde erstellen",
+      "howItWorks": "So funktioniert es",
+      "groundRules": "Grundregeln lesen",
+      "briefTitle": "Vorschlagsbeschreibung",
+      "lockRule": "Sobald die Abstimmung beginnt, sind Rundeneinstellungen und Projektliste gesperrt. Jede studierende Person kann einen endgültigen Stimmzettel abgeben. Ergebnisse bleiben bis zur Veröffentlichung verborgen."
+    },
+    "resultActions": {
+      "title": "Abstimmungsergebnisse",
+      "backToWorkspace": "Zurück zur Förderrunde",
+      "roundDetails": "Rundendetails",
+      "viewResults": "Ergebnisse für {title} ansehen",
+      "cleanupPending": "Die Bereinigung der Runde muss abgeschlossen werden. Wähle oben Bereinigung erneut versuchen, bevor du eine neue Runde startest."
+    },
+    "emptyRound": {
+      "delete": "Leere Runde löschen",
+      "needsPublished": "Veröffentliche mindestens einen Vorschlag, bevor du die Abstimmung öffnest.",
+      "proposalsUnavailable": "Vorschlagsinformationen sind nicht verfügbar. Aktualisiere diese Seite, um es erneut zu versuchen."
+    },
+    "screens": {
+      "back": "Zurück zur Rundenverwaltung",
+      "roundTools": "Rundenwerkzeuge",
+      "settingsLink": "Rundeneinstellungen",
+      "testingLink": "Testwerkzeuge",
+      "editConfiguration": "Rundenkonfiguration",
+      "openTitle": "Projekte für die Abstimmung prüfen",
+      "openNote": "Diese veröffentlichten Projekte erscheinen auf dem Stimmzettel. Beim Öffnen der Abstimmung werden Verfahren und Projektliste gesperrt.",
+      "publishTitle": "Bereit, die Ergebnisse zu teilen?",
+      "publishNote": "Veröffentliche die geprüfte Auszählung, damit Studierende die Ergebnisse sehen können. Die Stimmzettel werden dabei nicht erneut ausgezählt.",
+      "titles": {
+        "settings": "Rundeneinstellungen",
+        "details": "Rundendetails",
+        "testing": "Testwerkzeuge",
+        "open": "Abstimmung öffnen",
+        "publish": "Ergebnisse veröffentlichen",
+        "new": "Förderrunde erstellen",
+        "count": "Auszählung prüfen"
+      },
+      "votingAlreadyStarted": "Die Abstimmung für diese Runde hat bereits begonnen."
+    },
+    "ranking": {
+      "title": "Veröffentlichte Ergebnisse",
+      "ballots": "Teilnehmende Studierende",
+      "budget": "Rundenbudget",
+      "fundingNote": "Jedes Projekt erhält entsprechend seinem Punkteanteil höchstens den beantragten Betrag. Überschüssiges Budget bleibt unvergeben.",
+      "leadingProjects": "Projekte mit den meisten Punkten",
+      "places": {
+        "1": "1.",
+        "2": "2.",
+        "3": "3."
+      },
+      "place": "Platz {rank}",
+      "shared": "Geteilter {place}",
+      "funding": "Zugeteilte Förderung",
+      "points": "Punkte",
+      "share": "{share} der Gesamtpunkte",
+      "noPoints": "Keine Punkte",
+      "otherProjects": "Weitere Projektergebnisse",
+      "allProjects": "Projektergebnisse",
+      "fundedProjects": "Geförderte Projekte",
+      "noScoresTitle": "Keine Projektpunkte in dieser Runde",
+      "noScoresText": "Es wurden keine Punkte vergeben. Es wird keine Förderung zugeteilt und das Budget bleibt verfügbar."
+    },
+    "flow": {
+      "chooseSource": "Vorschläge von Studierenden zulassen?",
+      "sources": {
+        "students": {
+          "title": "Vorschläge von Studierenden"
+        },
+        "organisers": {
+          "title": "Projekte der Organisation"
+        }
+      },
+      "sourceFixed": "Die Herkunft der Projekte ist für diese Runde fixiert. Erstelle eine neue Runde, um den anderen Ablauf zu verwenden.",
+      "briefLabel": "Rundenbeschreibung (optional)",
+      "briefHint": "Beschreibe Themen oder Projekte für diese Runde.",
+      "sourceLabel": "Herkunft der Projekte: {source}",
+      "prepareTitle": "Abstimmungsprojekte vorbereiten",
+      "preparing": "Projektvorbereitung offen",
+      "prepared": "Projektvorbereitung geschlossen",
+      "addProject": "Projekt hinzufügen",
+      "reviewProjects": "Projekte prüfen und veröffentlichen",
+      "finishPreparation": "Projektvorbereitung abschließen",
+      "reopenPreparation": "Projektvorbereitung erneut öffnen",
+      "preparationClosedNote": "Öffne die Projektvorbereitung unter Förderrunde verwalten erneut, bevor du weitere Projekte hinzufügst.",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "counting": {
+      "title": "Stimmen auszählen und prüfen",
+      "count": "Stimmen auszählen",
+      "countAndReview": "Stimmen auszählen und prüfen",
+      "review": "Auszählung prüfen",
+      "beforeCount": "Die Abstimmung ist geschlossen. Zähle die Stimmzettel aus, um Projektpunkte und Förderbeträge vor der Veröffentlichung zu prüfen.",
+      "privateNote": "Vertrauliche Prüfung durch die Organisation. Diese Summen und Förderzuteilungen sind für Studierende erst nach der Veröffentlichung sichtbar.",
+      "continueToPublish": "Weiter zur Veröffentlichung"
+    },
+    "remainingBudget": {
+      "title": "Verbleibendes Budget"
+    }
+  },
+  "Common": {
+    "home": "OpenCharities Startseite",
+    "footer": "Gemeinsam an der Universität fördern.",
+    "back": "Zurück zu den Beispielen",
+    "testModeOnly": "Nur Testbetrieb"
+  },
+  "Home": {
+    "eyebrow": "Universität Innsbruck",
+    "title": "Mit OpenCharities entwickeln",
+    "lead": "Diese Vorlage bietet eurer Gruppe das OpenCharities Design, einen typisierten Client für die Sandbox-API und kleine, funktionsfähige Beispiele als Ausgangspunkt.",
+    "examplesTitle": "Beispiele",
+    "componentsTitle": "Designkomponenten",
+    "open": "Beispiel öffnen",
+    "buttonPrimary": "Primäre Schaltfläche",
+    "buttonSecondary": "Sekundäre Schaltfläche",
+    "inputLabel": "Name eurer Gruppe",
+    "inputHint": "Eingabefelder haben immer eine sichtbare Beschriftung.",
+    "badgeNeutral": "Neutral",
+    "badgeSuccess": "Geprüft",
+    "badgeWarning": "Ausständig",
+    "badgeRisk": "Gefährdet",
+    "cardText": "Karten haben einen Rahmen und einen versetzten Schatten. Pro Gruppe gibt es einen Schatten.",
+    "givingTitle": "Mitarbeitendenbestimmte Förderung",
+    "givingText": "Beginnt mit der universitären Förderrunde, Beispielprojekten und einem Regelentwurf.",
+    "givingOpen": "Förderrunde ansehen"
+  },
+  "Examples": {
+    "api": {
+      "title": "Sandbox-API",
+      "text": "Rufe die API mit Testdaten über eine Serverroute auf und sieh dir die tatsächliche Anfrage und Antwort an."
+    },
+    "ngos": {
+      "title": "NGO-Verzeichnis (Provider-Schnittstelle)",
+      "text": "Eine Funktion, zwei Datenquellen: Testdaten oder API hinter derselben Schnittstelle."
+    },
+    "stripe": {
+      "title": "Stripe-Testzahlung",
+      "text": "Eine Checkout-Sitzung ausschließlich für Zahlungen im Testbetrieb."
+    },
+    "privy": {
+      "title": "Privy-Wallet (Sepolia)",
+      "text": "Optionale integrierte Wallet in einem Testnetz. Erst nach Eingabe einer App-ID verfügbar."
+    },
+    "firebase": {
+      "title": "Firebase-Emulatoren",
+      "text": "Auth und Firestore auf deinem eigenen Rechner. Es wird nichts dauerhaft gespeichert."
+    }
+  },
+  "Api": {
+    "connectionError": "Die Anfrage konnte nicht abgeschlossen werden. Prüfe deine Verbindung und versuche es erneut.",
+    "title": "Sandbox-API",
+    "lead": "Dein Browser ruft eine Route dieser App auf. Sie ergänzt den Gruppenschlüssel auf dem Server und ruft die Sandbox-API auf. Unten siehst du die tatsächlich übertragenen Daten, ohne den Schlüssel.",
+    "endpoint": "Endpunkt",
+    "send": "Anfrage senden",
+    "sending": "Wird gesendet",
+    "request": "Anfrage",
+    "response": "Antwort",
+    "simulatedNote": "Schreibvorgänge (POST) werden simuliert: Es wird nichts gespeichert.",
+    "noKey": "Kein Gruppenschlüssel hinterlegt. Ergänze OC_GROUP_KEY in .env.local (der Zustandscheck funktioniert auch ohne Schlüssel)."
+  },
+  "Ngos": {
+    "title": "NGO-Verzeichnis",
+    "lead": "Die Seite fragt NGOs über einen Provider ab. Sie kennt die zugrunde liegende Datenquelle nicht.",
+    "source": "Datenquelle",
+    "country": "Land",
+    "error": "NGOs konnten nicht von der API geladen werden: {message}"
+  },
+  "Stripe": {
+    "connectionError": "Die Zahlung ist derzeit nicht verfügbar. Prüfe deine Verbindung und versuche es erneut.",
+    "title": "Stripe-Testzahlung",
+    "lead": "Erstellt eine Checkout-Sitzung im Testbetrieb. Verwende die Testkarte 4242 4242 4242 4242 mit einem zukünftigen Ablaufdatum und einem beliebigen CVC. Es fließt kein echtes Geld.",
+    "amount": "Betrag (EUR)",
+    "pay": "Zur Testzahlung",
+    "paying": "Zahlungsseite wird geöffnet",
+    "successTitle": "Testzahlung abgeschlossen",
+    "successText": "Stripe hat dich hierher zurückgeleitet. Dies war eine Zahlung im Testbetrieb.",
+    "cancelTitle": "Zahlung abgebrochen",
+    "cancelText": "Du hast den Zahlungsvorgang verlassen. Es wurde nichts abgebucht."
+  },
+  "Privy": {
+    "title": "Privy-Wallet auf Sepolia",
+    "lead": "Nur Testnetz. Privy ersetzt hier eine lizenzierte Verwahr-Wallet, die wir in einem Testnetz nicht anbieten können.",
+    "disabled": "Dieses Beispiel ist deaktiviert. Trage NEXT_PUBLIC_PRIVY_APP_ID in .env.local ein, um es zu aktivieren.",
+    "login": "Anmelden",
+    "logout": "Abmelden",
+    "address": "Wallet-Adresse",
+    "balance": "Guthaben (Sepolia ETH)",
+    "creating": "Deine Wallet wird erstellt",
+    "faucet": "Test-ETH haben keinen Geldwert. Du erhältst sie bei einem Sepolia-Faucet."
+  },
+  "Firebase": {
+    "signedIn": "Mit einer getrennten Diagnosesitzung verbunden.",
+    "written": "Diagnosenotiz gespeichert.",
+    "readSuccess": "Diagnosenotizen geladen.",
+    "connectionError": "Die Diagnoseanfrage ist fehlgeschlagen. Prüfe, ob die lokalen Emulatoren laufen, und versuche es erneut.",
+    "title": "Firebase-Emulatoren",
+    "lead": "Starte die Emulatoren mit npm run emulators und verwende dann die Schaltflächen. Das Projekt demo-oc-innsbruck hat kein Cloud-Backend.",
+    "signIn": "Anonym anmelden",
+    "write": "Notiz schreiben",
+    "read": "Notizen lesen",
+    "status": "Status",
+    "notes": "Notizen"
+  },
+  "Giving": {
+    "eyebrow": "Universität Innsbruck · OpenCharities",
+    "title": "Deine Stimme. Unsere Förderung.",
+    "lead": "Entdecke Projekte und gestalte eine universitäre Förderrunde mit 100.000 Euro simuliertem Budget mit.",
+    "simulated": "Nur simulierte Fördermittel",
+    "draft": "Regelentwurf · Prüfung durch das Team ausständig",
+    "progress": "Registrierte Demokonten können Projekte vorschlagen, die Organisation kann sie prüfen. Abstimmung, Rundenabschluss und veröffentlichte Zuteilungen folgen als Nächstes.",
+    "demoTitle": "Universitäre Demorunde",
+    "budget": "Simulierte Fördermittel",
+    "funding": "Es fließt kein echtes Geld. OpenCharities verwahrt in diesem Prototyp keine Fördermittel.",
+    "voters": "Generierte Abstimmende",
+    "voterRange": "Demoidentitäten: {first} bis {last}.",
+    "proposals": "Generierte Vorschläge",
+    "seedNote": "Fiktive Projekte für die Lehrveranstaltung.",
+    "rulesTitle": "So soll diese Runde ablaufen",
+    "review": "Vorgeschlagene Regeln und erster Textentwurf zur Prüfung durch das Team. Sie beschreiben geplante, noch nicht vollständig umgesetzte Funktionen.",
+    "rules": {
+      "proposing": {
+        "title": "Wer kann Vorschläge einreichen?",
+        "text": "Nur registrierte, generierte Demokonten können vor Beginn der Abstimmung ein Projekt einreichen. Die registrierte Organisation prüft jeden Vorschlag und nimmt ihn an oder lehnt ihn ab, bevor er in die engere Auswahl kommt."
+      },
+      "eligibility": {
+        "title": "Wer stimmt ab?",
+        "text": "Berechtigte, angemeldete Studierende können pro Runde einen endgültigen Stimmzettel abgeben."
+      },
+      "ballot": {
+        "title": "Wie zählen die Stimmen?",
+        "text": "Vorgeschlagenes Verfahren: quadratische Abstimmung mit 100 Punkten pro Person. Einem Projekt n Stimmen zu geben kostet n × n Punkte. Ein Stimmzettel darf höchstens 100 Punkte verbrauchen."
+      },
+      "privacy": {
+        "title": "Vertraulichkeit der Abstimmung",
+        "text": "Vorgeschlagene geheime Abstimmung: Öffentliche Ergebnisse zeigen Projektsummen, niemals eine Zuordnung von Personen zu ihren Entscheidungen. Echte Studierendenkennungen gehören nicht in die Demo."
+      },
+      "allocation": {
+        "title": "Wie werden Fördermittel zugeteilt?",
+        "text": "Nach Abschluss werden die simulierten 100.000 Euro im Verhältnis der Projektstimmen aufgeteilt. Es wird auf Cent abgerundet; verbleibende Cent werden nach den größten Resten vergeben, bei Gleichstand nach Projekt-ID. Ohne Stimmen gibt es keine Zuteilung."
+      },
+      "participation": {
+        "title": "Wie fördern wir die Teilnahme?",
+        "text": "Verwendet kurze Projektbeschreibungen und einen einfachen Stimmzettel. Testet diese mit freiwillig teilnehmenden Studierenden und dokumentiert, was ihr aufgrund ihrer Rückmeldungen ändert."
+      }
+    },
+    "proposalsTitle": "Die Beispielprojekte",
+    "generated": "Generiertes Projekt",
+    "projects": {
+      "scholarships": {
+        "title": "Studienunterstützung",
+        "text": "Unterstützt fiktive Studierende bei notwendigen Studienausgaben."
+      },
+      "meals": {
+        "title": "Unterstützung bei Mensakosten",
+        "text": "Entdeckt ein fiktives Programm für leistbares Essen für Studierende."
+      },
+      "accessibility": {
+        "title": "Barrierefreie Campusbereiche",
+        "text": "Unterstützt ein fiktives Projekt für besser zugängliche Gemeinschaftsräume."
+      },
+      "wellbeing": {
+        "title": "Wohlbefinden von Studierenden",
+        "text": "Entdeckt fiktive Angebote für gegenseitige Unterstützung und Wohlbefinden."
+      },
+      "learning": {
+        "title": "Gemeinsame Lernmaterialien",
+        "text": "Unterstützt einen fiktiven Pool wiederverwendbarer Studienmaterialien."
+      }
+    },
+    "roundsTitle": "Verfügbare Runden",
+    "source": "Katalogquelle: {source}",
+    "sources": {
+      "fixture": "lokale Testdaten",
+      "api": "Sandbox-API"
+    },
+    "statuses": {
+      "upcoming": "Bevorstehend",
+      "open": "Offen",
+      "closed": "Geschlossen"
+    },
+    "roundBudget": "Simuliertes Budget: {amount}",
+    "catalogueNote": "Katalog mit Lesezugriff. Sandbox-Runden sind von der Universitätsdemo getrennt; API-Schreibvorgänge speichern keine Änderungen.",
+    "loadError": "Der Sandbox-Katalog konnte nicht geladen werden. Die generierte Universitätsdemo oben bleibt verfügbar. Prüfe die Serverkonfiguration oder versuche es später erneut.",
+    "empty": "Für diese Quelle sind keine Runden verfügbar."
+  },
+  "Proposals": {
+    "attachmentSaveError": "Die Speicherung deines Vorschlags samt Belegdatei konnte nicht bestätigt werden. Dein Formular bleibt erhalten. Prüfe deine Verbindung und aktualisiere die Seite vor einem erneuten Versuch.",
+    "title": "Projektvorschläge",
+    "intro": "Stelle dein Projekt vor und beantrage Fördermittel für die universitäre Runde. Veröffentlichte Vorschläge sind öffentlich; gib im Projekttext keine persönlichen Daten an.",
+    "reviewNote": "Die Organisation prüft Einreichungen und kann Entscheidungen ändern, bis die ausgewählten Vorschläge veröffentlicht werden. Veröffentlichte Vorschläge sind endgültig.",
+    "signInFirst": "Melde dich an, um deinen Projektvorschlag einzureichen.",
+    "signIn": "Anmelden",
+    "signUp": "Konto erstellen",
+    "signedInRole": "Angemeldet als {role}",
+    "roles": {
+      "participant": "Studierende",
+      "organiser": "Organisation"
+    },
+    "loading": "Projekte werden geladen …",
+    "refresh": "Gespeicherte Vorschläge aktualisieren",
+    "retry": "Erneut versuchen",
+    "formTitle": "Vorschlag einreichen",
+    "fields": {
+      "title": "Projekttitel",
+      "description": "Projektbeschreibung",
+      "amount": "Beantragte Förderung (EUR)"
+    },
+    "hints": {
+      "title": "5 bis 120 Zeichen.",
+      "description": "20 bis 2.000 Zeichen. Beschreibe dein Projekt und wem es hilft.",
+      "amount": "Von 0,01 bis 100.000,00 EUR. Verwende Punkt oder Komma für Dezimalstellen, keine Tausendertrennzeichen."
+    },
+    "errors": {
+      "title": "Gib einen Titel mit 5 bis 120 Zeichen ein.",
+      "description": "Gib eine Beschreibung mit 20 bis 2.000 Zeichen ein.",
+      "amount": "Gib einen Betrag von 0,01 bis 100.000,00 EUR mit höchstens zwei Dezimalstellen ein."
+    },
+    "requestNote": "Dies ist ein Förderantrag, keine Zusage. Die Summe der Anträge darf das Budget übersteigen; nur die spätere Zuteilung muss innerhalb von 100.000 EUR bleiben.",
+    "submit": "Vorschlag einreichen",
+    "working": "Bitte warten",
+    "saved": "Dein Vorschlag wurde zur Prüfung gespeichert. Er wird für Abstimmende erst nach der Veröffentlichung sichtbar.",
+    "loadError": "Vorschläge konnten nicht geladen werden. Prüfe deine Verbindung und ob die lokalen Dienste laufen, und aktualisiere die Seite.",
+    "saveError": "Die Speicherung des Vorschlags konnte nicht bestätigt werden. Du benötigst ein registriertes Konto und eine offene Einreichungsphase. Dein Formular bleibt erhalten. Aktualisiere vor einem erneuten Versuch die Liste.",
+    "sessionError": "Dein Konto konnte nicht wiederhergestellt werden. Melde dich bitte erneut an.",
+    "reviewError": "Die Änderung konnte nicht gespeichert werden. Während der Abstimmung ist die Prüfung gesperrt; veröffentlichte Vorschläge können nicht geändert werden.",
+    "reviewed": "Prüfung gespeichert. Der Projektstatus wurde aktualisiert.",
+    "listTitle": "Vorschläge der Runde ({count})",
+    "reviewProcess": "Prüfentscheidungen können bis zur Veröffentlichung geändert werden. Nimm einen Vorschlag in die engere Auswahl auf und veröffentliche ihn anschließend. Damit wird er sichtbar und sein Status gesperrt.",
+    "empty": "Es wurden noch keine Vorschläge eingereicht.",
+    "statuses": {
+      "submitted": "Prüfung ausständig",
+      "shortlisted": "In der engeren Auswahl",
+      "rejected": "Abgelehnt",
+      "published": "Veröffentlicht"
+    },
+    "requested": "Beantragte Förderung: {amount}",
+    "reference": "Vorschlagsreferenz: {id}",
+    "reviewProject": "{title} prüfen",
+    "approve": "In die engere Auswahl",
+    "reject": "Ablehnen",
+    "voterVisibility": "Hier sind nur veröffentlichte Vorschläge sichtbar. Entwürfe, Vorauswahl und Ablehnungen sind nur für die Organisation einsehbar.",
+    "organiserListTitle": "Alle Vorschläge ({count})",
+    "publishedListTitle": "Veröffentlichte Vorschläge ({count})",
+    "noPublished": "Es wurden noch keine Vorschläge veröffentlicht. Die Organisation wird geprüfte Projekte hier veröffentlichen.",
+    "editable": "Noch nicht veröffentlicht. Die Organisation kann die Prüfentscheidung noch ändern.",
+    "locked": "Veröffentlicht und gesperrt. Die Prüfentscheidung kann nicht mehr geändert werden.",
+    "returnToReview": "Zurück zur Prüfung",
+    "publish": "Veröffentlichen und sperren",
+    "published": "Vorschlag veröffentlicht. Er ist jetzt für Abstimmende sichtbar und sein Status ist gesperrt.",
+    "publishError": "Veröffentlichung fehlgeschlagen. Nur die Organisation kann Vorschläge aus der engeren Auswahl veröffentlichen. Aktualisiere die Seite, um den aktuellen Status zu prüfen.",
+    "sectionNavigation": "Vorschlagsbereiche",
+    "publishedTab": "Projekte entdecken",
+    "submitTab": "Vorschlag einreichen",
+    "manageTab": "Vorschläge prüfen",
+    "manageOnly": "Nur die Organisation kann Vorschläge verwalten.",
+    "submissionsClosed": "Die Einreichung ist geschlossen. Warte, bis die Organisation sie öffnet.",
+    "timeline": {
+      "title": "Projekteinreichung",
+      "loading": "Einreichungseinstellungen werden geladen …",
+      "timezone": "Zeiten werden in {zone} angezeigt.",
+      "proposalOpensAt": "Beginn der Einreichung",
+      "proposalClosesAt": "Ende der Einreichung",
+      "votingOpensAt": "Abstimmungsbeginn (optional)",
+      "votingClosesAt": "Abstimmungsende (optional)",
+      "notSet": "Nicht geplant",
+      "votingNote": "Die Organisation wählt das Abstimmungsverfahren und startet die Abstimmung auf der Abstimmungsseite. Danach sind Termine, Regeln und Projekte gesperrt.",
+      "instructions": "Öffne die Einreichung, wenn Studierende Projekte vorschlagen können, und schließe sie, wenn du mit der Prüfung beginnen möchtest. Du kannst einzelne Vorschläge auch nach dem Schließen prüfen und veröffentlichen.",
+      "save": "Zeitplan speichern",
+      "pause": "Einreichung schließen",
+      "enable": "Einreichung öffnen",
+      "working": "Bitte warten",
+      "saved": "Abstimmungstermine gespeichert.",
+      "changed": "Einreichungseinstellungen aktualisiert.",
+      "invalid": "Gib einen gültigen Abstimmungsbeginn und ein späteres Ende ein. Bei einer älteren zeitgesteuerten Einreichung muss die Abstimmung nach dem Einreichungsende beginnen.",
+      "error": "Die Einstellungen konnten nicht geladen oder gespeichert werden. Während der Abstimmung sind die Einreichungseinstellungen gesperrt. Prüfe den Rundenstatus und deine Verbindung und versuche es erneut.",
+      "states": {
+        "unconfigured": "Die Organisation hat noch keine Einreichungstermine festgelegt",
+        "paused": "Projekteinreichung pausiert",
+        "upcoming": "Die Einreichung öffnet zum geplanten Zeitpunkt",
+        "open": "Projekteinreichung offen",
+        "closed": "Projekteinreichung geschlossen"
+      },
+      "studentInstructions": "Die Organisation öffnet und schließt die Einreichung. Veröffentlichte Projekte bleiben einsehbar.",
+      "votingTitle": "Abstimmungstermine",
+      "saveVoting": "Abstimmungstermine speichern"
+    },
+    "imageLabel": "Projektbild (optional)",
+    "attachImage": "Bild hinzufügen",
+    "imageHint": "JPEG, PNG oder WebP, bis 2 MB. Wähle eine Darstellung deiner Idee ohne persönliche oder sensible Informationen.",
+    "imagePreview": "Bildvorschau",
+    "removeImage": "Bild entfernen",
+    "imagePreparing": "Dein Bild wird vorbereitet …",
+    "imageTypeError": "Wähle ein JPEG-, PNG- oder WebP-Bild.",
+    "imageSizeError": "Wähle ein Bild mit weniger als 2 MB.",
+    "imageDecodeError": "Dieses Bild konnte nicht gelesen werden. Wähle ein anderes Bild mit höchstens 20 Millionen Pixeln.",
+    "imageLoading": "Projektbild wird geladen …",
+    "imageLoadError": "Das Projektbild konnte nicht geladen werden. Prüfe, ob der lokale Bildspeicher läuft.",
+    "retryImage": "Bild erneut laden",
+    "imageAlt": "Projektbild für {title}",
+    "imageSaveError": "Die Speicherung deines Vorschlags samt Bild konnte nicht bestätigt werden. Dein Formular bleibt erhalten. Prüfe deine Verbindung und aktualisiere die Seite vor einem erneuten Versuch.",
+    "manageRound": "Förderrunde verwalten",
+    "clarity": {
+      "goToVoting": "Zur Abstimmung",
+      "manageRound": "Förderrunde verwalten",
+      "roundLoadError": "Die Runde konnte nicht geladen werden. Aktualisiere die Seite, um es erneut zu versuchen.",
+      "closedFormNote": "Die Organisation muss die Einreichung öffnen, bevor du einen Vorschlag senden kannst.",
+      "reviewHelp": "So funktioniert die Prüfung",
+      "proposalDetails": "Vorschlagsdetails",
+      "requested": "Beantragte Förderung: {amount}"
+    },
+    "flow": {
+      "addProject": "Projekt hinzufügen",
+      "saveProject": "Projekt speichern",
+      "saved": "Projekt gespeichert. Veröffentliche es, sobald es für die Abstimmung bereit ist.",
+      "reviewProjects": "Projekte prüfen und veröffentlichen",
+      "organiserProjects": "Projekte der Organisation",
+      "studentNote": "Die Organisation stellt die Projekte für diese Runde bereit. Sieh dir veröffentlichte Projekte an und stimme ab, sobald die Abstimmung geöffnet ist.",
+      "preparationOpen": "Projektvorbereitung offen",
+      "preparationClosed": "Projektvorbereitung geschlossen",
+      "preparationClosedNote": "Die Projektvorbereitung ist geschlossen. Öffne sie unter Förderrunde verwalten erneut, um weitere Projekte hinzuzufügen.",
+      "draftProject": "Projektentwurf",
+      "publishHelp": "Veröffentliche Projekte, sobald sie in der Projektliste für Studierende erscheinen sollen. Beim Abstimmungsbeginn werden nur veröffentlichte Projekte übernommen."
+    },
+    "votingNext": {
+      "title": "Bereit für die Abstimmung?",
+      "note": "Schließe die Projektprüfung ab und kehre dann zur Runde zurück, um die Einreichung oder Projektvorbereitung zu schließen und die Abstimmung zu öffnen.",
+      "continue": "Weiter zur Abstimmungsvorbereitung"
+    },
+    "supporting": {
+      "fileTitle": "Belegdatei",
+      "attachFile": "Datei anhängen",
+      "fileLabel": "Belegdatei oder Bild hochladen",
+      "fileHint": "Optional. Eine PDF-, JPEG-, PNG- oder WebP-Datei mit höchstens 5 MB. Ergänze einen Kostenvoranschlag, Plan oder anderen Beleg zu deinem Vorschlag.",
+      "filePreparing": "Deine Belegdatei wird vorbereitet …",
+      "fileTypeError": "Wähle eine gültige PDF-, JPEG-, PNG- oder WebP-Datei.",
+      "fileSizeError": "Wähle eine nicht leere Belegdatei mit höchstens 5 MB.",
+      "fileReadError": "Diese Datei konnte nicht gelesen werden. Wähle sie erneut oder wähle eine andere Datei.",
+      "removeFile": "Belegdatei entfernen",
+      "downloadFile": "Belegdatei herunterladen",
+      "fileDownloading": "Wird heruntergeladen …",
+      "fileDownloadError": "Die Datei konnte nicht heruntergeladen werden. Prüfe deine Verbindung und versuche es erneut.",
+      "title": "Belege zum Projekt (optional)",
+      "privacy": "Nur die Organisation kann diese Angaben sehen, auch nach der Veröffentlichung deines Projekts. Gib keine Passwörter oder sensiblen personenbezogenen Daten an.",
+      "urlLabel": "Website oder weiterführender Link",
+      "urlHint": "Füge einen vollständigen http://- oder https://-Link ein oder lade unten eine Belegdatei hoch.",
+      "informationLabel": "Zusätzliche Informationen",
+      "informationHint": "Ergänze Angaben zur Umsetzbarkeit, zu geschätzten Kosten, Partnern oder bisherigen Arbeiten. Bis zu 2.000 Zeichen.",
+      "urlError": "Gib einen gültigen HTTP- oder HTTPS-Link ohne Zugangsdaten mit höchstens 2.048 Zeichen ein.",
+      "informationError": "Zusätzliche Informationen dürfen höchstens 2.000 Zeichen umfassen.",
+      "reviewTitle": "Belege zum Projekt",
+      "reviewNote": "Vertrauliche Angaben für die Organisation. Links und Aussagen müssen geprüft werden und sind kein Echtheitsnachweis.",
+      "loading": "Ergänzende Informationen werden geladen …",
+      "loadError": "Ergänzende Informationen konnten nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "empty": "Es wurden keine ergänzenden Informationen angegeben."
+    }
+  }
+}

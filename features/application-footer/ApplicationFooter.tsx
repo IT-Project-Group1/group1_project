@@ -29,8 +29,5 @@ export async function ApplicationFooter({ locale }: { locale: string }) {
         <Link className={styles.link} href="/team">{t("team")}</Link>
       </div>
     </div>
-    <div className={styles.bottom}>
-      <p className="m-0">{t("prototype")}</p>
-    </div>
   </div>;
 }

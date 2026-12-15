@@ -8,6 +8,6 @@ export function clampAmountEur(value: unknown): number {
   return Math.min(MAX_AMOUNT_EUR, Math.max(MIN_AMOUNT_EUR, Math.round(n * 100) / 100));
 }
 
-export function isLocale(value: unknown): value is "en" | "nl" {
-  return value === "en" || value === "nl";
+export function isLocale(value: unknown): value is "en" | "nl" | "de-AT" {
+  return value === "en" || value === "nl" || value === "de-AT";
 }

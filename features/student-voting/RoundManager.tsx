@@ -116,7 +116,7 @@ export function RoundManager({ round, provider, changed, archived, panel = "over
       {!countedResults && <div><Button disabled={busy} onClick={() => void perform("count")}>{t(busy ? "working" : "counting.count")}</Button></div>}
       {feedback}
     </Card>
-    {countedResults && <><PublishedResults results={countedResults} /><div><Link href={{ pathname: "/voting", query: { panel: "publish" } }} className={buttonClassName}>{t("counting.continueToPublish")}</Link></div></>}
+    {countedResults && <><PublishedResults results={countedResults} review /><div><Link href={{ pathname: "/voting", query: { panel: "publish" } }} className={buttonClassName}>{t("counting.continueToPublish")}</Link></div></>}
   </div>;
   if (panel === "publish") return <Card accent="mint" className="grid gap-4">
     <h2>{t("screens.publishTitle")}</h2>

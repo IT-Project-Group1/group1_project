@@ -5,7 +5,7 @@ import { Button, Input } from "@/components/brand";
 
 export interface CheckoutFormProps {
   locale: string;
-  labels: { amount: string; pay: string; paying: string };
+  labels: { amount: string; pay: string; paying: string; connectionError: string };
 }
 
 export function CheckoutForm({ locale, labels }: CheckoutFormProps) {
@@ -19,16 +19,19 @@ export function CheckoutForm({ locale, labels }: CheckoutFormProps) {
     setError(null);
     try {
       const res = await fetch("/api/stripe/checkout", {
+        signal: AbortSignal.timeout(10000),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ amountEur: Number(amount), locale }),
       });
       const json = (await res.json()) as { url?: string; error?: { message: string } };
       if (!res.ok || !json.url) {
-        setError(json.error?.message ?? "Checkout failed");
+        setError(json.error?.message ?? labels.connectionError);
         return;
       }
       window.location.assign(json.url);
+    } catch {
+      setError(labels.connectionError);
     } finally {
       setBusy(false);
     }

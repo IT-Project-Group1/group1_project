@@ -1,68 +1,320 @@
-# OpenCharities Innsbruck starter
+# OpenCharities Innsbruck - Local Setup Guide
 
-Starter repository for University of Innsbruck student groups building prototypes on top of OpenCharities. Generate your group repo from this template, then follow the steps below. Course runs until 14 January 2027.
+This guide explains how to install and run the university giving prototype from the supplied source-code ZIP. It covers the actual application and its setup, without sample accounts, sample projects or walkthrough examples.
 
-Tracks: aid distribution, employee-driven giving, offchain impact proof.
+The application runs on your own computer using Next.js and the local Firebase Emulator Suite. Funding is simulated. No real money is transferred.
 
-## Getting started (under 10 minutes)
+The navigation language dropdown offers English (EN), Dutch (NL) and German for Austria (DE). Selecting a language keeps the current page and saves the preference in the browser. Project descriptions and round names entered by users are not automatically translated.
 
-Requirements: Node 24 (`nvm use` reads `.nvmrc`), npm 11, Java 21+ for the Firebase emulators.
+## 1. What is included
+
+The ZIP contains the website source code, project images, dependency lockfile, Firebase emulator rules and configuration. It does not contain installed dependencies, Git history, private credentials, existing user accounts, proposals, votes or local database exports.
+
+Your installation has its own accounts and data. It does not connect to another person's running workspace. Access to the original GitHub repository is not required to run the ZIP.
+
+## 2. Install Visual Studio Code first
+
+Use Visual Studio Code, also called VS Code. This is the editor used for this setup; the full Microsoft Visual Studio application is not required.
+
+1. Download the current stable release from [Visual Studio Code](https://code.visualstudio.com/download).
+2. Choose the installer matching your operating system and processor.
+3. Run the installer and finish installation.
+4. Open Visual Studio Code.
+
+No VS Code extensions or paid AI tools are required to run this project. The terminal included in VS Code is where you will install project dependencies and start both services.
+
+VS Code does not replace Node.js or Java. Those are computer-level runtimes: Node.js runs the website and Java runs Firebase. Install them once as described in section 4, then do the remaining project work inside VS Code.
+
+Git, a GitHub account, a cloud Firebase project and a separate global Firebase CLI installation are not required for this ZIP.
+
+## 3. Extract and open the project
+
+1. Extract the ZIP completely. Do not run the application inside the compressed archive.
+2. Open Visual Studio Code.
+3. Select File > Open Folder.
+4. Select the extracted group-01 folder containing package.json, package-lock.json and firebase.json. Do not select the outer download folder.
+5. Select Terminal > New Terminal. The terminal must be inside this project folder.
+6. On Windows, use PowerShell for the commands in the following sections. The terminal profile selector is beside the plus button in the terminal panel.
+7. Use the Explorer sidebar to confirm that package.json is visible in the opened folder. Leave this folder open for every command in the guide.
+
+## 4. Install Node.js and Java, then verify them inside VS Code
+
+If the required versions are already installed, you can skip their installers and verify them in the VS Code terminal.
+
+| Software | Required version | Purpose | Official download |
+| --- | --- | --- | --- |
+| Node.js | 24 | Runs the website and project tools | [Download Node.js](https://nodejs.org/en/download) |
+| npm | 11 | Installs project dependencies | Included with the Node.js 24 installation |
+| Java Development Kit | 21 | Runs the Firebase emulators | [Download OpenJDK](https://learn.microsoft.com/en-us/java/openjdk/download) |
+
+### Install Node.js once
+
+1. Open the official Node.js download page.
+2. Select version 24 and the installer matching your operating system and processor.
+3. Run the installer and keep the npm and PATH options enabled.
+4. Complete installation. Keep this project on Node.js 24.
+
+### Install Java once
+
+1. Open the Microsoft OpenJDK download page.
+2. Find OpenJDK 21 and download the installer matching your operating system and processor.
+3. Run the installer. On Windows, enable the options to add Java to PATH and set JAVA_HOME when offered.
+4. Complete installation.
+
+### Return to VS Code
+
+1. Close VS Code completely after installing Node.js or Java so it can pick up the updated PATH.
+2. Reopen VS Code and the extracted group-01 project folder.
+3. Select Terminal > New Terminal.
+4. Run the following installation checks:
+
+```powershell
+node --version
+npm.cmd --version
+java -version
+```
+
+Confirm that Node.js reports major version 24, npm reports major version 11, and Java reports version 21. Correct any missing installation or wrong version before continuing.
+
+For details about the editor/runtime distinction, see the official [VS Code Node.js guide](https://code.visualstudio.com/docs/nodejs/nodejs-tutorial) and [VS Code Java guide](https://code.visualstudio.com/docs/java/java-tutorial). Installing an editor extension alone does not provide the runtime required by this project.
+
+Internet access is required for the installers, npm dependencies and emulator binaries on first startup. Use your existing Chrome, Edge or Firefox browser to open the website.
+
+## 5. Install the project dependencies inside VS Code
+
+Use the terminal already open at the bottom of VS Code. Run this once in the project folder:
+
+```powershell
+npm.cmd ci
+```
+
+Wait for the command to finish successfully. This installs the versions recorded in package-lock.json and creates node_modules. Keep package-lock.json; do not replace it or change dependency versions during setup.
+
+Run npm.cmd ci again after receiving an updated package-lock.json in a later project copy.
+
+## 6. Create the local configuration
+
+For the first setup, run:
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Do this only if .env.local does not already exist. Do not overwrite an existing local configuration when updating the project.
+
+For the university giving website, leave the supplied local defaults in place:
+
+- NEXT_PUBLIC_FIREBASE_EMULATORS must remain true.
+- OC_DATA_SOURCE remains fixture.
+- NEXT_PUBLIC_APP_URL remains http://localhost:3001.
+- Leave the group key, Stripe keys and Privy app ID empty.
+
+The accounts, proposals, voting and results features do not require external service credentials. Environment values belong only in .env.local. Never send that file with a project copy or commit it to GitHub. Restart the website after changing local configuration.
+
+## 7. Start Firebase in the first VS Code terminal
+
+Keep using the terminal in the project folder. You can rename this terminal Firebase using its tab menu. Run:
+
+```powershell
+npm.cmd run emulators
+```
+
+Wait until the terminal reports that the emulators are ready. The first run may take longer because Firebase downloads emulator binaries.
+
+Keep this terminal open and running. It provides authentication, the database and picture storage. Opening the website alone does not start these services.
+
+The application uses the local demo project demo-oc-innsbruck. Do not create a cloud Firebase project or run Firebase deployment commands for this setup.
+
+## 8. Start the website in a second VS Code terminal
+
+Select Terminal > New Terminal or use the plus button in the terminal panel. This creates a second terminal in the same project folder. You can rename it Website. Keep the first Firebase terminal running; do not stop it to start the website.
+
+Run:
+
+```powershell
+npm.cmd run dev
+```
+
+Wait for the website to report that it is ready, then open:
+
+http://localhost:3001
+
+Use the terminal tabs to switch between Firebase and Website. Both terminals must remain running while you use the application. localhost refers to your own computer; sending this address to another person does not share your running website.
+
+## 9. Local addresses and ports
+
+| Service | Address or port |
+| --- | --- |
+| Website | http://localhost:3001 |
+| Firebase Emulator UI | http://localhost:4000 |
+| Authentication emulator | 127.0.0.1:9099 |
+| Firestore emulator | 127.0.0.1:8080 |
+| Storage emulator | 127.0.0.1:9199 |
+
+Use the website to create and manage application records. The Emulator UI is for inspecting the local services. Do not change only one port in the configuration: the application expects the ports listed above.
+
+## 10. Create accounts
+
+The initial installation has no predefined login details or application records.
+
+1. Open Sign in in the website navigation.
+2. Select the option to create an account.
+3. Choose the student or organiser account type.
+4. Enter first name, last name, the eligible email address, password and password confirmation.
+5. Accept the account-data consent and submit the form.
+
+Student email addresses must end with @student.uibk.ac.at. Organiser email addresses must end with @organisors.uibk.ac.at. Use the organiser domain with exactly that spelling. The email domain determines the role.
+
+Passwords must contain between 8 and 128 characters. Use your own credentials; there are no shared passwords. These registrations belong to the local emulator installation and do not create university mailboxes.
+
+Student registration has no application account cap. Up to three organiser accounts can be registered in each local installation. Signing out does not delete an account or free an organiser registration slot.
+
+Each browser session has one active signed-in account. Use a separate browser profile or private browsing window if you need the student and organiser views open at the same time.
+
+## 11. Organiser workflow
+
+1. Sign in as an organiser and open Manage Funding Round.
+2. Create the round and enter its title and optional description.
+3. Choose whether student proposals are allowed. This choice stays fixed after creation.
+4. Choose the voting method: single choice, multiple selection or ranked voting.
+5. If student proposals are allowed, open submissions, receive proposals, then close submissions.
+6. If student proposals are not allowed, add the projects as an organiser, then finish project preparation.
+7. Review projects and publish the projects that should appear in voting. Published projects are locked.
+8. Use Continue to voting setup to return to the round controls.
+9. Finish submissions or project preparation before opening voting. At least one project must be published.
+10. Open voting and allow eligible students to submit their ballots.
+11. Close voting when participation is finished.
+12. Select Count votes and privately review the scores and funding.
+13. Continue to publication and use the separate Publish results action to make the reviewed results public.
+
+Counting does not publish the results. Students and visitors cannot see the private count before publication. Do not use any temporary testing tools if you want to keep the workspace limited to manually created projects.
+
+## 12. Student workflow
+
+Students can read the ground rules, browse published projects and vote when the organiser opens voting. They can submit proposals only when the round allows student proposals and submissions are open. A proposal can include an optional JPEG, PNG or WebP picture. Optional supporting evidence can include a website link and one PDF, JPEG, PNG or WebP attachment up to 5 MB. Supporting evidence remains private to organisers, including after publication; it is separate from the public project picture.
+
+An eligible student can submit one final ballot per round. Submitted ballots cannot be edited or submitted again. Results become visible after the organiser publishes them.
+
+## 13. Funding and results
+
+The simulated round budget is EUR 100,000. Single-choice and multiple-selection votes give one point per selected project. Ranked voting awards points from the number of projects down to one according to each position.
+
+Funding follows each project's proportion of the total points, rounded to cents. A project never receives more than its requested amount. Excess funding remains unallocated; it is not automatically redistributed. Projects without points receive no funding. With no points, the whole budget remains unallocated.
+
+Results display numbered places and the funding allocated to each project. Remaining budget appears beside Round budget in the results summary. No payment or transfer takes place.
+
+## 14. Stop and save your work
+
+1. In the website terminal, press Ctrl+C to stop the Next.js server.
+2. In the emulator terminal, press Ctrl+C once.
+3. Wait until Firebase finishes exporting local data and the terminal returns to its prompt.
+4. Only then close the terminal or shut down the computer.
+
+The startup script saves accounts, database records and stored pictures under .firebase/local-data when the emulators stop normally. On the next start it imports that saved workspace automatically.
+
+Do not delete .firebase/local-data if you want to retain accounts and project records. Browser sign-in state is separate from the saved emulator data. Closing a browser does not replace the export step.
+
+## 15. Start again after the first setup
+
+Open the same project folder. In the first terminal run:
+
+```powershell
+npm.cmd run emulators
+```
+
+Wait until Firebase is ready. In the second terminal run:
+
+```powershell
+npm.cmd run dev
+```
+
+Open http://localhost:3001. You do not need to reinstall dependencies or recreate .env.local for each session.
+
+## 16. Troubleshooting
+
+### Java cannot be found
+
+If Firebase reports that it cannot spawn java -version, ensure JDK 21 is installed and available on PATH. Close and reopen VS Code, then run java -version again. If another Java version is selected, correct PATH and JAVA_HOME so they point to the installed JDK 21.
+
+### Node.js has the wrong version
+
+Install or switch to Node.js 24. Restart VS Code, verify node --version, and run npm.cmd ci again before starting the services.
+
+### PowerShell blocks npm.ps1
+
+Use npm.cmd exactly as shown in this guide. Changing the system's PowerShell execution policy is not necessary for these commands.
+
+### package.json cannot be found
+
+The terminal is in the wrong folder. Open the extracted folder containing package.json in VS Code and create a new terminal there.
+
+### A port is already in use
+
+Check for another copy of this project or Firebase running in another terminal. Stop that copy normally before starting a new one. Do not run two copies on the same ports or change the project's port numbers independently.
+
+### Accounts, proposals or pictures fail to load
+
+Confirm that all three Firebase emulators started successfully and remain running. Confirm the website is running on port 3001. Connection refused errors on 9099, 8080 or 9199 indicate the corresponding local service is unavailable.
+
+### A picture upload reports connection refused on port 9199
+
+Storage is not running. Stop the emulators normally, wait for their export, and restart them with npm.cmd run emulators. Do not delete the saved data.
+
+### Count votes reports that the request could not be accepted
+
+Restart the website terminal with Ctrl+C followed by npm.cmd run dev, then refresh the browser. The browser and running API must use the same project version. Keep Firebase running; resetting the database is not a fix for a stale app process.
+
+### Authentication reports an invalid refresh token
+
+Sign out and sign in again. If the browser is retaining a session from an older emulator workspace, clear site data for localhost:3001 and sign in again. Do not delete .firebase/local-data to clear a browser session.
+
+### A hydration warning mentions attributes added by an extension
+
+Retry in a browser window with writing or grammar extensions disabled. Extensions can modify page attributes before React loads.
+
+### The workspace appears empty
+
+A clean ZIP does not include another person's accounts, proposals, ballots or stored uploads. Ensure you reopened the same project folder and allowed a previous emulator session to export normally. Create accounts and round content through this installation's website.
+
+## 17. macOS and Linux terminal commands
+
+Install Node.js 24, npm 11 and JDK 21 for your operating system, then open the extracted project folder. Use npm instead of npm.cmd. The first-time commands are:
 
 ```bash
 npm ci
-cp .env.example .env.local     # names only; fill in what you need
-npm run dev                    # http://localhost:3001
+cp .env.example .env.local
+npm run emulators
 ```
 
-Open http://localhost:3001 (redirects to `/en`). The landing page shows the branded components and links to every example. With no keys set, the landing page, the NGO directory (fixture mode) and the Firebase example already work.
-
-In a second terminal, for the Firebase example:
+After Firebase is ready, run this in another terminal in the same folder:
 
 ```bash
-npm run emulators              # Auth :9099, Firestore :8080, Storage :9199, UI :4000; imports/saves local data
+npm run dev
 ```
 
-## Environment
+Use Ctrl+C and wait for the export when stopping Firebase. The same addresses, email rules and data-persistence behaviour apply.
 
-| Variable | What for |
-|---|---|
-| `OC_GROUP_KEY` | Your group's key for the sandbox API (from the course team). Server-side only. |
-| `OC_SANDBOX_API_URL` | Optional override of the sandbox API URL. |
-| `OC_DATA_SOURCE` | `fixture` (default, offline) or `api`. |
-| `STRIPE_SECRET_KEY` | Your own Stripe **test-mode** secret key (`sk_test_...`). |
-| `NEXT_PUBLIC_PRIVY_APP_ID` | Optional. Turns on the Privy example. |
+## 18. Optional code checks
 
-Never commit `.env.local`. Live Stripe keys are refused at startup.
+From the project folder, these commands verify the code:
 
-## Examples
+```powershell
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+```
 
-| Route | Shows |
-|---|---|
-| `/en/examples/api` | A real call to the sandbox API through a server route, with the raw request and response |
-| `/en/examples/ngos` | Provider seam: same feature on fixtures or API (`OC_DATA_SOURCE`) |
-| `/en/examples/stripe` | Stripe Checkout in test mode (card `4242 4242 4242 4242`) |
-| `/en/examples/privy` | Embedded wallet on Ethereum Sepolia (testnet; off unless an app id is set) |
-| `/en/examples/firebase` | Auth + Firestore against the local emulators |
+They are not needed just to browse the running site. For normal local development, use npm.cmd run dev as described above.
 
-Privy stands in for a licensed custodian wallet, which cannot be offered on a testnet. Sepolia ETH has no value.
+## 19. Sharing and updates
 
-## Commands
+A source-code ZIP contains no Git repository configuration or original repository access. Do not include .env.local, .firebase, node_modules or .next when preparing a source-only copy.
 
-`npm run dev` · `npm run lint` · `npm run typecheck` · `npm test` · `npm run build` · `npm run emulators`
+Keep your existing .env.local and .firebase/local-data when updating your own installation. Stop both services normally before replacing source files, then reinstall dependencies if the lockfile changed. Do not replace your saved workspace with another person's local export.
 
-## Read next
+## 20. Project guidance and usage
 
-- `INTEGRATION.md` — how to build so we can port your work (read this first)
-- `CLAUDE.md` / `AGENTS.md` — instructions for your AI assistant
-- `BRAND.md` — brand rules
-- `fixtures/` — fake data with READMEs
+Read INTEGRATION.md before changing features and BRAND.md before changing the interface. Use the existing project structure and brand components. The project is supplied for the University of Innsbruck course; see LICENSE-NOTICE for usage restrictions.
 
-The sandbox API contract is in `docs/sandbox-api.openapi.yaml` (OpenAPI 3.1; paste it into any viewer). `lib/oc-api` is the typed client for it.
-
-Background on OpenCharities: clone the read-only repo `opencharities-innsbruck/oc-knowledge-students` next to this one.
-
-## Licence
-
-See `LICENSE-NOTICE`.
-
-Proposal pictures use the local Storage emulator. If emulators were started before Storage was added, stop them normally with Ctrl+C, wait for export, and run `npm.cmd run emulators` again. Auth, proposals and pictures are saved in the ignored `.firebase/local-data` export; do not commit or share that private runtime folder.
+This setup guide describes the local prototype. It does not configure public hosting, real payments, cloud Firebase or automatic email delivery.

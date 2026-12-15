@@ -17,6 +17,7 @@ export interface ApiPlaygroundLabels {
   request: string;
   response: string;
   simulatedNote: string;
+  connectionError: string;
 }
 
 const ENDPOINTS: { label: string; method: "GET" | "POST"; path: string; body?: unknown }[] = [
@@ -62,22 +63,25 @@ export function ApiPlayground({ labels }: { labels: ApiPlaygroundLabels }) {
     setBusy(true);
     try {
       const res = await fetch(`/api/sandbox/${endpoint.path}`, {
+        signal: AbortSignal.timeout(10000),
         method: endpoint.method,
         headers: endpoint.body ? { "Content-Type": "application/json" } : undefined,
         body: endpoint.body ? JSON.stringify(endpoint.body) : undefined,
       });
       setResult((await res.json()) as PlaygroundResult);
+    } catch {
+      setResult({ ok: false, trace: null, error: { status: 0, code: "request_failed", message: labels.connectionError } });
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <div className="grid gap-5">
-      <div className="flex flex-wrap items-end gap-4">
-        <div className="oc-field">
+    <div className="grid min-w-0 gap-5">
+      <div className="flex min-w-0 flex-wrap items-end gap-4">
+        <div className="oc-field min-w-0 w-full sm:w-auto">
           <label htmlFor="endpoint">{labels.endpoint}</label>
-          <select id="endpoint" className="oc-input" value={index} onChange={(e) => setIndex(Number(e.target.value))}>
+          <select id="endpoint" className="oc-input min-w-0 w-full" value={index} onChange={(e) => setIndex(Number(e.target.value))}>
             {ENDPOINTS.map((e, i) => (
               <option key={e.label} value={i}>
                 {e.label}
@@ -92,8 +96,8 @@ export function ApiPlayground({ labels }: { labels: ApiPlaygroundLabels }) {
       <p className="oc-hint m-0">{labels.simulatedNote}</p>
 
       {result ? (
-        <div className="grid gap-5 md:grid-cols-2">
-          <Card accent="blue" className="grid gap-3">
+        <div className="grid min-w-0 gap-5 md:grid-cols-2">
+          <Card accent="blue" className="grid min-w-0 gap-3">
             <h3>{labels.request}</h3>
             <pre className="oc-pre">
               {result.trace
@@ -110,7 +114,7 @@ export function ApiPlayground({ labels }: { labels: ApiPlaygroundLabels }) {
                 : "(no request was sent)"}
             </pre>
           </Card>
-          <Card accent="mint" className="grid gap-3">
+          <Card accent="mint" className="grid min-w-0 gap-3">
             <h3>{labels.response}</h3>
             <pre className="oc-pre">
               {JSON.stringify(
@@ -121,7 +125,7 @@ export function ApiPlayground({ labels }: { labels: ApiPlaygroundLabels }) {
                 2,
               )}
             </pre>
-            {result.error ? <p className="m-0 text-sm">{result.error.message}</p> : null}
+            {result.error ? <p role="alert" className="m-0 text-sm">{result.error.message}</p> : null}
           </Card>
         </div>
       ) : null}

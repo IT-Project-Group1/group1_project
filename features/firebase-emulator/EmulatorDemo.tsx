@@ -1,10 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { signInAnonymously } from "firebase/auth";
-import { addDoc, collection, getDocs, serverTimestamp } from "firebase/firestore";
+import { useRef, useState } from "react";
 import { Button, Card } from "@/components/brand";
-import { getDemoServices } from "@/lib/firebase/client";
+import { createEmulatorDemoProvider } from "./emulator-provider";
 
 export interface EmulatorDemoLabels {
   signIn: string;
@@ -12,29 +10,37 @@ export interface EmulatorDemoLabels {
   read: string;
   status: string;
   notes: string;
+  signedIn: string;
+  written: string;
+  readSuccess: string;
+  connectionError: string;
 }
 
 export function EmulatorDemo({ labels }: { labels: EmulatorDemoLabels }) {
   const [status, setStatus] = useState("-");
   const [notes, setNotes] = useState<string[]>([]);
+  const [provider] = useState(createEmulatorDemoProvider);
+  const [busy, setBusy] = useState(false), [signedIn, setSignedIn] = useState(false);
+  const lock = useRef(false);
 
   async function run(action: () => Promise<string>) {
+    if (lock.current) return;
+    lock.current = true; setBusy(true);
     try {
       setStatus(await action());
-    } catch (err) {
-      setStatus(`${err instanceof Error ? err.message : String(err)} (are the emulators running?)`);
-    }
+    } catch { setStatus(labels.connectionError); }
+    finally { lock.current = false; setBusy(false); }
   }
 
   return (
     <div className="grid gap-5">
       <div className="flex flex-wrap gap-4">
         <Button
+          disabled={busy}
           onClick={() =>
             void run(async () => {
-              const { auth } = getDemoServices();
-              const cred = await signInAnonymously(auth);
-              return `Signed in as ${cred.user.uid}`;
+              await provider.signIn(); setSignedIn(true);
+              return labels.signedIn;
             })
           }
         >
@@ -42,11 +48,11 @@ export function EmulatorDemo({ labels }: { labels: EmulatorDemoLabels }) {
         </Button>
         <Button
           variant="secondary"
+          disabled={busy || !signedIn}
           onClick={() =>
             void run(async () => {
-              const { db } = getDemoServices();
-              const ref = await addDoc(collection(db, "notes"), { text: "Hello emulator", createdAt: serverTimestamp() });
-              return `Wrote notes/${ref.id}`;
+              await provider.write();
+              return labels.written;
             })
           }
         >
@@ -54,12 +60,11 @@ export function EmulatorDemo({ labels }: { labels: EmulatorDemoLabels }) {
         </Button>
         <Button
           variant="secondary"
+          disabled={busy || !signedIn}
           onClick={() =>
             void run(async () => {
-              const { db } = getDemoServices();
-              const snap = await getDocs(collection(db, "notes"));
-              setNotes(snap.docs.map((d) => d.id));
-              return `Read ${snap.size} note(s)`;
+              setNotes(await provider.read());
+              return labels.readSuccess;
             })
           }
         >
@@ -67,7 +72,7 @@ export function EmulatorDemo({ labels }: { labels: EmulatorDemoLabels }) {
         </Button>
       </div>
       <Card accent="lavender" className="grid gap-2">
-        <p className="m-0">
+        <p className="m-0" role="status">
           <strong>{labels.status}:</strong> {status}
         </p>
         <p className="m-0">

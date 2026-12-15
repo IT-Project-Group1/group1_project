@@ -22,6 +22,69 @@ describe("account-backed proposal storage", () => {
     await expect(createEmulatorProposalProvider().submit(input)).rejects.toThrow("proposal_membership_required");
     expect(mocks.add).not.toHaveBeenCalled();
   });
+  it("uploads a private file and atomically attaches its claim and evidence", async () => {
+    const batch = { set: vi.fn(), update: vi.fn(), commit: vi.fn().mockResolvedValue(undefined) };
+    mocks.batch.mockReturnValue(batch);
+    mocks.doc.mockReturnValueOnce("schedule").mockReturnValueOnce({ id: "file-project" }).mockReturnValueOnce("file-claim").mockReturnValueOnce("private-evidence");
+    mocks.ref.mockReturnValue("private-file");
+    const attachment = { bytes: new TextEncoder().encode("%PDF-1.4\nCost estimates\n%%EOF"), name: "costs.pdf", contentType: "application/pdf" };
+    const saved = await createEmulatorProposalProvider().submit(input, undefined, attachment);
+    expect(saved).toEqual({ ...input, id: "file-project", status: "submitted" });
+    expect(mocks.set).toHaveBeenCalledWith("file-claim", { ownerUid: "account-id", status: "pending", createdAt: "server-time", expiresAt: 10000 });
+    expect(mocks.ref).toHaveBeenCalledWith(undefined, "proposal-evidence/file-project/attachment.pdf");
+    expect(mocks.upload).toHaveBeenCalledWith("private-file", attachment.bytes, { contentType: "application/pdf", customMetadata: {} });
+    expect(batch.update).toHaveBeenCalledWith("file-claim", { status: "attached" });
+    expect(batch.set).toHaveBeenLastCalledWith("private-evidence", { creatorUid: "account-id", file: { path: "proposal-evidence/file-project/attachment.pdf", name: "costs.pdf", size: attachment.bytes.length, contentType: "application/pdf" } });
+    expect(batch.commit).toHaveBeenCalledOnce();
+  });
+  it("removes pending private uploads when the submission commit fails", async () => {
+    mocks.doc.mockReturnValueOnce("schedule").mockReturnValueOnce({ id: "failed-file" }).mockReturnValueOnce("file-claim");
+    mocks.ref.mockReturnValue("private-file");
+    mocks.batch.mockReturnValue({ set: vi.fn(), update: vi.fn(), commit: vi.fn().mockRejectedValue(new Error("closed")) });
+    mocks.deleteImage.mockResolvedValue(undefined); mocks.delete.mockResolvedValue(undefined);
+    await expect(createEmulatorProposalProvider().submit(input, undefined, { bytes: new TextEncoder().encode("%PDF-1.4\nCost estimates\n%%EOF"), name: "costs.pdf", contentType: "application/pdf" })).rejects.toThrow("closed");
+    expect(mocks.deleteImage).toHaveBeenCalledWith("private-file");
+    expect(mocks.delete).toHaveBeenCalledWith("file-claim");
+    expect(mocks.add).not.toHaveBeenCalled();
+  });
+  it("blocks file reads for students before storage access and refuses invalid uploads before writes", async () => {
+    const provider = createEmulatorProposalProvider();
+    await expect(provider.evidenceBytes("saved")).rejects.toThrow("proposal_organiser_required");
+    expect(mocks.bytes).not.toHaveBeenCalled(); expect(mocks.read).not.toHaveBeenCalled();
+    await expect(provider.submit(input, undefined, { bytes: new Uint8Array(20), name: "fake.pdf", contentType: "application/pdf" })).rejects.toThrow("invalid_proposal_evidence_file");
+    expect(mocks.set).not.toHaveBeenCalled(); expect(mocks.upload).not.toHaveBeenCalled();
+  });
+  it("writes private evidence atomically with a public proposal, without exposing it in the return value", async () => {
+    const batch = { set: vi.fn(), commit: vi.fn().mockResolvedValue(undefined) };
+    mocks.batch.mockReturnValue(batch);
+    mocks.doc.mockReturnValueOnce("schedule").mockReturnValueOnce({ id: "with-evidence" }).mockReturnValueOnce("private-evidence");
+    const evidence = { supportingUrl: "https://example.org/project", supportingInformation: "Project cost breakdown" };
+    const saved = await createEmulatorProposalProvider().submit({ ...input, ...evidence });
+    expect(saved).toEqual({ ...input, id: "with-evidence", status: "submitted" });
+    expect(batch.set).toHaveBeenNthCalledWith(1, { id: "with-evidence" }, { ...input, creatorUid: "account-id", status: "submitted", roundId: "university" });
+    expect(batch.set).toHaveBeenNthCalledWith(2, "private-evidence", { ...evidence, creatorUid: "account-id" });
+    expect(batch.commit).toHaveBeenCalledOnce();
+    expect(mocks.add).not.toHaveBeenCalled();
+  });
+  it("does not fall back to a public-only write if the evidence batch fails", async () => {
+    mocks.doc.mockReturnValueOnce("schedule").mockReturnValueOnce({ id: "failed" });
+    mocks.batch.mockReturnValue({ set: vi.fn(), commit: vi.fn().mockRejectedValue(new Error("permission-denied")) });
+    await expect(createEmulatorProposalProvider().submit({ ...input, supportingInformation: "Costs" })).rejects.toThrow("permission-denied");
+    expect(mocks.add).not.toHaveBeenCalled();
+  });
+  it("denies evidence reads before database access for students and visitors", async () => {
+    const provider = createEmulatorProposalProvider();
+    await expect(provider.evidence("saved")).rejects.toThrow("proposal_organiser_required");
+    mocks.current.mockResolvedValue(null);
+    await expect(provider.evidence("saved")).rejects.toThrow("proposal_organiser_required");
+    expect(mocks.read).not.toHaveBeenCalled();
+    mocks.current.mockResolvedValue({ id: "owner", role: "organiser" });
+    mocks.read.mockResolvedValue({ exists: () => false });
+    expect(await provider.evidence("saved")).toBeNull();
+    expect(mocks.doc).toHaveBeenCalledWith({}, "givingProposalEvidence", "saved");
+    mocks.read.mockResolvedValue({ exists: () => true, data: () => ({ supportingUrl: "javascript:alert(1)" }) });
+    await expect(provider.evidence("saved")).rejects.toThrow("invalid_proposal_evidence");
+  });
   it("rejects student projects and uploads in organiser-only rounds before any write", async () => {
     mocks.read.mockResolvedValue({ exists: () => true, data: () => ({ proposalSource: "organisers", proposalClosesAt: 10000 }) });
     const image = { bytes: new Uint8Array([82, 73, 70, 70, 5, 0, 0, 0, 87, 69, 66, 80, 0]), width: 600, height: 400 };
@@ -40,11 +103,13 @@ describe("account-backed proposal storage", () => {
     mocks.doc.mockReturnValueOnce("schedule").mockReturnValueOnce({ id: "proposal-image" }).mockReturnValueOnce("claim");
     mocks.ref.mockReturnValue("stored-image");
     const image = { bytes: new Uint8Array([82, 73, 70, 70, 5, 0, 0, 0, 87, 69, 66, 80, 0]), width: 600, height: 400 };
-    const result = await createEmulatorProposalProvider().submit(input, image);
+    const result = await createEmulatorProposalProvider().submit({ ...input, supportingInformation: "Partner confirmed the estimated costs" }, image);
     expect(result.image).toEqual({ path: "proposal-images/proposal-image/image.webp", width: 600, height: 400 });
     expect(mocks.set).toHaveBeenCalledWith("claim", { ownerUid: "account-id", status: "pending", createdAt: "server-time", expiresAt: 10000 });
     expect(mocks.upload).toHaveBeenCalledWith("stored-image", image.bytes, { contentType: "image/webp", customMetadata: {} });
     expect(batch.update).toHaveBeenCalledWith("claim", { status: "attached" });
+    expect(batch.set).toHaveBeenLastCalledWith(undefined, { supportingInformation: "Partner confirmed the estimated costs", creatorUid: "account-id" });
+    expect(result).not.toHaveProperty("supportingInformation");
     expect(batch.commit).toHaveBeenCalledOnce();
     expect(mocks.deleteImage).not.toHaveBeenCalled();
   });

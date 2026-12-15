@@ -13,7 +13,7 @@ export default async function StripeExamplePage({ params }: { params: Promise<{ 
         <Badge tone="warning">{common("testModeOnly")}</Badge>
       </div>
       <p className="oc-lead m-0">{t("lead")}</p>
-      <CheckoutForm locale={locale} labels={{ amount: t("amount"), pay: t("pay"), paying: t("paying") }} />
+      <CheckoutForm locale={locale} labels={{ amount: t("amount"), pay: t("pay"), paying: t("paying"), connectionError: t("connectionError") }} />
     </div>
   );
 }

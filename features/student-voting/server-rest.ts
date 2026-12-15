@@ -121,7 +121,8 @@ export function createVotingAdminStore(fetchImpl: typeof fetch = fetch) {
       }
     },
     async deleteImage(path: string) {
-      if (!/^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(path)) throw new VotingServerError("invalid-image-path");
+      if (!/^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(path)
+        && !/^proposal-evidence\/[A-Za-z0-9_-]{1,128}\/attachment\.(pdf|jpg|png|webp)$/.test(path)) throw new VotingServerError("invalid-image-path");
       if (FIREBASE_EMULATOR_HOSTS.storage.host !== "127.0.0.1") throw new VotingServerError("emulator-only", 503);
       const response = await request(`http://${FIREBASE_EMULATOR_HOSTS.storage.host}:${FIREBASE_EMULATOR_HOSTS.storage.port}/v0/b/${FIREBASE_DEMO_PROJECT_ID}.appspot.com/o/${encodeURIComponent(path)}`, { method: "DELETE" });
       if (!response.ok && response.status !== 404) throw new VotingServerError("round-delete-incomplete", 503);

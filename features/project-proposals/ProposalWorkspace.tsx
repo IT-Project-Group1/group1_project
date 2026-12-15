@@ -9,17 +9,20 @@ import { Link } from "@/i18n/routing";
 import { buttonClassName } from "@/components/brand";
 import { getProposalProvider } from "./client";
 import { parseEuros, validateProposal } from "./validation";
-import type { Proposal, ProposalErrors, ProposalImageUpload, ReviewDecision } from "./provider";
+import type { Proposal, ProposalErrors, ProposalEvidenceUpload, ProposalImageUpload, ReviewDecision } from "./provider";
 import { prepareProposalImage } from "./prepare-image";
 import { ProposalPicture } from "./ProposalPicture";
 import { canSubmitProposal } from "@/lib/proposal-source";
+import { ProposalEvidenceDetails } from "./ProposalEvidenceDetails";
+import { prepareEvidenceFile } from "./evidence-file";
+import styles from "./ProposalWorkspace.module.css";
 
 function formText(data: FormData, name: string) {
   const value = data.get(name);
   return typeof value === "string" ? value : "";
 }
 
-type Notice = "saved" | "loadError" | "saveError" | "imageSaveError" | "sessionError" | "reviewError" | "reviewed" | "published" | "publishError";
+type Notice = "saved" | "loadError" | "saveError" | "imageSaveError" | "attachmentSaveError" | "sessionError" | "reviewError" | "reviewed" | "published" | "publishError";
 
 export function ProposalWorkspace({ view = "published" }: { view?: "published" | "submit" | "manage" }) {
   const t = useTranslations("Proposals");
@@ -42,6 +45,25 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
   const [imageSelected, setImageSelected] = useState(false), [preparingImage, setPreparingImage] = useState(false);
   const [imageError, setImageError] = useState<string | null>(null);
   const imageVersion = useRef(0), imageInput = useRef<HTMLInputElement | null>(null);
+  const [attachment, setAttachment] = useState<ProposalEvidenceUpload | null>(null);
+  const [attachmentSelected, setAttachmentSelected] = useState(false), [preparingEvidence, setPreparingEvidence] = useState(false);
+  const [evidenceError, setEvidenceError] = useState<string | null>(null);
+  const evidenceVersion = useRef(0), evidenceInput = useRef<HTMLInputElement | null>(null);
+  async function chooseEvidence(event: ChangeEvent<HTMLInputElement>) {
+    evidenceInput.current = event.currentTarget;
+    const version = ++evidenceVersion.current, file = event.currentTarget.files?.[0];
+    setAttachment(null); setEvidenceError(null); setAttachmentSelected(!!file);
+    if (!file) { setPreparingEvidence(false); return; }
+    setPreparingEvidence(true);
+    try { const prepared = await prepareEvidenceFile(file); if (version === evidenceVersion.current) setAttachment(prepared); }
+    catch (error) {
+      if (version === evidenceVersion.current) setEvidenceError(error instanceof Error && error.message === "evidence_size" ? "supporting.fileSizeError" : error instanceof Error && error.message === "evidence_type" ? "supporting.fileTypeError" : "supporting.fileReadError");
+    } finally { if (version === evidenceVersion.current) setPreparingEvidence(false); }
+  }
+  function removeAttachment() {
+    evidenceVersion.current++; setAttachment(null); setAttachmentSelected(false); setEvidenceError(null); setPreparingEvidence(false);
+    if (evidenceInput.current) evidenceInput.current.value = "";
+  }
   async function chooseImage(event: ChangeEvent<HTMLInputElement>) {
     imageInput.current = event.currentTarget;
     const version = ++imageVersion.current, file = event.currentTarget.files?.[0];
@@ -75,19 +97,20 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (lock.current || !connected || !session || !submissionsOpen || preparingImage || imageError) return;
+    if (lock.current || !connected || !session || !submissionsOpen || preparingImage || imageError || preparingEvidence || evidenceError) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const input = {
       title: formText(data, "title"),
       description: formText(data, "description"),
       requestedCents: parseEuros(formText(data, "amount")),
+      supportingUrl: formText(data, "supportingUrl"),
     };
     const found = validateProposal(input);
     setErrors(found);
     setNotice(null);
     if (Object.keys(found).length) {
-      const field = found.title ? "title" : found.description ? "description" : "amount";
+      const field = found.title ? "title" : found.description ? "description" : found.requestedCents ? "amount" : "supportingUrl";
       const element = form.elements.namedItem(field);
       if (element instanceof HTMLInputElement) element.focus();
       return;
@@ -95,11 +118,12 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
     lock.current = true;
     setBusy(true);
     try {
-      await provider.submit(input, image ?? undefined);
+      await provider.submit(input, image ?? undefined, attachment ?? undefined);
       form.reset();
       removeImage();
+      removeAttachment();
       setNotice("saved");
-    } catch { setNotice(image ? "imageSaveError" : "saveError"); }
+    } catch { setNotice(attachment ? "attachmentSaveError" : image ? "imageSaveError" : "saveError"); }
     finally { lock.current = false; setBusy(false); }
   }
 
@@ -161,13 +185,30 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
         <form onSubmit={submit} noValidate className={session && submissionsOpen ? "grid gap-4" : "hidden"} aria-busy={busy}>
           <Input id="proposal-title" name="title" label={t("fields.title")} hint={t("hints.title")} maxLength={120} required disabled={disabled} error={errors.title ? t("errors.title") : undefined} />
           <Input id="proposal-description" name="description" label={t("fields.description")} hint={t("hints.description")} maxLength={2000} required disabled={disabled} error={errors.description ? t("errors.description") : undefined} />
+          <div className="grid min-w-0 gap-2">
+            <div className="grid min-w-0 justify-items-start gap-1">
+              <p id="proposal-image-label" className={styles.pickerLabel}>{t("imageLabel")}</p>
+              <div hidden><Input id="proposal-image" name="image" type="file" label={t("imageLabel")} accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={event => void chooseImage(event)} /></div>
+              <Button variant="secondary" className={`${styles.compactPicker} ${styles.picturePicker}`} disabled={disabled || preparingImage} aria-controls="proposal-image" aria-describedby="proposal-image-label" onClick={event => event.currentTarget.form?.querySelector<HTMLInputElement>("#proposal-image")?.click()}>{t("attachImage")}</Button>
+            </div>
+            {imageError && <p id="proposal-image-error" className="oc-hint m-0" role="alert">{t(imageError)}</p>}
+            {preparingImage && <p className="oc-hint m-0" role="status">{t("imagePreparing")}</p>}
+            {image && <div className="grid gap-3"><p className="m-0 font-semibold">{t("imagePreview")}</p><ProposalPicture preview={image} title={t("formTitle")} /></div>}
+            {imageSelected && <div><Button variant="secondary" className={`${styles.compactPicker} ${styles.picturePicker}`} disabled={busy} onClick={removeImage}>{t("removeImage")}</Button></div>}
+          </div>
           <Input id="proposal-amount" name="amount" label={t("fields.amount")} hint={t("hints.amount")} inputMode="decimal" required disabled={disabled} error={errors.requestedCents ? t("errors.amount") : undefined} />
-          <Input id="proposal-image" name="image" type="file" label={t("imageLabel")} hint={t("imageHint")} accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={event => void chooseImage(event)} error={imageError ? t(imageError) : undefined} />
-          {preparingImage && <p role="status">{t("imagePreparing")}</p>}
-          {image && <div className="grid gap-3"><p className="m-0 font-semibold">{t("imagePreview")}</p><ProposalPicture preview={image} title={t("formTitle")} /></div>}
-          {imageSelected && <div><Button variant="secondary" disabled={busy} onClick={removeImage}>{t("removeImage")}</Button></div>}
-          <p className="oc-muted m-0">{t("requestNote")}</p>
-          <div><Button type="submit" disabled={disabled || preparingImage || !!imageError}>{busy ? t("working") : t(organiserProvided ? "flow.saveProject" : "submit")}</Button></div>
+          <div className="grid min-w-0 gap-2">
+            <Input id="proposal-supporting-url" name="supportingUrl" type="url" label={t("supporting.title")} placeholder={t("supporting.urlLabel")} maxLength={2048} disabled={disabled} error={errors.supportingUrl ? t("supporting.urlError") : undefined} />
+            <div hidden><Input id="proposal-supporting-file" name="supportingFile" type="file" label={t("supporting.attachFile")} accept="application/pdf,image/jpeg,image/png,image/webp" disabled={disabled} onChange={event => void chooseEvidence(event)} /></div>
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <Button variant="secondary" className={styles.compactPicker} disabled={disabled || preparingEvidence} aria-controls="proposal-supporting-file" onClick={event => event.currentTarget.form?.querySelector<HTMLInputElement>("#proposal-supporting-file")?.click()}>{t("supporting.attachFile")}</Button>
+              {attachment && <span className="oc-hint min-w-0 break-all">{attachment.name}</span>}
+              {attachmentSelected && <Button variant="secondary" className={styles.compactPicker} disabled={disabled} onClick={removeAttachment}>{t("supporting.removeFile")}</Button>}
+            </div>
+            {evidenceError && <p id="proposal-supporting-file-error" className="oc-hint m-0" role="alert">{t(evidenceError)}</p>}
+            {preparingEvidence && <p className="oc-hint m-0" role="status">{t("supporting.filePreparing")}</p>}
+          </div>
+          <div><Button type="submit" disabled={disabled || preparingImage || !!imageError || preparingEvidence || !!evidenceError}>{busy ? t("working") : t(organiserProvided ? "flow.saveProject" : "submit")}</Button></div>
         </form>
       </Card>)}
       {notice && <p role={notice === "saved" || notice === "reviewed" || notice === "published" ? "status" : "alert"} className="m-0">{t(notice === "saved" && organiserProvided ? "flow.saved" : notice)}</p>}
@@ -186,6 +227,7 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
                 <p className="m-0 break-words whitespace-pre-wrap">{proposal.description}</p>
                 <p className="m-0">{t("clarity.requested", { amount: format.number(proposal.requestedCents / 100, { style: "currency", currency: "EUR" }) })}</p>
                 {managing && <details><summary className="min-h-11 cursor-pointer py-2">{t("clarity.proposalDetails")}</summary><div className="grid gap-2 pt-2"><p className="oc-muted m-0">{t("reference", { id: proposal.id })}</p><p className="oc-muted m-0">{t(proposal.status === "published" ? "locked" : "editable")}</p></div></details>}
+                {managing && <ProposalEvidenceDetails key={proposal.id} proposalId={proposal.id} provider={provider} />}
                 {managing && proposal.status !== "published" && (
                   <div className="flex flex-wrap gap-4" role="group" aria-label={t("reviewProject", { title: proposal.title })}>
                     {!organiserProvided && <Button onClick={() => void review(proposal.id, "shortlisted")} disabled={busy || loading || proposal.status === "shortlisted"}>{t("approve")}</Button>}

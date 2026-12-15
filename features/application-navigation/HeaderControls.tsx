@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { Suspense, useCallback, useState } from "react";
 import { LanguageSwitcher, buttonClassName } from "@/components/brand";
 import { Link, usePathname } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
@@ -9,7 +9,7 @@ import { ApplicationNavigation } from "./ApplicationNavigation";
 import { ProfileNavigation } from "./ProfileNavigation";
 import { PageNavigation } from "./PageNavigation";
 
-type MenuName = "navigation" | "profile";
+type MenuName = "navigation" | "profile" | "language";
 
 export function HeaderControls() {
   const pathname = usePathname();
@@ -21,7 +21,7 @@ export function HeaderControls() {
   const toggle = (menu: MenuName) => setSelection(active === menu ? null : { menu, path: pathname });
   return <div className="flex min-w-0 flex-wrap items-center justify-end gap-x-4 gap-y-1">
     <div className="hidden lg:block"><PageNavigation /></div>
-    <LanguageSwitcher />
+    <Suspense fallback={null}><LanguageSwitcher open={active === "language"} toggle={() => toggle("language")} close={close} /></Suspense>
     {!loading && !session && <div className="hidden items-center gap-3 lg:flex">
       <Link href="/sign-in" className={buttonClassName} data-variant="secondary">{t("signIn")}</Link>
     </div>}

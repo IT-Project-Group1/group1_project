@@ -6,7 +6,7 @@ import type { VotingResults } from "./provider";
 import { rankResults, type RankedResult } from "./result-ranking";
 import styles from "./PublishedResults.module.css";
 
-export function PublishedResults({ results, compact = false }: { results: VotingResults; compact?: boolean }) {
+export function PublishedResults({ results, compact = false, review = false }: { results: VotingResults; compact?: boolean; review?: boolean }) {
   const t = useTranslations("Voting"), format = useFormatter();
   const rows = rankResults(results);
   const leaders = rows.filter(row => row.rank !== null && row.rank <= 3);
@@ -17,7 +17,7 @@ export function PublishedResults({ results, compact = false }: { results: Voting
     return row.rank !== null && row.tied ? t("ranking.shared", { place: label }) : label;
   };
   return <section aria-labelledby="voting-results" className={styles.section}>
-    <h2 id="voting-results" className="sr-only">{t("ranking.title")}</h2>
+    <h2 id="voting-results" className="sr-only">{t(review ? "counting.review" : "ranking.title")}</h2>
     <dl className={styles.summary}>
       <div><dt>{t("ranking.ballots")}</dt><dd>{format.number(results.ballotCount)}</dd></div>
       <div><dt>{t("ranking.budget")}</dt><dd>{money(results.budgetCents)}</dd></div>

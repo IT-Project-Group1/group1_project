@@ -8,6 +8,45 @@ const input = { title: "Student meals", description: "A proposal to provide more
 const owner: AccountSession = { id: "owner", email: "owner@organisors.uibk.ac.at", firstName: "Test", lastName: "Owner", role: "organiser" };
 
 describe("proposal review and publication", () => {
+  it("keeps supporting uploads private after publication and returns isolated file bytes", async () => {
+    let account: AccountSession | null = { ...owner, role: "participant" };
+    const provider = createFixtureProposalProvider([], () => account);
+    const upload = { bytes: new TextEncoder().encode("%PDF-1.4\nSupporting costs\n%%EOF"), name: "costs.pdf", contentType: "application/pdf" };
+    const saved = await provider.submit(input, imageUpload(), upload);
+    expect(saved).not.toHaveProperty("file");
+    upload.bytes[0] = 0;
+    await expect(provider.evidenceBytes(saved.id)).rejects.toThrow("proposal_organiser_required");
+    account = owner;
+    expect((await provider.evidence(saved.id))?.file?.name).toBe("costs.pdf");
+    const bytes = await provider.evidenceBytes(saved.id);
+    expect(bytes[0]).toBe(37); bytes[0] = 0;
+    expect((await provider.evidenceBytes(saved.id))[0]).toBe(37);
+    await provider.review(saved.id, "shortlisted"); await provider.publish(saved.id);
+    account = null;
+    expect((await provider.list())[0]).not.toHaveProperty("file");
+    await expect(provider.evidenceBytes(saved.id)).rejects.toThrow("proposal_organiser_required");
+  });
+  it("keeps supporting evidence organiser-only even after publication", async () => {
+    let account: AccountSession | null = { ...owner, id: "student", role: "participant" };
+    const provider = createFixtureProposalProvider([], () => account);
+    const evidence = { supportingUrl: "https://example.org/project", supportingInformation: "Estimated costs and partner information" };
+    const saved = await provider.submit({ ...input, ...evidence });
+    expect(saved).toEqual({ ...input, id: saved.id, status: "submitted" });
+    await expect(provider.evidence(saved.id)).rejects.toThrow("proposal_organiser_required");
+    account = owner;
+    expect(await provider.evidence(saved.id)).toEqual(evidence);
+    const copy = await provider.evidence(saved.id);
+    copy!.supportingInformation = "Changed outside provider";
+    expect(await provider.evidence(saved.id)).toEqual(evidence);
+    await provider.review(saved.id, "shortlisted");
+    await provider.publish(saved.id);
+    expect(await provider.evidence(saved.id)).toEqual(evidence);
+    for (const audience of [{ ...owner, role: "participant" as const }, null]) {
+      account = audience;
+      expect(await provider.list()).toEqual([{ ...input, id: saved.id, status: "published" }]);
+      await expect(provider.evidence(saved.id)).rejects.toThrow("proposal_organiser_required");
+    }
+  });
   it("reserves organiser-provided projects for organisers and publishes without student shortlisting", async () => {
     let account: AccountSession = { ...owner, role: "participant" };
     const provider = createFixtureProposalProvider([], () => account, () => "organisers");
@@ -118,5 +157,7 @@ describe("proposal review and publication", () => {
     const provider = createApiProposalProvider();
     await expect(provider.submit(input)).rejects.toThrow("proposal_api_unavailable");
     await expect(provider.publish("missing")).rejects.toThrow("proposal_api_unavailable");
+    await expect(provider.evidence("missing")).rejects.toThrow("proposal_api_unavailable");
+    await expect(provider.evidenceBytes("missing")).rejects.toThrow("proposal_api_unavailable");
   });
 });

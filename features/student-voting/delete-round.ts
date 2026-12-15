@@ -33,8 +33,14 @@ export async function deleteCompletedRound(store: Store, id: string, pointer: St
       const path = item.image.path;
       if (path === `proposal-images/${item.id}/image.webp` || path === `proposal-images/${item.id}/image.jpg`) images.add(path);
     }
+    const supportingFiles = await Promise.all([...ids].map(async proposalId => ({ proposalId, evidence: await store.get(`givingProposalEvidence/${proposalId}`) })));
+    for (const { proposalId, evidence } of supportingFiles) {
+      const file = evidence?.data.file;
+      if (!file || typeof file !== "object" || !("path" in file)) continue;
+      if (["pdf", "jpg", "png", "webp"].some(extension => file.path === `proposal-evidence/${proposalId}/attachment.${extension}`)) images.add(file.path as string);
+    }
     const plan: DeletionPlan = { title: round.title, images: [...images], paths: [
-      ...[...ids].flatMap(proposalId => [`givingProposals/${proposalId}`, `givingProposalImages/${proposalId}`]),
+      ...[...ids].flatMap(proposalId => [`givingProposals/${proposalId}`, `givingProposalImages/${proposalId}`, `givingProposalEvidence/${proposalId}`, `givingEvidenceUploads/${proposalId}`]),
       ...ballots.map(row => `${roundPath}/ballots/${row.id}`), ...results.map(row => `${roundPath}/results/${row.id}`),
     ] };
     await store.commit([

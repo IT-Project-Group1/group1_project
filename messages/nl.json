@@ -1,7 +1,7 @@
 {
   "Common": {
     "home": "OpenCharities startpagina",
-    "footer": "Universitair geven. Alleen gesimuleerde middelen.",
+    "footer": "Samen geven aan de universiteit.",
     "back": "Terug naar voorbeelden",
     "testModeOnly": "Alleen testmodus"
   },
@@ -48,6 +48,7 @@
     }
   },
   "Api": {
+    "connectionError": "Het verzoek kon niet worden voltooid. Controleer je verbinding en probeer het opnieuw.",
     "title": "Sandbox-API",
     "lead": "Je browser roept een route in deze app aan. Die route voegt op de server je groepssleutel toe en roept de sandbox-API aan. Hieronder zie je wat er echt over de lijn ging (de sleutel is verborgen).",
     "endpoint": "Endpoint",
@@ -66,6 +67,7 @@
     "error": "NGO's laden uit de API is mislukt: {message}"
   },
   "Stripe": {
+    "connectionError": "Afrekenen is niet beschikbaar. Controleer je verbinding en probeer het opnieuw.",
     "title": "Stripe testafrekening",
     "lead": "Maakt een Checkout Session in testmodus. Gebruik testkaart 4242 4242 4242 4242 met een willekeurige toekomstige datum en cvc. Er gaat geen echt geld heen.",
     "amount": "Bedrag (EUR)",
@@ -88,6 +90,10 @@
     "faucet": "Test-ETH heeft geen waarde. Haal wat bij een Sepolia-faucet."
   },
   "Firebase": {
+    "signedIn": "Verbonden met een afzonderlijke diagnostische sessie.",
+    "written": "Diagnostische notitie opgeslagen.",
+    "readSuccess": "Diagnostische notities geladen.",
+    "connectionError": "Het diagnostische verzoek is mislukt. Controleer of de lokale emulators actief zijn en probeer het opnieuw.",
     "title": "Firebase-emulators",
     "lead": "Start de emulators met npm run emulators en gebruik daarna de knoppen. Project demo-oc-innsbruck heeft geen cloud-backend.",
     "signIn": "Anoniem inloggen",
@@ -179,6 +185,7 @@
     "empty": "Er zijn geen rondes beschikbaar voor deze bron."
   },
   "Proposals": {
+    "attachmentSaveError": "We konden niet bevestigen dat je voorstel en ondersteunende bestand zijn opgeslagen. Je formulier is ongewijzigd. Controleer je verbinding en vernieuw de pagina voordat je het opnieuw probeert.",
     "title": "Projectvoorstellen",
     "intro": "Deel je project en vraag financiering aan voor de universitaire ronde. Gepubliceerde voorstellen zijn openbaar; zet geen persoonlijke gegevens in projectteksten.",
     "reviewNote": "De organisator beoordeelt inzendingen en kan besluiten wijzigen voordat voorstellen op de shortlist worden gepubliceerd. Gepubliceerde voorstellen zijn definitief.",
@@ -190,9 +197,9 @@
       "participant": "Student",
       "organiser": "Organisator"
     },
-    "loading": "Verbinding maken met de lokale emulator...",
+    "loading": "Projecten laden...",
     "refresh": "Opgeslagen voorstellen vernieuwen",
-    "retry": "Opnieuw verbinden met emulator",
+    "retry": "Opnieuw proberen",
     "formTitle": "Voorstel indienen",
     "fields": {
       "title": "Projecttitel",
@@ -227,7 +234,7 @@
       "rejected": "Afgewezen",
       "published": "Gepubliceerd"
     },
-    "requested": "Aangevraagde gesimuleerde financiering: {amount}",
+    "requested": "Aangevraagde financiering: {amount}",
     "reference": "Voorstelreferentie: {id}",
     "reviewProject": "Beoordeel {title}",
     "approve": "Op shortlist zetten",
@@ -279,6 +286,7 @@
       "saveVoting": "Stemdatums opslaan"
     },
     "imageLabel": "Projectafbeelding (optioneel)",
+    "attachImage": "Afbeelding toevoegen",
     "imageHint": "JPEG, PNG of WebP, maximaal 2 MB. Kies een illustratie van je idee zonder persoonlijke of gevoelige informatie.",
     "imagePreview": "Voorbeeld van de afbeelding",
     "removeImage": "Afbeelding verwijderen",
@@ -290,7 +298,7 @@
     "imageLoadError": "De projectafbeelding kon niet worden geladen. Controleer of de lokale afbeeldingsopslag actief is.",
     "retryImage": "Afbeelding opnieuw laden",
     "imageAlt": "Projectafbeelding voor {title}",
-    "imageSaveError": "We konden niet bevestigen dat je voorstel en afbeelding zijn opgeslagen. Je formulier is ongewijzigd. Controleer of de lokale Firebase Storage-emulator actief is en vernieuw voordat je opnieuw probeert.",
+    "imageSaveError": "We konden niet bevestigen dat je voorstel en afbeelding zijn opgeslagen. Je formulier is ongewijzigd. Controleer je verbinding en vernieuw voordat je opnieuw probeert.",
     "manageRound": "Financieringsronde beheren",
     "clarity": {
       "goToVoting": "Naar de stemming",
@@ -318,6 +326,34 @@
       "title": "Klaar voor de stemming?",
       "note": "Rond de beoordeling van de projecten af. Ga daarna terug naar de ronde om inzendingen of projectvoorbereiding te sluiten en de stemming te openen.",
       "continue": "Verder naar de steminstellingen"
+    },
+    "supporting": {
+      "fileTitle": "Ondersteunend bestand",
+      "attachFile": "Bestand toevoegen",
+      "fileLabel": "Upload een ondersteunend bestand of een afbeelding",
+      "fileHint": "Optioneel. Eén PDF, JPEG, PNG of WebP, maximaal 5 MB. Voeg een offerte, plan of ander bewijs voor je voorstel toe.",
+      "filePreparing": "Je ondersteunende bestand wordt voorbereid...",
+      "fileTypeError": "Kies een geldig PDF-, JPEG-, PNG- of WebP-bestand.",
+      "fileSizeError": "Kies een niet-leeg ondersteunend bestand van maximaal 5 MB.",
+      "fileReadError": "We konden dit bestand niet lezen. Kies het opnieuw of selecteer een ander bestand.",
+      "removeFile": "Ondersteunend bestand verwijderen",
+      "downloadFile": "Ondersteunend bestand downloaden",
+      "fileDownloading": "Downloaden...",
+      "fileDownloadError": "Het bestand kon niet worden gedownload. Controleer je verbinding en probeer het opnieuw.",
+      "title": "Ondersteunend bewijs (optioneel)",
+      "privacy": "Alleen organisatoren zien deze gegevens, ook nadat je project is gepubliceerd. Vermeld geen wachtwoorden of gevoelige persoonsgegevens.",
+      "urlLabel": "Website of ondersteunende link",
+      "urlHint": "Plak een volledige http://- of https://-link, of upload hieronder een ondersteunend bestand.",
+      "informationLabel": "Aanvullende informatie",
+      "informationHint": "Geef informatie over haalbaarheid, geschatte kosten, partners of eerder werk. Maximaal 2.000 tekens.",
+      "urlError": "Voer een geldige HTTP- of HTTPS-link zonder inloggegevens in, van maximaal 2.048 tekens.",
+      "informationError": "Beperk aanvullende informatie tot 2.000 tekens.",
+      "reviewTitle": "Ondersteunend bewijs",
+      "reviewNote": "Alleen voor organisatoren. Controleer links en beweringen; ze bewijzen niet dat een project echt is.",
+      "loading": "Ondersteunende informatie laden...",
+      "loadError": "De ondersteunende informatie kon niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "empty": "Er is geen ondersteunende informatie toegevoegd."
     }
   },
   "Navigation": {
@@ -344,6 +380,7 @@
     "pageLinksLabel": "Paginanavigatie",
     "myProfile": "Mijn profiel",
     "languageLabel": "Taal",
+    "languageNames": { "en": "English", "nl": "Nederlands", "de-AT": "Deutsch (Österreich)" },
     "voting": "Stemmen",
     "results": "Stemresultaten",
     "rounds": "Financieringsronde beheren"
@@ -368,7 +405,7 @@
       "text": "Organisatoren beoordelen de voorstellen en publiceren geselecteerde projecten, zodat studenten ze voor de stemming kunnen bekijken."
     },
     "fundingTitle": "Een duidelijk financieringsbesluit",
-    "fundingText": "Het doel is om studentenvoorstellen en stemmen om te zetten in een gepubliceerd financieringsbesluit. Dit universitaire prototype gebruikt een gesimuleerd budget van EUR 100.000; er vinden geen echte betalingen plaats.",
+    "fundingText": "Ideeen en stemmen van studenten bepalen de financiering. Ontdek projecten, doe mee aan je ronde en bekijk de verdeling van het budget wanneer de resultaten worden gepubliceerd.",
     "rules": "Lees de ronderegels",
     "howLead": "Studenten brengen de ideeën aan. Organisatoren stellen de stemlijst samen. De studentenstemming zal helpen bepalen welke projecten financiering ontvangen.",
     "step": "Stap {number}",
@@ -439,7 +476,6 @@
     "emailUsed": "Er bestaat al een account met dit e-mailadres. Log in om verder te gaan.",
     "invalidCredentials": "Het e-mailadres of wachtwoord is onjuist. Probeer opnieuw.",
     "connectionError": "Het verzoek kon niet worden voltooid. Controleer je verbinding en of de lokale Firebase-diensten actief zijn. Probeer daarna opnieuw in te loggen.",
-    "localStorage": "Accounts en voorstellen worden lokaal opgeslagen, niet in de cloud. Start de diensten met npm run emulators en stop ze normaal om je werkruimte voor de volgende keer te bewaren.",
     "errors": {
       "email": "Gebruik @student.uibk.ac.at of @organisors.uibk.ac.at. Andere domeinen zijn niet toegestaan.",
       "password": "Gebruik een wachtwoord van 8 tot 128 tekens.",
@@ -488,8 +524,7 @@
   },
   "RoundRules": {
     "title": "Ronderegels",
-    "review": "Conceptregels ter beoordeling door het team",
-    "lead": "Ruimte voor jouw voorstellen, met heldere regels voor beoordeling en gesimuleerde financiering.",
+    "lead": "Ruimte voor jouw voorstellen, met heldere regels voor beoordeling, stemmen en financiering.",
     "accounts": {
       "title": "Wie kan voorstellen indienen?",
       "text": "Studenten gebruiken @student.uibk.ac.at. Organisatoren gebruiken @organisors.uibk.ac.at. Voornaam, achternaam, e-mailadres en wachtwoord zijn verplicht. Je e-maildomein bepaalt je rol, niet de registratievolgorde. Naam en e-mailadres blijven prive."
@@ -504,15 +539,11 @@
     },
     "funding": {
       "title": "Hoe werkt financiering?",
-      "text": "Het gesimuleerde budget van EUR 100.000 wordt naar verhouding van projectpunten verdeeld. Overgebleven centen gaan naar de grootste rest, met projectreferentie als vaste beslisregel bij gelijkheid. Elk project ontvangt maximaal het aangevraagde bedrag; het overschot blijft onverdeeld. Zonder stembiljetten wordt geen financiering toegekend. Resultaten worden pas openbaar na sluiting en publicatie door de organisator. Er vindt geen echte betaling plaats."
+      "text": "Het rondebudget van EUR 100.000 wordt naar verhouding van projectpunten verdeeld. Bedragen worden op centen afgerond volgens de grootste rest, met projectreferentie als beslisregel bij gelijkheid. Elk project ontvangt maximaal het aangevraagde bedrag; het overschot blijft onverdeeld. Zonder stembiljetten wordt geen financiering toegewezen. Resultaten worden openbaar nadat de organisator de stemming sluit, de resultaten telt en controleert, en ze publiceert."
     },
     "privacy": {
       "title": "Wat is openbaar?",
       "text": "Alleen gepubliceerde voorstellen zijn zichtbaar voor stemmers en bezoekers. De organisator ziet alle beoordelingsstatussen. Gepubliceerde titels, beschrijvingen, bedragen en status zijn openbaar. Inlogadressen blijven prive; zet geen gevoelige gegevens in openbare projectteksten."
-    },
-    "next": {
-      "title": "Wat volgt hierna?",
-      "text": "Deze versie ondersteunt beoordeling, instelbare studentenstemmingen en gepubliceerde financieringsresultaten. Het versturen van meldingen en gebruikersonderzoek met toestemming volgen later."
     },
     "voting": {
       "title": "Stemregels",
@@ -584,7 +615,7 @@
     },
     "methodLabel": "Methode: {method}",
     "window": "Stemperiode: {start} tot {end} ({zone})",
-    "budget": "Gesimuleerd rondebudget: {amount}",
+    "budget": "Rondebudget: {amount}",
     "ballotTitle": "Jouw stembiljet",
     "instructions": {
       "single": "Kies precies een project. Je keuze krijgt een punt.",
@@ -610,7 +641,7 @@
     "resultSummary": "{ballots, plural, one {# definitief stembiljet geteld} other {# definitieve stembiljetten geteld}}. {points} punten in totaal.",
     "unallocated": "Onverdeeld budget: {amount}",
     "points": "{count, plural, one {# punt} other {# punten}}",
-    "allocation": "Gesimuleerde financiering: {amount}",
+    "allocation": "Toegewezen financiering: {amount}",
     "historyTitle": "Gepubliceerde rondes",
     "currentRound": "Bekijk de huidige ronde",
     "errors": {
@@ -639,7 +670,7 @@
       "demo-submissions-closed": "Open de inzendingen voor deze ronde voordat je demovoorstellen toevoegt.",
       "cannot-delete-current-round": "Een actieve ronde kan niet worden verwijderd. Sluit de stemming en publiceer eerst de resultaten.",
       "delete-published-round-only": "Alleen afgeronde rondes met gepubliceerde resultaten kunnen worden verwijderd.",
-      "round-delete-incomplete": "Het verwijderen kon niet worden afgerond. Controleer de emulatorverbinding, inclusief Storage voor afbeeldingen, en probeer het opruimen opnieuw.",
+      "round-delete-incomplete": "Het verwijderen kon niet worden afgerond. Controleer je verbinding en probeer het opruimen opnieuw.",
       "empty-draft-only": "Alleen de huidige ronde kan zo worden verwijderd, voordat de stemming begint.",
       "round-not-empty": "Deze ronde bevat voorstellen of stemgegevens en kan niet als lege ronde worden verwijderd.",
       "proposal-source-locked": "De projectbron kan na het aanmaken van deze ronde niet meer worden gewijzigd.",
@@ -807,7 +838,6 @@
     "mail": "Mail ons",
     "contactNote": "Contact met OpenCharities",
     "email": "info@opencharities.com",
-    "prototype": "Studentenprototype van de Universiteit Innsbruck. Alleen gesimuleerde middelen.",
     "team": "Maak kennis met het team"
   },
   "ProjectTeam": {

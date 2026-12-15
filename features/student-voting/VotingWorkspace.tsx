@@ -32,10 +32,10 @@ export function VotingWorkspace({ roundId, view = "vote", panel = "overview" }: 
     <p className="m-0">{t("fundingRule")}</p>
   </div>;
   if (!account.loading && !organiser && panel !== "overview" && !resultsView) return <div className="grid gap-6 py-6">
-    <h1>{t(`screens.titles.${panel}`)}</h1><Card accent="blue"><p>{t("errors.organiser-required")}</p><Link href="/voting">{t("screens.back")}</Link></Card>
+    <h1 className="min-w-0 [overflow-wrap:anywhere]">{t(`screens.titles.${panel}`)}</h1><Card accent="blue"><p>{t("errors.organiser-required")}</p><Link href="/voting">{t("screens.back")}</Link></Card>
   </div>;
   return <div className="grid gap-6 py-6">
-    <h1>{t(resultsView ? "resultsTitle" : organising ? panel === "overview" ? "workspaceTitle" : `screens.titles.${panel}` : "title")}</h1>
+    <h1 className="min-w-0 [overflow-wrap:anywhere]">{t(resultsView ? "resultsTitle" : organising ? panel === "overview" ? "workspaceTitle" : `screens.titles.${panel}` : "title")}</h1>
     {!resultsView && (!organising || panel === "overview") && <p className="oc-lead m-0">{t(organising ? "clarity.workspaceLead" : "lead")}</p>}
     {organiser && (resultsView || panel !== "overview") && <div><Link href="/voting" className={buttonClassName} data-variant="secondary">{t("screens.back")}</Link></div>}
     {!organiser && <nav aria-label={t("sectionsLabel")} className="flex flex-wrap gap-3">

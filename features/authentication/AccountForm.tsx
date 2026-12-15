@@ -73,7 +73,6 @@ export function AccountForm({ mode, requestedRole }: { mode: "sign-in" | "sign-u
           <p className="m-0">{t(register ? "haveAccount" : "needAccount")} <Link href={register ? "/sign-in" : "/sign-up"}>{t(register ? "signIn" : "signUp")}</Link></p>
         </Card>
       )}
-      <p className="oc-muted m-0">{t("localStorage")}</p>
     </div>
   );
 }

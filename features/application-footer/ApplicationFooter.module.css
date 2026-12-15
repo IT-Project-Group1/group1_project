@@ -6,6 +6,5 @@
 .list { margin: 0; padding: 0; list-style: none; }
 .link { display: flex; width: fit-content; min-height: 44px; align-items: center; gap: var(--oc-space-2); padding-block: var(--oc-space-2); overflow-wrap: anywhere; }
 .contactNote { margin: 0; font-size: var(--oc-type-label-size); }
-.bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--oc-space-4); margin-top: var(--oc-space-7); font-size: var(--oc-type-label-size); }
 @media (min-width: 600px) { .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1000px) { .columns { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; } }

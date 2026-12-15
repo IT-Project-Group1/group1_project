@@ -17,6 +17,7 @@ export default async function ApiExamplePage({ params }: { params: Promise<{ loc
           request: t("request"),
           response: t("response"),
           simulatedNote: t("simulatedNote"),
+          connectionError: t("connectionError"),
         }}
       />
     </div>
