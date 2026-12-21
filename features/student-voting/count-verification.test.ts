@@ -1,10 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { verifyCount } from "./count-verification";
-import { calculateResults } from "./logic";
+import { calculateResults, capFundingToRequests } from "./logic";
 import type { VotingRound } from "./provider";
 
 const round: VotingRound = { id: "round", title: "Funding round", status: "closed", method: "single", opensAt: 1, closesAt: 2, budgetCents: 10000000, projectIds: ["a", "b"], projects: [{ id: "a", title: "First project", description: "Project description", requestedCents: 1000000 }, { id: "b", title: "Second project", description: "Another project", requestedCents: 2000000 }] };
 describe("count summary reconciliation", () => {
+  it("guards the actual capped allocation path against over-budget totals without mutating input", () => {
+    const adjusted = { ...round, budgetCents: 100 };
+    const results = calculateResults(adjusted, [{ choices: ["a"], castAt: 1 }, { choices: ["b"], castAt: 1 }]);
+    const excessive = { ...results, rows: results.rows.map(row => ({ ...row, fundingCents: 60 })) };
+    expect(() => capFundingToRequests(adjusted, excessive)).toThrow("allocation_exceeds_budget");
+    expect(excessive.rows.map(row => row.fundingCents)).toEqual([60, 60]);
+  });
   it("reconciles capped allocations and keeps ballot counts separate from points for each method", () => {
     for (const method of ["single", "approval", "ranked"] as const) {
       const results = calculateResults({ ...round, method }, [{ choices: method === "single" ? ["a"] : ["a", "b"], castAt: 1 }]);

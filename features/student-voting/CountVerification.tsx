@@ -4,9 +4,12 @@ import { useFormatter, useTranslations } from "next-intl";
 import { Badge } from "@/components/brand";
 import type { VotingResults } from "./provider";
 import { verifyCount } from "./count-verification";
+import { useAccount } from "@/features/authentication";
+import { AllocationBudgetCheck } from "./AllocationBudgetCheck";
 
 export function CountVerification({ results, review }: { results: VotingResults; review: boolean }) {
   const t = useTranslations("Voting.verification"), format = useFormatter();
+  const account = useAccount();
   const totals = verifyCount(results);
   const money = (value: number) => format.number(value / 100, { style: "currency", currency: "EUR" });
   return <details open={review} className="min-w-0">
@@ -25,6 +28,7 @@ export function CountVerification({ results, review }: { results: VotingResults;
       </table></div>
       <p className="m-0 break-words">{t("reconciliation", { allocated: money(totals.allocatedCents), remaining: money(results.unallocatedCents), budget: money(results.budgetCents) })}</p>
       {!totals.matches && <p role="alert">{t("mismatchNote")}</p>}
+      {account.session?.role === "organiser" && <AllocationBudgetCheck budgetCents={results.budgetCents} />}
     </div>
   </details>;
 }

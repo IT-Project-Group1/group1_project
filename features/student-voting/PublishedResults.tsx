@@ -25,7 +25,6 @@ export function PublishedResults({ results, compact = false, review = false, pub
       <div><dt>{t("remainingBudget.title")}</dt><dd>{money(results.unallocatedCents)}</dd></div>
       <div><dt>{t("ranking.fundedProjects")}</dt><dd>{format.number(results.rows.filter(row => row.fundingCents > 0).length)}</dd></div>
     </dl>
-    <CountVerification results={results} review={review} />
     {leaders.length ? <>
       <p className="m-0">{t("ranking.fundingNote")}</p>
       <ol className={styles.leaders} aria-label={t("ranking.leadingProjects")}>
@@ -55,5 +54,7 @@ export function PublishedResults({ results, compact = false, review = false, pub
         </Card>
       </li>)}</ol>
     </section>}
+    <CountVerification results={results} review={review} />
+    <p className="oc-hint m-0">{t("simulatedFunding")}</p>
   </section>;
 }

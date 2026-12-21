@@ -1,4 +1,5 @@
 import type { Ballot, RoundConfiguration, VotingMethod, VotingResults, VotingRound } from "./provider";
+import { allocationBudgetError } from "@/lib/allocation-budget";
 
 export function isVotingMethod(value: unknown): value is VotingMethod { return value === "single" || value === "approval" || value === "ranked"; }
 export function validConfiguration(value: RoundConfiguration) {
@@ -31,6 +32,8 @@ export function capFundingToRequests(round: VotingRound, results: VotingResults)
     if (requested === undefined) throw new Error("invalid_result_project");
     return { ...row, fundingCents: Math.min(row.fundingCents, requested) };
   });
+  const error = allocationBudgetError(rows.map(row => row.fundingCents), round.budgetCents);
+  if (error) throw new Error(error === "budget-exceeded" ? "allocation_exceeds_budget" : "invalid_allocation_amount");
   return { ...results, rows, unallocatedCents: round.budgetCents - rows.reduce((sum, row) => sum + row.fundingCents, 0) };
 }
 export function calculateResults(round: VotingRound, ballots: Ballot[]): VotingResults {
