@@ -238,6 +238,7 @@ service cloud.firestore {
           let round = get(/databases/$(database)/documents/givingVotingRounds/$(roundId)).data;
           let ballot = request.resource.data;
           return round.status == 'open'
+            && (!round.keys().hasAny(['audience']) || round.audience == 'university')
             && request.time.toMillis() >= round.opensAt && request.time.toMillis() < round.closesAt
             && ballot.keys().hasOnly(['choices', 'castAt']) && ballot.keys().hasAll(['choices', 'castAt'])
             && ballot.castAt == request.time && ballot.choices is list

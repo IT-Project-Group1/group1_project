@@ -1,0 +1,7 @@
+.qr {
+  width: 12rem;
+  max-width: 100%;
+  height: auto;
+}
+.background { fill: var(--oc-white); }
+.modules { fill: var(--oc-text); }

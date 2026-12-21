@@ -185,6 +185,9 @@
     "empty": "Er zijn geen rondes beschikbaar voor deze bron."
   },
   "Proposals": {
+    "myProjects": "Uw projecten",
+    "roundActions": { "results": "Resultaten bekijken", "vote": "Stem op projecten", "signIn": "Log in om te stemmen", "manage": "Stemming beheren", "pending": "Resultaten volgen", "notOpen": "Stemming niet open", "scheduled": "Stemming opent binnenkort", "forRound": "{action}: {title}" },
+    "roundGroups": { "projectCount": "{count, plural, one {# project} other {# projecten}}", "otherProjects": "Overige gepubliceerde projecten", "loadError": "De titels van de financieringsrondes konden niet worden geladen. Probeer het opnieuw." },
     "attachmentSaveError": "We konden niet bevestigen dat je voorstel en ondersteunende bestand zijn opgeslagen. Je formulier is ongewijzigd. Controleer je verbinding en vernieuw de pagina voordat je het opnieuw probeert.",
     "title": "Projectvoorstellen",
     "intro": "Deel je project en vraag financiering aan voor de universitaire ronde. Gepubliceerde voorstellen zijn openbaar; zet geen persoonlijke gegevens in projectteksten.",
@@ -445,6 +448,7 @@
     }
   },
   "Account": {
+    "continueWork": "Ga naar je werkruimte",
     "signUpTitle": "Maak je account",
     "signInTitle": "Welkom terug",
     "signUpLead": "Registreer met je universitaire e-mailadres, voornaam en achternaam. Je e-maildomein bepaalt of je student of organisator wordt.",
@@ -526,35 +530,74 @@
     "title": "Ronderegels",
     "lead": "Ruimte voor jouw voorstellen, met heldere regels voor beoordeling, stemmen en financiering.",
     "accounts": {
-      "title": "Wie kan voorstellen indienen?",
-      "text": "Studenten gebruiken @student.uibk.ac.at. Organisatoren gebruiken @organisors.uibk.ac.at. Voornaam, achternaam, e-mailadres en wachtwoord zijn verplicht. Je e-maildomein bepaalt je rol, niet de registratievolgorde. Naam en e-mailadres blijven prive."
+      "title": "Wie kan deelnemen?",
+      "text": "Universiteitsrondes gebruiken studentenaccounts met @student.uibk.ac.at en organisatoraccounts met @organisors.uibk.ac.at. Naam, e-mail en wachtwoord zijn verplicht. Het domein bepaalt de rol; dit prototype verifieert inschrijving of eigendom van de mailbox niet. Organisatoren beheren de ronde; studentenaccounts stemmen."
     },
     "projects": {
-      "title": "Wat bevat een voorstel?",
-      "text": "Geef je project een titel van 5 tot 120 tekens, een beschrijving van 20 tot 2.000 tekens en een financieringsaanvraag van EUR 0,01 tot EUR 100.000,00. Bedragen mogen maximaal twee decimalen hebben."
+      "title": "Wie kan voorstellen indienen?",
+      "text": "De organisator kiest of studenten voorstellen mogen indienen of alleen organisatoren projecten voorbereiden. Een voorstel heeft een titel van 5 tot 120 tekens, een beschrijving van 20 tot 2.000 tekens en een aanvraag van EUR 0,01 tot EUR 100.000,00. Een afbeelding, link of bijlage is optioneel. Ondersteunend bewijs is alleen zichtbaar voor organisatoren."
     },
     "reviewing": {
-      "title": "Hoe werkt beoordeling?",
-      "text": "Organisatoren geven de ronde eerst een naam, beschrijven welke voorstellen ze uitnodigen en kiezen een stemmethode. Ze openen en sluiten inzendingen handmatig, beoordelen voorstellen en publiceren de shortlist. De stemming start na het sluiten van inzendingen en zet de ronde-instellingen en projecten vast. Elke nieuwe ronde heeft eigen voorstellen en stemmen. Resultaten worden pas openbaar nadat de organisator de stemming sluit en ze publiceert."
-    },
-    "funding": {
-      "title": "Hoe werkt financiering?",
-      "text": "Het rondebudget van EUR 100.000 wordt naar verhouding van projectpunten verdeeld. Bedragen worden op centen afgerond volgens de grootste rest, met projectreferentie als beslisregel bij gelijkheid. Elk project ontvangt maximaal het aangevraagde bedrag; het overschot blijft onverdeeld. Zonder stembiljetten wordt geen financiering toegewezen. Resultaten worden openbaar nadat de organisator de stemming sluit, de resultaten telt en controleert, en ze publiceert."
-    },
-    "privacy": {
-      "title": "Wat is openbaar?",
-      "text": "Alleen gepubliceerde voorstellen zijn zichtbaar voor stemmers en bezoekers. De organisator ziet alle beoordelingsstatussen. Gepubliceerde titels, beschrijvingen, bedragen en status zijn openbaar. Inlogadressen blijven prive; zet geen gevoelige gegevens in openbare projectteksten."
+      "title": "Indienen en beoordelen",
+      "text": "Organisatoren benoemen de ronde, beschrijven het doel en kiezen de stemmethode. Zij openen en sluiten inzendingen handmatig. Beoordelingen kunnen wijzigen totdat een project gepubliceerd en vergrendeld is. Studentenvoorstellen moeten eerst geselecteerd worden; organisatorprojecten kunnen direct gepubliceerd worden. Stemmers zien alleen gepubliceerde projecten. Stemmen opent na sluiting van inzendingen en publicatie van minstens één project."
     },
     "voting": {
-      "title": "Stemregels",
-      "text": "De organisator kiest per ronde voor een keuze, meerdere keuzes of rangschikken. Elke student dient een definitief stembiljet in. Bij een of meerdere keuzes krijgt elk geselecteerd project een punt. Bij rangschikken staan alle projecten een keer op het biljet en krijgen ze N, N-1, ... , 1 punten. Methode, datums en projecten liggen vast zodra de stemming start. De server handhaaft de stemperiode. Alleen totalen worden gepubliceerd."
+      "title": "Hoe stemmen tellen",
+      "text": "Elk studentenaccount mag per ronde één definitief stembiljet indienen. Een enkele keuze geeft één punt aan één project. Meerdere keuzes geven elk geselecteerd project één punt, zonder dubbele selecties. Bij rangschikken krijgt elk project een unieke plaats: N projecten leveren N, N-1, ... , 1 punten op. Na controle en definitieve bevestiging kan de stem niet worden gewijzigd. Methode en projectlijst worden bij opening vergrendeld. Alleen open rondes accepteren stemmen."
+    },
+    "public": {
+      "title": "Optioneel openbaar stemmen",
+      "text": "Openbaar stemmen is een aparte keuze van de organisator. Alleen organisatoren bereiden de projecten voor. Iedereen met de rondelink of QR-code mag zonder aanmelden stemmen zolang de ronde open is. Per browser wordt één stembiljet onthouden, niet per geverifieerde persoon. Cookies wissen of een andere browser of apparaat gebruiken kan een extra stem mogelijk maken. Individuele keuzes worden niet openbaar."
+    },
+    "funding": {
+      "title": "Hoe financiering wordt toegewezen",
+      "text": "Het rondebudget is EUR 100.000. Projectpunten bepalen evenredige aandelen. Bedragen worden op centen afgerond met de grootste resten; gelijke resten volgen de projectreferentie. Toewijzingen zijn begrensd door het gevraagde bedrag. Overschotten blijven ongebruikt en worden niet herverdeeld. Zonder punten wordt niets toegewezen. Gelijke scores delen dezelfde plaats."
+    },
+    "results": {
+      "title": "Tellen en publiceren",
+      "text": "De organisator sluit de stemming, telt stembiljetten, controleert de private telling en publiceert de resultaten apart. Een gesloten stemming kan niet heropenen. Resultaten blijven verborgen tot publicatie. Gepubliceerde scores, toewijzingen en resterend budget zijn zonder aanmelden leesbaar. De tellingcontrole vergelijkt opgeslagen totalen zonder individuele stemmen te tonen."
+    },
+    "privacy": {
+      "title": "Privacy en eigen projecten",
+      "text": "Openbare resultaten bevatten totalen zonder verband tussen stemmer en keuze. Stembiljetten blijven gekoppeld aan interne account- of browsercodes; dit garandeert geen anonimiteit tegenover systeembeheerders. Namen en e-mail zijn privé. Projecttekst en afbeeldingen zijn openbaar: neem geen gevoelige informatie op. Uw projecten toont alleen uw eigen gepubliceerde projecten; financieringsresultaten verschijnen na publicatie."
     }
   },
   "ApplicationMetadata": {
     "title": "OpenCharities | Universitair geven",
     "description": "Stel projecten voor en geef richting aan de geefronde van je universiteit met OpenCharities."
   },
+  "ProjectReport": {"title":"Uw projecten","lead":"Bekijk uw gepubliceerde projecten en de financieringsresultaten.","navigation":"Navigatie projectoverzicht","browse":"Projecten bekijken","refresh":"Vernieuwen","loading":"Uw projecten laden...","signInNote":"Meld u aan om uw eigen gepubliceerde projecten te zien.","signIn":"Aanmelden","error":"Uw projecten konden niet worden geladen. Vernieuw om opnieuw te proberen.","empty":"U heeft nog geen gepubliceerde projecten. Ingediende projecten verschijnen hier na publicatie door de organisator.","requested":"Gevraagde financiering","points":"Ontvangen punten","allocated":"Toegewezen financiering","full":"Het gevraagde bedrag is volledig toegewezen.","partial":"Een deel van het gevraagde bedrag is toegewezen.","none":"Aan dit project is geen financiering toegewezen.","results":"Ronderesultaten bekijken","states":{"pending":"Resultaten volgen","published":"Resultaten gepubliceerd","unavailable":"Ronde niet beschikbaar","unscoped":"Geen gekoppelde stemronde","notIncluded":"Niet op dit stembiljet"}},
   "Voting": {
+    "verification": {"title":"Telling controleren","matched":"Totalen kloppen","mismatch":"Totalen controleren","note":"Stembiljetten tellen inzendingen; punten hangen af van de stemmethode. Deze controle vergelijkt de opgeslagen totalen en is geen onafhankelijke controle van individuele stemmen. Keuzes en identiteiten worden niet getoond.","ballots":"Getelde stembiljetten","points":"Totaal punten","allocated":"Totaal toegewezen","remaining":"Resterend budget","projects":"Projectscores en toewijzingen","project":"Project","score":"Punten","funding":"Toegewezen","total":"Totaal","reconciliation":"{allocated} toegewezen + {remaining} resterend = {budget} rondebudget.","mismatchNote":"De getoonde totalen kloppen niet. Vernieuw en vraag de organisator de telling te controleren."},
+    "ballotFeedback": {"selected":"Geselecteerd","selectionCount":"{count, plural, =0 {Geen projecten geselecteerd} one {# project geselecteerd} other {# projecten geselecteerd}}","ranksEntered":"Rangschikkingen ingevuld: {count} van {total}"},
+    "dashboard": {"browse":"Rondes bekijken","createNote":"Maak een nieuwe financieringsronde en kies hoe voorstellen en stemmen werken.","browseNote":"Vind alle rondes, projecten en gepubliceerde resultaten op één plek.","currentActions":"Acties voor de huidige ronde","roundListNote":"Selecteer een ronde voor de details of open de gepubliceerde resultaten. Geschikte rondes kunt u hier verwijderen."},
+    "catalogue": { "allRounds": "Alle rondes", "chooseResults": "Selecteer een ronde om de gepubliceerde resultaten te bekijken.", "chooseDetails": "Selecteer een ronde om de details en projecten te bekijken.", "recordsNote": "Beheer verwijderingen hier. Afgeronde rondes en lege huidige concepten kunnen worden verwijderd; andere rondes blijven behouden.", "noResults": "Er zijn nog geen stemresultaten gepubliceerd.", "noRounds": "Er zijn geen rondes beschikbaar.", "chooseAnother": "Andere ronde kiezen", "allResults": "Alle resultaten bekijken", "sharingClosed": "Stemlinks kunnen alleen worden gedeeld terwijl een openbare stemming open is.", "projects": "Projecten", "requested": "Aangevraagde financiering: {amount}", "noProjects": "Er zijn nog geen projecten aan deze ronde toegevoegd." },
+    "menu": {"title":"Rondeacties","proposals":"Voorstellen beheren","share":"Stemlink delen","history":"Rondes bekijken","publicOnly":"QR-delen is beschikbaar voor openbare stemrondes.","deleteNote":"Een lege ronde kan worden verwijderd voordat er voorstellen of stemmen zijn toegevoegd.","noRecords":"Er zijn geen afgeronde rondes beschikbaar."},
+    "public": {
+      "ballots": "Ontvangen stemmen",
+      "chooseAudience": "Toegang tot stemmen",
+      "audiences": {
+        "university": "Universiteitsstemming",
+        "public": "Openbare stemming"
+      },
+      "organiserOnly": "Iedereen kan stemmen zonder in te loggen. Alleen organisatoren kunnen voorstellen toevoegen; inzendingen van studenten zijn uitgeschakeld.",
+      "description": "Beschrijving van de ronde (optioneel)",
+      "title": "Openbare stemming",
+      "noSignIn": "Stem op deze projecten zonder een account aan te maken of in te loggen.",
+      "browserLimit": "Eén stem per browser, onthouden met een cookie. Andere browsers of apparaten kunnen afzonderlijk stemmen.",
+      "saved": "Je stem voor deze ronde is in deze browser geregistreerd.",
+      "shareTitle": "Openbare stemming delen",
+      "beforeOpening": "Deel deze QR-code of link. Bezoekers kunnen stemmen zodra je de stemming opent.",
+      "shareNote": "Scan de QR-code of open de link om deze ronde te bekijken.",
+      "qrLabel": "QR-code voor {title}",
+      "linkLabel": "Link naar openbare stemming",
+      "copy": "Link kopiëren",
+      "copied": "Link gekopieerd.",
+      "copyFailed": "Selecteer de link hierboven en kopieer deze handmatig.",
+      "openLink": "Openbare stemming openen",
+      "networkNote": "Open deze app via een netwerkadres dat telefoons kunnen bereiken voordat je de QR-code deelt. Een localhost-link werkt alleen op deze computer.",
+      "modeLabel": "Toegang tot stemmen: {mode}"
+    },
     "title": "Studentenstemming",
     "lead": "Stem op de gepubliceerde projecten in jouw ronde. Elke student kan per ronde een definitief stembiljet indienen.",
     "loading": "De stemronde laden...",
@@ -571,9 +614,9 @@
       "ranked": "Rangschik alle projecten"
     },
     "methodDescriptions": {
-      "single": "Elke student selecteert een project. Dat project krijgt een punt.",
-      "approval": "Elke student selecteert een of meer projecten. Elk geselecteerd project krijgt een punt.",
-      "ranked": "Elke student rangschikt alle projecten een keer. Bij N projecten krijgen de plaatsen N, N-1, ... , 1 punten."
+      "single": "Elke stemmer selecteert een project. Dat project krijgt een punt.",
+      "approval": "Elke stemmer selecteert een of meer projecten. Elk geselecteerd project krijgt een punt.",
+      "ranked": "Elke stemmer rangschikt alle projecten een keer. Bij N projecten krijgen de plaatsen N, N-1, ... , 1 punten."
     },
     "fundingRule": "Financiering volgt het aandeel van elk project in de punten, afgerond op centen, en is nooit hoger dan het aangevraagde bedrag. Het overschot blijft onverdeeld. Zonder punten blijft het budget onverdeeld.",
     "createRound": "Ronde maken",
@@ -645,6 +688,10 @@
     "historyTitle": "Gepubliceerde rondes",
     "currentRound": "Bekijk de huidige ronde",
     "errors": {
+      "audience-locked": "De toegang tot stemmen kan niet worden gewijzigd nadat de ronde is aangemaakt.",
+      "public-round-required": "Voor deze ronde is een universiteitsaccount nodig. Gebruik de universiteitsstempagina.",
+      "public-voting-required": "Gebruik de openbare stemlink voor deze ronde.",
+      "browser-session-required": "Schakel cookies in en vernieuw deze pagina voordat je stemt.",
       "invalid-ballot": "Kies geldige projecten zonder dubbele keuzes. Kies bij een keuze precies een project; bij rangschikken moeten alle projecten een unieke positie krijgen.",
       "already-voted": "Je stembiljet is al opgeslagen. Je kunt niet twee keer stemmen in dezelfde ronde.",
       "voting-not-open": "Stemmen is niet geopend. De organisator kan de ronde hebben gesloten of de eindtijd is verstreken.",
@@ -711,7 +758,7 @@
     "confirmDeleteRound": "Ja, rondegegevens verwijderen",
     "roundDeleted": "De afgeronde ronde en de bijbehorende gegevens zijn verwijderd.",
     "clarity": {
-      "workspaceLead": "Beheer de huidige fase van je ronde.",
+      "workspaceLead": "Kies een optie om je financieringsronde te beheren.",
       "manageTab": "Financieringsronde beheren",
       "titleHint": "Bijvoorbeeld Zomer 2026.",
       "briefHint": "Een openbaar thema of korte criteria. Maximaal 2.000 tekens.",
@@ -753,6 +800,11 @@
       "publishTitle": "Klaar om de resultaten te delen?",
       "publishNote": "Publiceer de gecontroleerde telling zodat studenten de resultaten kunnen zien. De stemmen worden niet opnieuw geteld.",
       "titles": {
+        "proposals": "Voorstellen beheren",
+        "share": "Openbare stemming delen",
+        "history": "Rondes bekijken",
+        "close": "Stemming sluiten",
+        "delete": "Lege ronde verwijderen",
         "settings": "Ronde-instellingen",
         "details": "Rondedetails",
         "testing": "Testhulpmiddelen",

@@ -5,25 +5,30 @@ import { getValidatedUser } from "@/lib/firebase/session";
 import { decodeBallot, decodeResults, decodeRound } from "./decode";
 import { validChoices, VotingError, votingState } from "./logic";
 import type { VotingProvider, VotingResults } from "./provider";
+import { loadPublicVoting, castPublicVote } from "./public-client";
+import { roundReferences } from "./round-navigation";
 
 function validId(id: string) { if (!/^[A-Za-z0-9_-]{1,128}$/.test(id)) throw new VotingError("invalid-id"); return id; }
 export function createEmulatorVotingProvider(): VotingProvider {
   const accounts = getAccountProvider();
   return {
+    loadPublic: loadPublicVoting,
+    castPublic: castPublicVote,
     async load(roundId) {
       const account = await accounts.current();
       const { db } = getDemoServices();
-      const historyRows = await getDocsFromServer(query(collection(db, "givingVotingRounds"), where("status", "==", "published")));
-      const history = historyRows.docs.filter(row => !row.data().deletionPending || account?.role === "organiser")
-        .map(row => ({ id: row.id, title: decodeRound(row.id, row.data()).title, ...(row.data().deletionPending ? { deletionPending: true } : {}) }));
+      const source = collection(db, "givingVotingRounds");
+      const catalogue = await getDocsFromServer(account?.role === "organiser" ? source : query(source, where("status", "==", "published")));
       const settings = await getDocFromServer(doc(db, "givingVotingSettings", "university"));
       const currentRoundId = settings.data()?.roundId as string | undefined;
+      const rounds = roundReferences(catalogue.docs.map(row => decodeRound(row.id, row.data())), account?.role === "organiser", currentRoundId);
+      const history = rounds.filter(round => round.status === "published").map(round => ({ id: round.id, title: round.title, ...(round.deletionPending ? { deletionPending: true } : {}) }));
       roundId ??= currentRoundId;
-      if (!roundId) return { round: null, ballot: null, results: null, history, currentRoundId };
+      if (!roundId) return { round: null, ballot: null, results: null, history, rounds, currentRoundId };
       const record = await getDocFromServer(doc(db, "givingVotingRounds", validId(roundId)));
       if (!record.exists()) throw new VotingError("round-not-found");
       const round = decodeRound(record.id, record.data());
-      if (round.deletionPending) return { round: null, ballot: null, results: null, history, currentRoundId };
+      if (round.deletionPending) return { round: null, ballot: null, results: null, history, rounds, currentRoundId };
       let ballot = null;
       if (account?.role === "participant") {
         const row = await getDocFromServer(doc(db, "givingVotingRounds", round.id, "ballots", account.id));
@@ -40,7 +45,7 @@ export function createEmulatorVotingProvider(): VotingProvider {
         const row = await getDocFromServer(doc(db, "givingVotingRounds", round.id, "results", "counted"));
         if (row.exists()) countedResults = decodeResults(round, row.data());
       }
-      return { round, ballot, results, countedResults, history, currentRoundId };
+      return { round, ballot, results, countedResults, history, rounds, currentRoundId };
     },
     async cast(roundId, choices) {
       const account = await accounts.current();
@@ -53,6 +58,7 @@ export function createEmulatorVotingProvider(): VotingProvider {
         if (previous.exists()) throw new VotingError("already-voted");
         if (!roundRecord.exists()) throw new VotingError("round-not-found");
         const round = decodeRound(roundId, roundRecord.data());
+        if (round.audience === "public") throw new VotingError("public-voting-required");
         if (votingState(round, Date.now()) !== "open") throw new VotingError("voting-not-open");
         if (!validChoices(round.method, round.projectIds, choices)) throw new VotingError("invalid-ballot");
         transaction.set(ballotRef, { choices: [...choices], castAt: serverTimestamp() });

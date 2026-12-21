@@ -92,6 +92,7 @@
     }
   },
   "Account": {
+    "continueWork": "Weiter zu deinem Arbeitsbereich",
     "signUpTitle": "Erstelle dein Konto",
     "signInTitle": "Willkommen zurück",
     "signUpLead": "Registriere dich mit deiner universitären E-Mail-Adresse sowie Vor- und Nachnamen. Deine E-Mail-Domain bestimmt, ob du als Studierende oder als Organisation teilnimmst.",
@@ -173,28 +174,36 @@
     "title": "Rundenregeln",
     "lead": "Raum für deine Vorschläge, mit klaren Regeln für Prüfung, Abstimmung und Förderung.",
     "accounts": {
-      "title": "Wer kann Vorschläge einreichen?",
-      "text": "Studierende verwenden @student.uibk.ac.at, die Organisation @organisors.uibk.ac.at. Vorname, Nachname, E-Mail-Adresse und Passwort sind erforderlich. Die E-Mail-Domain bestimmt deine Rolle, nicht die Reihenfolge der Registrierung. Name und E-Mail-Adresse bleiben privat."
+      "title": "Wer kann teilnehmen?",
+      "text": "Universitätsrunden nutzen Studierendenkonten mit @student.uibk.ac.at und Organisationskonten mit @organisors.uibk.ac.at. Name, E-Mail und Passwort sind erforderlich. Die Domain bestimmt die Rolle; dieses System prüft weder Immatrikulation noch Postfachinhaberschaft. Die Organisation verwaltet die Runde, Studierende stimmen ab."
     },
     "projects": {
-      "title": "Was ein Vorschlag enthält",
-      "text": "Gib deinem Projekt einen Titel mit 5 bis 120 Zeichen, eine Beschreibung mit 20 bis 2.000 Zeichen und beantrage eine Förderung zwischen 0,01 EUR und 100.000,00 EUR. Beträge können höchstens zwei Dezimalstellen haben."
+      "title": "Wer kann Projekte einreichen?",
+      "text": "Die Organisation entscheidet, ob Studierende Vorschläge einreichen oder nur Organisatoren Projekte vorbereiten. Erforderlich sind ein Titel mit 5 bis 120 Zeichen, eine Beschreibung mit 20 bis 2.000 Zeichen und ein Antrag von EUR 0,01 bis EUR 100.000,00. Bild, Link oder Anhang sind optional. Nachweise sind nur für Organisatoren sichtbar."
     },
     "reviewing": {
-      "title": "So läuft die Prüfung ab",
-      "text": "Die Organisation benennt zuerst die Runde, beschreibt die gesuchten Vorschläge und wählt ein Abstimmungsverfahren. Sie öffnet und schließt die Einreichung manuell, prüft Vorschläge und veröffentlicht ausgewählte Projekte. Die Abstimmung beginnt nach dem Einreichungsende und sperrt Rundeneinstellungen und Projekte. Jede neue Runde hat eigene Vorschläge und Stimmzettel. Ergebnisse werden erst öffentlich, nachdem die Organisation die Abstimmung geschlossen und die Ergebnisse veröffentlicht hat."
-    },
-    "funding": {
-      "title": "So funktioniert die Förderung",
-      "text": "Das Rundenbudget von 100.000 EUR wird im Verhältnis der Projektpunkte aufgeteilt. Die Beträge werden nach den größten Resten auf Cent gerundet, bei Gleichstand entscheidet die Projektreferenz. Kein Projekt erhält mehr als beantragt; überschüssiges Budget bleibt unvergeben. Ohne Stimmzettel wird keine Förderung zugeteilt. Ergebnisse werden öffentlich, nachdem die Organisation die Abstimmung geschlossen, die Ergebnisse ausgezählt und geprüft und anschließend veröffentlicht hat."
-    },
-    "privacy": {
-      "title": "Was öffentlich ist",
-      "text": "Für Abstimmende und Gäste sind nur veröffentlichte Vorschläge sichtbar. Die Organisation sieht alle Prüfzustände. Veröffentlichte Titel, Beschreibungen, beantragte Beträge und Status sind öffentlich. E-Mail-Adressen zur Anmeldung bleiben privat. Gib im öffentlichen Projekttext keine sensiblen Daten an."
+      "title": "Einreichung und Prüfung",
+      "text": "Die Organisation benennt die Runde, beschreibt das Ziel und wählt das Abstimmungsverfahren. Einreichungen werden manuell geöffnet und geschlossen. Bewertungen können bis zur Veröffentlichung geändert werden. Studierendenvorschläge müssen zuerst ausgewählt werden; Organisationsprojekte können direkt veröffentlicht werden. Abstimmende sehen nur veröffentlichte Projekte. Die Abstimmung beginnt nach Einreichungsschluss und Veröffentlichung mindestens eines Projekts."
     },
     "voting": {
-      "title": "Abstimmungsregeln",
-      "text": "Die Organisation wählt für jede Runde Einfachauswahl, Mehrfachauswahl oder Rangreihenfolge. Studierende geben jeweils einen endgültigen Stimmzettel ab. Bei Einfach- und Mehrfachauswahl erhält jedes gewählte Projekt einen Punkt. Bei der Rangreihenfolge wird jedes Projekt genau einmal gereiht und erhält N, N-1, …, 1 Punkte. Verfahren, Termine und Projekte werden beim Abstimmungsbeginn gesperrt; die Serverzeit bestimmt das Abstimmungsfenster. Nur zusammengefasste Ergebnisse werden veröffentlicht."
+      "title": "Wie Stimmen zählen",
+      "text": "Jedes Studierendenkonto kann pro Runde einen endgültigen Stimmzettel abgeben. Einzelwahl gibt einem Projekt einen Punkt. Mehrfachauswahl gibt jedem ausgewählten Projekt einen Punkt, ohne doppelte Auswahl. Bei Rangwahl erhält jedes Projekt einen eindeutigen Rang: N Projekte ergeben N, N-1, ... , 1 Punkte. Nach Prüfung und Bestätigung ist die Abgabe unveränderlich. Verfahren und Projektliste werden beim Start gesperrt. Nur offene Runden nehmen Stimmen an."
+    },
+    "public": {
+      "title": "Optionale öffentliche Abstimmung",
+      "text": "Öffentliche Abstimmung ist ein eigener Modus. Nur Organisatoren bereiten Projekte vor. Mit Link oder QR-Code kann jede Person ohne Anmeldung abstimmen, solange die Runde offen ist. Ein Stimmzettel wird je Browser gespeichert, nicht je verifizierter Person. Gelöschte Cookies, andere Browser oder Geräte können weitere Abgaben ermöglichen. Einzelne Entscheidungen werden nicht veröffentlicht."
+    },
+    "funding": {
+      "title": "Wie Förderung zugeteilt wird",
+      "text": "Das Rundenbudget beträgt EUR 100.000. Projektpunkte bestimmen proportionale Anteile. Beträge werden mit größten Resten auf Cent gerundet; gleiche Reste folgen der Projektreferenz. Zuteilungen sind auf den Antrag begrenzt. Überschüsse bleiben unzugeteilt und werden nicht umverteilt. Ohne Punkte wird nichts zugeteilt. Gleiche Punktzahlen teilen einen Rang."
+    },
+    "results": {
+      "title": "Auszählung und Veröffentlichung",
+      "text": "Die Organisation schließt die Abstimmung, zählt Stimmen, prüft die private Auszählung und veröffentlicht Ergebnisse separat. Geschlossene Abstimmungen können nicht erneut geöffnet werden. Ergebnisse bleiben bis zur Veröffentlichung verborgen. Danach sind Punkte, Zuteilungen und Restbudget ohne Anmeldung lesbar. Die Prüfung gleicht gespeicherte Summen ab, ohne einzelne Stimmen zu zeigen."
+    },
+    "privacy": {
+      "title": "Datenschutz und eigene Projekte",
+      "text": "Öffentliche Ergebnisse enthalten Summen ohne Verbindung zwischen Person und Entscheidung. Stimmzettel bleiben internen Konto- oder Browserkennungen zugeordnet; gegenüber Systembetreibern besteht keine Anonymitätsgarantie. Namen und E-Mail bleiben privat. Projekttexte und Bilder sind öffentlich: keine sensiblen Angaben eintragen. Ihre Projekte zeigt nur eigene veröffentlichte Projekte; Förderergebnisse erscheinen nach Ergebnisveröffentlichung."
     }
   },
   "ApplicationMetadata": {
@@ -229,7 +238,38 @@
       "lucilla": "Lucilla"
     }
   },
+  "ProjectReport": {"title":"Ihre Projekte","lead":"Sehen Sie Ihre veröffentlichten Projekte und deren Förderergebnisse.","navigation":"Navigation im Projektbericht","browse":"Projekte ansehen","refresh":"Aktualisieren","loading":"Ihre Projekte werden geladen...","signInNote":"Melden Sie sich an, um Ihre eigenen veröffentlichten Projekte zu sehen.","signIn":"Anmelden","error":"Ihre Projekte konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.","empty":"Sie haben noch keine veröffentlichten Projekte. Eingereichte Projekte erscheinen nach der Veröffentlichung durch die Organisation.","requested":"Beantragte Förderung","points":"Erhaltene Punkte","allocated":"Zugeteilte Förderung","full":"Der beantragte Betrag wurde vollständig zugeteilt.","partial":"Ein Teil des beantragten Betrags wurde zugeteilt.","none":"Diesem Projekt wurde keine Förderung zugeteilt.","results":"Rundenergebnisse ansehen","states":{"pending":"Ergebnisse ausstehend","published":"Ergebnisse veröffentlicht","unavailable":"Runde nicht verfügbar","unscoped":"Keine verknüpfte Abstimmungsrunde","notIncluded":"Nicht auf diesem Stimmzettel"}},
   "Voting": {
+    "verification": {"title":"Auszählung prüfen","matched":"Summen stimmen überein","mismatch":"Summen prüfen","note":"Stimmzettel zählen Abgaben; Punkte hängen vom Abstimmungsverfahren ab. Diese Prüfung gleicht gespeicherte Summen ab und ist keine unabhängige Prüfung einzelner Stimmen. Entscheidungen und Identitäten werden nicht gezeigt.","ballots":"Gezählte Stimmzettel","points":"Gesamtpunkte","allocated":"Insgesamt zugeteilt","remaining":"Verbleibendes Budget","projects":"Projektpunkte und Zuteilungen","project":"Projekt","score":"Punkte","funding":"Zugeteilt","total":"Gesamt","reconciliation":"{allocated} zugeteilt + {remaining} verbleibend = {budget} Rundenbudget.","mismatchNote":"Die angezeigten Summen stimmen nicht überein. Aktualisieren Sie und lassen Sie die Auszählung prüfen."},
+    "ballotFeedback": {"selected":"Ausgewählt","selectionCount":"{count, plural, =0 {Keine Projekte ausgewählt} one {# Projekt ausgewählt} other {# Projekte ausgewählt}}","ranksEntered":"Rangplätze eingetragen: {count} von {total}"},
+    "dashboard": {"browse":"Runden ansehen","createNote":"Erstellen Sie eine neue Förderrunde und legen Sie Vorschläge und Abstimmung fest.","browseNote":"Alle Runden, Projekte und veröffentlichten Ergebnisse an einem Ort.","currentActions":"Aktionen für die aktuelle Runde","roundListNote":"Wählen Sie eine Runde für Details oder öffnen Sie veröffentlichte Ergebnisse. Geeignete Runden können Sie hier löschen."},
+    "catalogue": { "allRounds": "Alle Runden", "chooseResults": "Wähle eine Runde, um ihre veröffentlichten Ergebnisse anzusehen.", "chooseDetails": "Wähle eine Runde, um ihre Details und Projekte anzusehen.", "recordsNote": "Verwalte Löschungen hier. Abgeschlossene Runden und leere aktuelle Entwürfe können gelöscht werden; andere Runden bleiben erhalten.", "noResults": "Es wurden noch keine Abstimmungsergebnisse veröffentlicht.", "noRounds": "Es sind keine Runden verfügbar.", "chooseAnother": "Andere Runde wählen", "allResults": "Alle Ergebnisse ansehen", "sharingClosed": "Abstimmungslinks können nur während einer geöffneten öffentlichen Abstimmung geteilt werden.", "projects": "Projekte", "requested": "Beantragte Förderung: {amount}", "noProjects": "Zu dieser Runde wurden noch keine Projekte hinzugefügt." },
+    "menu": {"title":"Rundenaktionen","proposals":"Vorschläge verwalten","share":"Abstimmungslink teilen","history":"Runden ansehen","publicOnly":"QR-Codes können für öffentliche Abstimmungsrunden geteilt werden.","deleteNote":"Eine leere Runde kann gelöscht werden, bevor Vorschläge oder Stimmen hinzugefügt wurden.","noRecords":"Es sind keine abgeschlossenen Runden verfügbar."},
+    "public": {
+      "ballots": "Abgegebene Stimmen",
+      "chooseAudience": "Zugang zur Abstimmung",
+      "audiences": {
+        "university": "Universitätsabstimmung",
+        "public": "Öffentliche Abstimmung"
+      },
+      "organiserOnly": "Alle können ohne Anmeldung abstimmen. Nur Organisator:innen können Vorschläge hinzufügen; Einreichungen von Studierenden sind deaktiviert.",
+      "description": "Beschreibung der Runde (optional)",
+      "title": "Öffentliche Abstimmung",
+      "noSignIn": "Stimme über diese Projekte ab, ohne ein Konto anzulegen oder dich anzumelden.",
+      "browserLimit": "Eine Stimme pro Browser, gespeichert mit einem Cookie. Andere Browser oder Geräte können separat abstimmen.",
+      "saved": "Deine Stimme für diese Runde wurde in diesem Browser erfasst.",
+      "shareTitle": "Öffentliche Abstimmung teilen",
+      "beforeOpening": "Teile diesen QR-Code oder Link. Gäste können abstimmen, sobald du die Abstimmung öffnest.",
+      "shareNote": "Scanne den QR-Code oder öffne den Link, um diese Runde aufzurufen.",
+      "qrLabel": "QR-Code für {title}",
+      "linkLabel": "Link zur öffentlichen Abstimmung",
+      "copy": "Link kopieren",
+      "copied": "Link kopiert.",
+      "copyFailed": "Markiere den Link oben und kopiere ihn manuell.",
+      "openLink": "Öffentliche Abstimmung öffnen",
+      "networkNote": "Öffne diese App vor dem Teilen des QR-Codes über eine Netzwerkadresse, die Handys erreichen können. Ein localhost-Link funktioniert nur auf diesem Computer.",
+      "modeLabel": "Zugang zur Abstimmung: {mode}"
+    },
     "title": "Abstimmung für Studierende",
     "lead": "Stimme über die veröffentlichten Projekte deiner Runde ab. Jede studierende Person kann pro Runde einen endgültigen Stimmzettel abgeben.",
     "loading": "Abstimmungsrunde wird geladen …",
@@ -320,6 +360,10 @@
     "historyTitle": "Veröffentlichte Runden",
     "currentRound": "Aktuelle Runde ansehen",
     "errors": {
+      "audience-locked": "Der Zugang zur Abstimmung kann nach dem Erstellen der Runde nicht geändert werden.",
+      "public-round-required": "Für diese Runde ist ein Universitätskonto erforderlich. Verwende die Universitätsabstimmung.",
+      "public-voting-required": "Verwende den öffentlichen Abstimmungslink für diese Runde.",
+      "browser-session-required": "Aktiviere Cookies und lade diese Seite vor der Abstimmung neu.",
       "invalid-ballot": "Wähle gültige Projekte ohne Dopplungen. Bei Einfachauswahl ist genau ein Projekt erforderlich; bei Rangreihenfolge muss jedes Projekt einen eindeutigen Platz erhalten.",
       "already-voted": "Dein Stimmzettel wurde bereits erfasst. Du kannst in derselben Runde nicht zweimal abstimmen.",
       "voting-not-open": "Die Abstimmung ist nicht offen. Die Organisation hat die Runde möglicherweise geschlossen oder die Frist ist abgelaufen.",
@@ -386,7 +430,7 @@
     "confirmDeleteRound": "Ja, Rundendaten löschen",
     "roundDeleted": "Die abgeschlossene Runde und ihre zugehörigen Daten wurden gelöscht.",
     "clarity": {
-      "workspaceLead": "Verwalte den aktuellen Abschnitt deiner Runde.",
+      "workspaceLead": "Wähle eine Option, um deine Förderrunde zu verwalten.",
       "manageTab": "Förderrunde verwalten",
       "titleHint": "Zum Beispiel Sommer 2026.",
       "briefHint": "Ein kurzes öffentliches Thema oder Kriterien. Höchstens 2.000 Zeichen.",
@@ -428,6 +472,11 @@
       "publishTitle": "Bereit, die Ergebnisse zu teilen?",
       "publishNote": "Veröffentliche die geprüfte Auszählung, damit Studierende die Ergebnisse sehen können. Die Stimmzettel werden dabei nicht erneut ausgezählt.",
       "titles": {
+        "proposals": "Vorschläge verwalten",
+        "share": "Öffentliche Abstimmung teilen",
+        "history": "Runden ansehen",
+        "close": "Abstimmung schließen",
+        "delete": "Leere Runde löschen",
         "settings": "Rundeneinstellungen",
         "details": "Rundendetails",
         "testing": "Testwerkzeuge",
@@ -685,6 +734,9 @@
     "empty": "Für diese Quelle sind keine Runden verfügbar."
   },
   "Proposals": {
+    "myProjects": "Ihre Projekte",
+    "roundActions": { "results": "Ergebnisse ansehen", "vote": "Über Projekte abstimmen", "signIn": "Zum Abstimmen anmelden", "manage": "Abstimmung verwalten", "pending": "Ergebnisse folgen", "notOpen": "Abstimmung nicht geöffnet", "scheduled": "Abstimmung öffnet bald", "forRound": "{action}: {title}" },
+    "roundGroups": { "projectCount": "{count, plural, one {# Projekt} other {# Projekte}}", "otherProjects": "Weitere veröffentlichte Projekte", "loadError": "Die Titel der Förderrunden konnten nicht geladen werden. Bitte versuche es erneut." },
     "attachmentSaveError": "Die Speicherung deines Vorschlags samt Belegdatei konnte nicht bestätigt werden. Dein Formular bleibt erhalten. Prüfe deine Verbindung und aktualisiere die Seite vor einem erneuten Versuch.",
     "title": "Projektvorschläge",
     "intro": "Stelle dein Projekt vor und beantrage Fördermittel für die universitäre Runde. Veröffentlichte Vorschläge sind öffentlich; gib im Projekttext keine persönlichen Daten an.",

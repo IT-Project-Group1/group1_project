@@ -1,13 +1,15 @@
 import type { AccountSession } from "@/lib/account";
-import type { Proposal, ProposalEvidence, ProposalProvider } from "./provider";
+import type { Proposal, ProposalEvidence, ProposalProvider, ProposalRound } from "./provider";
 import { splitProposalInput } from "./validation";
 import { imageContentType, imagePath, validImageUpload } from "./image-validation";
 import { canSubmitProposal, type ProposalSource } from "@/lib/proposal-source";
 import { evidenceFile, validEvidenceUpload } from "./evidence-file";
 
 /** Offline reference only. Empty unless a test explicitly supplies records and a session. */
-export function createFixtureProposalProvider(seed: Proposal[] = [], session: () => AccountSession | null = () => null, source: () => ProposalSource = () => "students"): ProposalProvider {
+export function createFixtureProposalProvider(seed: Proposal[] = [], session: () => AccountSession | null = () => null, source: () => ProposalSource = () => "students", rounds: ProposalRound[] = [], ownership: Record<string, string> = {}): ProposalProvider {
   const proposals = structuredClone(seed);
+  const catalogue = structuredClone(rounds);
+  const authors = new Map(Object.entries(ownership));
   let sequence = 0;
   const images = new Map<string, Uint8Array>();
   const evidence = new Map<string, ProposalEvidence>();
@@ -17,6 +19,12 @@ export function createFixtureProposalProvider(seed: Proposal[] = [], session: ()
   const emit = () => listeners.forEach(next => next(visible()));
   return {
     source: "fixture",
+    listMine() {
+      const account = session();
+      if (!account) return Promise.reject(new Error("proposal_membership_required"));
+      return Promise.resolve(structuredClone(proposals.filter(proposal => proposal.status === "published" && authors.get(proposal.id) === account.id)));
+    },
+    watchRounds(next) { next(structuredClone(catalogue)); return () => {}; },
     evidence(id) {
       if (session()?.role !== "organiser") return Promise.reject(new Error("proposal_organiser_required"));
       return Promise.resolve(structuredClone(evidence.get(id) ?? null));
@@ -48,6 +56,7 @@ export function createFixtureProposalProvider(seed: Proposal[] = [], session: ()
       if (supporting || attachment) evidence.set(id, { ...supporting, ...(attachment ? { file: evidenceFile(id, attachment) } : {}) });
       if (attachment) attachments.set(id, new Uint8Array(attachment.bytes));
       proposals.push(proposal);
+      authors.set(id, session()!.id);
       emit();
       return Promise.resolve(structuredClone(proposal));
     },

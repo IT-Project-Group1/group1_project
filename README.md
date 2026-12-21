@@ -173,25 +173,33 @@ Each browser session has one active signed-in account. Use a separate browser pr
 
 ## 11. Organiser workflow
 
+Manage Funding Round opens two cards: Create Round and Browse Rounds. Browse Rounds combines every round, its details, direct published results links and eligible deletion controls. Choose Another Round returns organisers to this combined list. Current Round Actions appear separately while a round is in progress, with proposal preparation, settings, opening or closing voting, counting and reviewing, and separate result publication available as appropriate. Public QR sharing appears only while voting is open, including on bookmarked sharing screens. Existing public links cannot accept votes after closure. Completed rounds and the empty current draft can be deleted from Browse Rounds after confirmation. The current round must be completed before another is created.
+
 1. Sign in as an organiser and open Manage Funding Round.
 2. Create the round and enter its title and optional description.
-3. Choose whether student proposals are allowed. This choice stays fixed after creation.
+3. Choose University voting or Public voting first. In University voting, choose whether student proposals are allowed. Public voting always uses organiser-added proposals. Voting access and proposal source stay fixed after creation.
 4. Choose the voting method: single choice, multiple selection or ranked voting.
 5. If student proposals are allowed, open submissions, receive proposals, then close submissions.
 6. If student proposals are not allowed, add the projects as an organiser, then finish project preparation.
 7. Review projects and publish the projects that should appear in voting. Published projects are locked.
 8. Use Continue to voting setup to return to the round controls.
 9. Finish submissions or project preparation before opening voting. At least one project must be published.
-10. Open voting and allow eligible students to submit their ballots.
+10. Open voting. Eligible students sign in for University voting. For Public voting, share the generated QR code or public link; visitors vote without signing in.
 11. Close voting when participation is finished.
 12. Select Count votes and privately review the scores and funding.
 13. Continue to publication and use the separate Publish results action to make the reviewed results public.
 
 Counting does not publish the results. Students and visitors cannot see the private count before publication. Do not use any temporary testing tools if you want to keep the workspace limited to manually created projects.
 
+Public voting records one ballot per browser per round using an HttpOnly cookie. Cookies must be enabled. Clearing cookies, using private browsing or switching browsers or devices can allow another vote; this mode does not verify one vote per person. Public voting does not create accounts or replace an existing login. Guests can see results at the same link after publication.
+
+For a QR code to work on a phone, the phone must be able to reach the running website. On the same local network, open the organiser page using the computer's Network address shown by Next.js before sharing the QR code. Keep the website and Firebase services running on that computer and allow the website port through its firewall if needed. A localhost or 127.0.0.1 QR link points to the scanning device itself and cannot share this computer's website. Public voting and its project pictures use the website server, so phones do not need direct access to Firebase emulator ports. This local setup does not publish the app on the internet.
+
 ## 12. Student workflow
 
 Students can read the ground rules, browse published projects and vote when the organiser opens voting. They can submit proposals only when the round allows student proposals and submissions are open. A proposal can include an optional JPEG, PNG or WebP picture. Optional supporting evidence can include a website link and one PDF, JPEG, PNG or WebP attachment up to 5 MB. Supporting evidence remains private to organisers, including after publication; it is separate from the public project picture.
+
+Browse Projects provides a direct action beside each funding round: vote while voting is open, view results after publication, or a pending status while results are unavailable. Public rounds open their guest ballot directly. University guests go straight to student sign-in and return to the selected round after signing in or creating an account. Published results also appear immediately when students open the voting page for that round.
 
 An eligible student can submit one final ballot per round. Submitted ballots cannot be edited or submitted again. Results become visible after the organiser publishes them.
 

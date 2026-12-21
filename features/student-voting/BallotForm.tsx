@@ -2,19 +2,22 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { Button, Card, Input } from "@/components/brand";
+import Image from "next/image";
+import { Badge, Button, Card, Input } from "@/components/brand";
 import { ConfirmationDialog } from "@/components/ConfirmationDialog";
 import { ProposalPicture } from "@/features/project-proposals";
 import { validChoices } from "./logic";
 import type { VotingProvider, VotingRound } from "./provider";
+import styles from "./BallotForm.module.css";
 
-export function BallotForm({ round, provider, enabled, saved }: { round: VotingRound; provider: VotingProvider; enabled: boolean; saved: () => void }) {
+export function BallotForm({ round, provider, enabled, saved, publicVoting = false }: { round: VotingRound; provider: Pick<VotingProvider, "cast">; enabled: boolean; saved: () => void; publicVoting?: boolean }) {
   const t = useTranslations("Voting");
   const [choices, setChoices] = useState<string[]>([]), [ranks, setRanks] = useState<Record<string, string>>({});
   const [pending, setPending] = useState<string[] | null>(null), [busy, setBusy] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const lock = useRef(false);
+  const enteredRanks = round.projectIds.filter(id => Number.isInteger(Number(ranks[id])) && Number(ranks[id]) >= 1 && Number(ranks[id]) <= round.projectIds.length).length;
   function review(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!enabled || submitted || lock.current) return;
@@ -48,15 +51,19 @@ export function BallotForm({ round, provider, enabled, saved }: { round: VotingR
           {round.method === "ranked" ? <>
             <h3 className="break-words">{project.title}</h3>
             <Input id={`rank-${project.id}`} type="number" inputMode="numeric" min={1} max={round.projects.length} step={1} label={t("rankFor", { title: project.title })} required value={ranks[project.id] ?? ""} onChange={event => { setRanks({ ...ranks, [project.id]: event.target.value }); setError(null); }} />
-          </> : <label className="flex min-h-11 cursor-pointer items-start gap-3">
+          </> : <label className={styles.choice} data-selected={choices.includes(project.id)}>
             <input type={round.method === "single" ? "radio" : "checkbox"} name="projects" value={project.id} className="mt-1 h-5 w-5 shrink-0" checked={choices.includes(project.id)} onChange={event => {
               setChoices(round.method === "single" ? [project.id] : event.target.checked ? [...choices, project.id] : choices.filter(id => id !== project.id)); setError(null);
-            }} /><span className="break-words font-semibold">{project.title}</span>
+            }} /><span className="min-w-0 grow break-words font-semibold">{project.title}</span>
+            {choices.includes(project.id) && <Badge tone="success">{t("ballotFeedback.selected")}</Badge>}
           </label>}
-          <details><summary className="min-h-11 cursor-pointer py-2">{t("projectDetails")}</summary>{project.image && <ProposalPicture image={project.image} title={project.title} />}<p className="break-words whitespace-pre-wrap">{project.description}</p></details>
+          <details><summary className="min-h-11 cursor-pointer py-2">{t("projectDetails")}</summary>{project.image && (publicVoting ? <Image src={`/api/voting/public/image?round=${encodeURIComponent(round.id)}&project=${encodeURIComponent(project.id)}`} alt={project.title} width={project.image.width} height={project.image.height} unoptimized className="h-auto max-h-80 w-full object-contain" /> : <ProposalPicture image={project.image} title={project.title} />)}<p className="break-words whitespace-pre-wrap">{project.description}</p></details>
         </Card>)}
       </fieldset>
-      <div><Button type="submit" disabled={!enabled || busy || submitted}>{t(busy || submitted ? "working" : "reviewBallot")}</Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="oc-hint m-0" role="status" aria-live="polite" aria-atomic="true">{t(round.method === "ranked" ? "ballotFeedback.ranksEntered" : "ballotFeedback.selectionCount", { count: round.method === "ranked" ? enteredRanks : choices.length, total: round.projectIds.length })}</p>
+        <Button type="submit" disabled={!enabled || busy || submitted}>{t(busy || submitted ? "working" : "reviewBallot")}</Button>
+      </div>
       {error && <p role="alert">{t(`errors.${error}`)}</p>}
     </form>
     <ConfirmationDialog open={pending !== null} title={t("confirmBallotTitle")} description={t("confirmBallotText")} confirmLabel={t(busy ? "working" : "submitFinalBallot")} cancelLabel={t("backToBallot")} busy={busy} confirm={() => void confirm()} cancel={() => { if (!busy) setPending(null); }}>

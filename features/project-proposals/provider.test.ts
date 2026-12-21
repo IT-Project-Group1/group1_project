@@ -8,6 +8,21 @@ const input = { title: "Student meals", description: "A proposal to provide more
 const owner: AccountSession = { id: "owner", email: "owner@organisors.uibk.ac.at", firstName: "Test", lastName: "Owner", role: "organiser" };
 
 describe("proposal review and publication", () => {
+  it("reports only the current account's published projects without exposing ownership fields", async () => {
+    let account: AccountSession | null = { ...owner, id: "student", role: "participant" };
+    const provider = createFixtureProposalProvider([], () => account);
+    const mine = await provider.submit(input);
+    account = { ...owner, id: "other" };
+    const other = await provider.submit(input);
+    await provider.review(mine.id, "shortlisted"); await provider.publish(mine.id);
+    await provider.review(other.id, "shortlisted"); await provider.publish(other.id);
+    account = { ...owner, id: "student", role: "participant" };
+    await provider.submit(input);
+    expect(await provider.listMine()).toEqual([{ ...mine, status: "published" }]);
+    expect((await provider.listMine())[0]).not.toHaveProperty("creatorUid");
+    account = null;
+    await expect(provider.listMine()).rejects.toThrow("proposal_membership_required");
+  });
   it("keeps supporting uploads private after publication and returns isolated file bytes", async () => {
     let account: AccountSession | null = { ...owner, role: "participant" };
     const provider = createFixtureProposalProvider([], () => account);

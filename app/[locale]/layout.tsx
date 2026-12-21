@@ -38,7 +38,7 @@ export default async function LocaleLayout({
         <link rel="stylesheet" href={FONTS_URL} />
       </head>
       <body>
-        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Proposals: messages.Proposals, Voting: messages.Voting }}>
+        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Proposals: messages.Proposals, Voting: messages.Voting, ProjectReport: messages.ProjectReport }}>
           <AccountProvider>
           <PageShell homeLabel={t("home")} footerNote={t("footer")} footerContent={<ApplicationFooter locale={locale} />} headerEnd={<HeaderControls />}>
             <VisualMotion>{children}</VisualMotion>

@@ -4,6 +4,7 @@ import { proposalCollectionActive } from "@/lib/round-timing";
 import type { Ballot, VotingProject, VotingProvider, VotingResults, VotingRound } from "./provider";
 import { calculateResults, validChoices, validConfiguration, VotingError, votingState } from "./logic";
 import { demoProposals } from "./demo-proposals";
+import { roundReferences } from "./round-navigation";
 
 /** Empty offline reference; tests supply accounts, published projects and schedule explicitly. */
 export function createFixtureVotingProvider(options: {
@@ -12,6 +13,7 @@ export function createFixtureVotingProvider(options: {
   projects: () => VotingProject[];
   now?: () => number;
   budgetCents?: number;
+  browserId?: string;
 }): VotingProvider {
   const now = options.now ?? Date.now;
   const records = new Map<string, { round: VotingRound; ballots: Map<string, Ballot>; results: VotingResults | null; countedResults: VotingResults | null }>();
@@ -24,20 +26,39 @@ export function createFixtureVotingProvider(options: {
     return schedule;
   }
   return {
+    loadPublic(roundId) { return Promise.resolve().then(() => {
+      const record = records.get(roundId);
+      if (!record || record.round.deletionPending) throw new VotingError("round-not-found");
+      if (record.round.audience !== "public") throw new VotingError("public-round-required");
+      return structuredClone({ round: record.round, ballot: record.ballots.get(`public_${options.browserId ?? "fixture-browser"}`) ?? null,
+        results: record.round.status === "published" ? record.results : null });
+    }); },
+    castPublic(roundId, choices) { return Promise.resolve().then(() => {
+      const record = records.get(roundId), id = `public_${options.browserId ?? "fixture-browser"}`;
+      if (!record) throw new VotingError("round-not-found");
+      if (record.round.audience !== "public") throw new VotingError("public-round-required");
+      if (record.ballots.has(id)) throw new VotingError("already-voted");
+      if (votingState(record.round, now()) !== "open") throw new VotingError("voting-not-open");
+      if (!validChoices(record.round.method, record.round.projectIds, choices)) throw new VotingError("invalid-ballot");
+      const ballot = { choices: [...choices], castAt: now() };
+      record.ballots.set(id, ballot); return structuredClone(ballot);
+    }); },
     load(roundId) {
       const record = records.get(roundId ?? current ?? "");
       const account = options.account();
+      const rounds = roundReferences([...records.values()].map(record => record.round), account?.role === "organiser", current);
       const history = [...records.values()].filter(value => value.round.status === "published").map(value => ({ id: value.round.id, title: value.round.title }));
       if (roundId && !record) return Promise.reject(new VotingError("round-not-found"));
       return Promise.resolve(structuredClone({ round: record?.round ?? null,
         ballot: account?.role === "participant" ? record?.ballots.get(account.id) ?? null : null,
         results: record?.round.status === "published" ? record.results : null,
-        countedResults: account?.role === "organiser" && record?.round.status === "closed" ? record.countedResults : null, history, currentRoundId: current }));
+        countedResults: account?.role === "organiser" && record?.round.status === "closed" ? record.countedResults : null, history, rounds, currentRoundId: current }));
     },
     cast(roundId, choices) {
       const account = options.account(), record = records.get(roundId);
       if (account?.role !== "participant") return Promise.reject(new VotingError("student-required"));
       if (!record) return Promise.reject(new VotingError("round-not-found"));
+      if (record.round.audience === "public") return Promise.reject(new VotingError("public-voting-required"));
       if (record.ballots.has(account.id)) return Promise.reject(new VotingError("already-voted"));
       if (votingState(record.round, now()) !== "open") return Promise.reject(new VotingError("voting-not-open"));
       if (!validChoices(record.round.method, record.round.projectIds, choices)) return Promise.reject(new VotingError("invalid-ballot"));
@@ -53,7 +74,7 @@ export function createFixtureVotingProvider(options: {
           if (!configuration || !validConfiguration(configuration)) throw new VotingError("invalid-configuration");
           if (current && records.get(current)!.round.status !== "published") throw new VotingError("finish-current-round");
           current = `round-${++sequence}`;
-          records.set(current, { round: { id: current, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", proposalSource: configuration.proposalSource ?? "students", method: configuration.method, status: "draft",
+          records.set(current, { round: { id: current, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", audience: configuration.audience ?? "university", proposalSource: configuration.audience === "public" ? "organisers" : configuration.proposalSource ?? "students", method: configuration.method, status: "draft",
             manualVoting: true, opensAt: 1, closesAt: 253402300799999,
             budgetCents: options.budgetCents ?? 10_000_000, projectIds: [], projects: [] }, ballots: new Map(), results: null, countedResults: null });
           return Promise.resolve(current);
@@ -85,6 +106,7 @@ export function createFixtureVotingProvider(options: {
         } else if (action === "configure") {
           if (record.round.status !== "draft") throw new VotingError("method-locked");
           if (!configuration || !validConfiguration(configuration)) throw new VotingError("invalid-configuration");
+          if (configuration.audience !== undefined && configuration.audience !== (record.round.audience ?? "university")) throw new VotingError("audience-locked");
           if (configuration.proposalSource !== undefined && configuration.proposalSource !== (record.round.proposalSource ?? "students")) throw new VotingError("proposal-source-locked");
           record.round = { ...record.round, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", method: configuration.method };
         } else if (action === "open") {

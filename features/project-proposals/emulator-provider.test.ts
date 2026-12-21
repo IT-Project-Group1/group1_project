@@ -9,6 +9,34 @@ import { createEmulatorProposalProvider } from "./emulator-provider";
 const input = { title: "Student meals", description: "A proposal to provide more affordable meals for students.", requestedCents: 250000 };
 
 describe("account-backed proposal storage", () => {
+  it("scopes the personal published-project query to the authenticated UID", async () => {
+    mocks.current.mockResolvedValue({ id: "student", role: "participant" });
+    mocks.list.mockResolvedValue({ docs: [] });
+    const provider = createEmulatorProposalProvider();
+    expect(await provider.listMine()).toEqual([]);
+    expect(mocks.where).toHaveBeenCalledWith("status", "==", "published");
+    expect(mocks.where).toHaveBeenCalledWith("creatorUid", "==", "student");
+    mocks.current.mockResolvedValue(null);
+    await expect(provider.listMine()).rejects.toThrow("proposal_membership_required");
+    expect(mocks.list).toHaveBeenCalledOnce();
+  });
+  it("streams server-confirmed round titles, reports invalid data and unsubscribes", () => {
+    const stop = vi.fn(), next = vi.fn(), error = vi.fn();
+    mocks.collection.mockReturnValue("round-catalogue");
+    mocks.snapshot.mockReturnValue(stop);
+    const unsubscribe = createEmulatorProposalProvider().watchRounds(next, error);
+    expect(mocks.collection).toHaveBeenCalledWith({}, "givingVotingRounds");
+    const receive = mocks.snapshot.mock.calls[0][2];
+    const docs = [{ id: "summer", data: () => ({ title: "Summer projects", opensAt: 10 }) }];
+    receive({ metadata: { fromCache: true, hasPendingWrites: false }, docs });
+    receive({ metadata: { fromCache: false, hasPendingWrites: true }, docs });
+    expect(next).not.toHaveBeenCalled();
+    receive({ metadata: { fromCache: false, hasPendingWrites: false }, docs });
+    expect(next).toHaveBeenLastCalledWith([{ id: "summer", title: "Summer projects", opensAt: 10 }]);
+    receive({ metadata: { fromCache: false, hasPendingWrites: false }, docs: [{ id: "bad", data: () => ({ title: 12 }) }] });
+    expect(error).toHaveBeenCalledOnce();
+    unsubscribe(); expect(stop).toHaveBeenCalledOnce();
+  });
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.services.mockReturnValue({ db: {} });

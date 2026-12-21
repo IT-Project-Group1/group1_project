@@ -4,6 +4,8 @@ export function isVotingMethod(value: unknown): value is VotingMethod { return v
 export function validConfiguration(value: RoundConfiguration) {
   return typeof value.title === "string" && value.title.trim().length >= 3 && value.title.trim().length <= 120 && isVotingMethod(value.method)
     && (value.proposalSource === undefined || value.proposalSource === "students" || value.proposalSource === "organisers")
+    && (value.audience === undefined || value.audience === "university" || value.audience === "public")
+    && (value.audience !== "public" || value.proposalSource !== "students")
     && (value.proposalBrief === undefined || (typeof value.proposalBrief === "string" && value.proposalBrief.trim().length <= 2000));
 }
 export function validChoices(method: VotingMethod, projectIds: string[], choices: unknown): choices is string[] {

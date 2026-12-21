@@ -34,6 +34,17 @@ export function decodeValue(value: Value): unknown {
   if ("mapValue" in value) return decodeFields(value.mapValue?.fields ?? {});
   throw new Error("unsupported_firestore_value");
 }
+export async function downloadPublicProjectImage(path: string, fetchImpl: typeof fetch = fetch) {
+  if (!emulatorsEnabled() || FIREBASE_DEMO_PROJECT_ID !== "demo-oc-innsbruck" || FIREBASE_EMULATOR_HOSTS.storage.host !== "127.0.0.1") throw new VotingServerError("emulator-only", 503);
+  if (!/^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(path)) throw new VotingServerError("image-not-found", 404);
+  const response = await fetchImpl(`http://127.0.0.1:${FIREBASE_EMULATOR_HOSTS.storage.port}/v0/b/${FIREBASE_DEMO_PROJECT_ID}.appspot.com/o/${encodeURIComponent(path)}?alt=media`, {
+    headers: { Authorization: "Bearer owner" }, cache: "no-store", signal: AbortSignal.timeout(15000),
+  });
+  if (!response.ok) throw new VotingServerError("image-not-found", response.status === 404 ? 404 : 503);
+  const bytes = new Uint8Array(await response.arrayBuffer());
+  if (bytes.length > 2 * 1024 * 1024) throw new VotingServerError("image-not-found", 404);
+  return bytes;
+}
 function decodeFields(fields: Record<string, Value>) { return Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, decodeValue(value)])); }
 function stored(value: { name: string; fields?: Record<string, Value>; updateTime: string }): StoredDocument {
   return { id: value.name.slice(value.name.lastIndexOf("/") + 1), data: decodeFields(value.fields ?? {}), updateTime: value.updateTime };

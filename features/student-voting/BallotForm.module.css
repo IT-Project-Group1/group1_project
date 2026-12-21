@@ -1,0 +1,28 @@
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: var(--oc-space-3);
+  min-height: 44px;
+  padding: var(--oc-space-3);
+  border-radius: var(--oc-radius-base);
+  cursor: pointer;
+}
+
+.choice[data-selected="true"] {
+  background: var(--oc-green-tint);
+}
+
+.choice input {
+  accent-color: var(--oc-purple);
+}
+
+.choice > :global(.oc-badge) {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.choice:focus-within {
+  outline: 2px solid var(--oc-purple);
+  outline-offset: 2px;
+}

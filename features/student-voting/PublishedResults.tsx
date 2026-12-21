@@ -5,8 +5,9 @@ import { Badge, Card } from "@/components/brand";
 import type { VotingResults } from "./provider";
 import { rankResults, type RankedResult } from "./result-ranking";
 import styles from "./PublishedResults.module.css";
+import { CountVerification } from "./CountVerification";
 
-export function PublishedResults({ results, compact = false, review = false }: { results: VotingResults; compact?: boolean; review?: boolean }) {
+export function PublishedResults({ results, compact = false, review = false, publicVoting = false }: { results: VotingResults; compact?: boolean; review?: boolean; publicVoting?: boolean }) {
   const t = useTranslations("Voting"), format = useFormatter();
   const rows = rankResults(results);
   const leaders = rows.filter(row => row.rank !== null && row.rank <= 3);
@@ -19,11 +20,12 @@ export function PublishedResults({ results, compact = false, review = false }: {
   return <section aria-labelledby="voting-results" className={styles.section}>
     <h2 id="voting-results" className="sr-only">{t(review ? "counting.review" : "ranking.title")}</h2>
     <dl className={styles.summary}>
-      <div><dt>{t("ranking.ballots")}</dt><dd>{format.number(results.ballotCount)}</dd></div>
+      <div><dt>{t(publicVoting ? "public.ballots" : "ranking.ballots")}</dt><dd>{format.number(results.ballotCount)}</dd></div>
       <div><dt>{t("ranking.budget")}</dt><dd>{money(results.budgetCents)}</dd></div>
       <div><dt>{t("remainingBudget.title")}</dt><dd>{money(results.unallocatedCents)}</dd></div>
       <div><dt>{t("ranking.fundedProjects")}</dt><dd>{format.number(results.rows.filter(row => row.fundingCents > 0).length)}</dd></div>
     </dl>
+    <CountVerification results={results} review={review} />
     {leaders.length ? <>
       <p className="m-0">{t("ranking.fundingNote")}</p>
       <ol className={styles.leaders} aria-label={t("ranking.leadingProjects")}>

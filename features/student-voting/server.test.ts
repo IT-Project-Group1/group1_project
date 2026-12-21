@@ -61,6 +61,24 @@ function deletionStore() {
   return s;
 }
 describe("trusted voting round management", () => {
+  it("creates public rounds with organiser-only proposals and locks audience changes", async () => {
+    const s = store();
+    const configuration = { title: "Community round", audience: "public", method: "approval" };
+    const id = await manageVotingRound(s.api, { action: "create", configuration });
+    expect(s.docs.get(`givingVotingRounds/${id}`)?.data).toMatchObject({ audience: "public", proposalSource: "organisers", includeLegacyProposals: false });
+    expect(s.docs.get("givingRoundSchedules/university")?.data).toMatchObject({ proposalSource: "organisers", submissionsEnabled: true });
+    await expect(manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { ...configuration, audience: "university" } })).rejects.toMatchObject({ code: "audience-locked" });
+    await expect(manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { ...configuration, proposalSource: "students" } })).rejects.toMatchObject({ code: "invalid-configuration" });
+    await manageVotingRound(s.api, { action: "configure", roundId: id, configuration: { title: "Updated community round", method: "ranked" } });
+    expect(s.docs.get(`givingVotingRounds/${id}`)?.data).toMatchObject({ audience: "public", proposalSource: "organisers", method: "ranked" });
+  });
+  it("rejects unknown audiences and public student submissions without writing", async () => {
+    const s = store(), before = structuredClone([...s.docs]);
+    for (const configuration of [{ title: "Invalid public round", method: "single", audience: "public", proposalSource: "students" }, { title: "Invalid access", method: "single", audience: "anyone" }]) {
+      await expect(manageVotingRound(s.api, { action: "create", configuration })).rejects.toMatchObject({ code: "invalid-configuration" });
+    }
+    expect([...s.docs]).toEqual(before);
+  });
   it.each(["students", "organisers"] as const)("persists the %s project source and locks it after creation", async proposalSource => {
     const s = store();
     const configuration = { title: "Interview round", method: "single" as const, proposalSource };

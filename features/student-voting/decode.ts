@@ -4,6 +4,8 @@ import type { Ballot, VotingResults, VotingRound } from "./provider";
 export function decodeRound(id: string, data: Record<string, unknown>): VotingRound {
   const round = { ...data, id } as unknown as VotingRound;
   if (!isVotingMethod(round.method) || !["draft", "open", "closed", "published"].includes(round.status)
+    || (round.audience !== undefined && round.audience !== "university" && round.audience !== "public")
+    || (round.audience === "public" && round.proposalSource !== "organisers")
     || (round.proposalSource !== undefined && round.proposalSource !== "students" && round.proposalSource !== "organisers")
     || (round.proposalBrief !== undefined && (typeof round.proposalBrief !== "string" || round.proposalBrief.length > 2000))
     || (round.manualVoting !== undefined && typeof round.manualVoting !== "boolean")

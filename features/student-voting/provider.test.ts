@@ -14,6 +14,39 @@ function setup() {
   return { provider, projects, account: (value: AccountSession | null) => { account = value; }, time: (value: number) => { time = value; } };
 }
 describe("one final student ballot per configurable round", () => {
+  it("exposes a separate all-round catalogue to organisers and only published choices to students", async () => {
+    const s = setup(), first = await s.provider.manage("create", undefined, { title: "Earlier round", method: "single" });
+    await s.provider.manage("open", first); await s.provider.manage("close", first); await s.provider.manage("count", first); await s.provider.manage("publish", first);
+    const second = await s.provider.manage("create", undefined, { title: "New round", method: "approval" });
+    expect((await s.provider.load()).rounds.map(ref => ref.id)).toEqual([second, first]);
+    s.account(student); expect((await s.provider.load()).rounds.map(ref => ref.id)).toEqual([first]);
+    expect((await s.provider.load(first)).results).not.toBeNull();
+    s.account(owner); expect((await s.provider.load(second)).round?.status).toBe("draft");
+  });
+  it.each(["single", "approval", "ranked"] as const)("supports public %s voting without accounts and publishes only after review", async method => {
+    const s = setup();
+    const id = await s.provider.manage("create", undefined, { title: "Open community round", method, audience: "public" });
+    expect((await s.provider.load()).round).toMatchObject({ audience: "public", proposalSource: "organisers" });
+    await s.provider.manage("open", id); s.account(null);
+    const choices = method === "single" ? ["a"] : method === "approval" ? ["a", "b"] : ["b", "a", "c"];
+    await s.provider.castPublic(id, choices);
+    expect((await s.provider.loadPublic(id)).ballot?.choices).toEqual(choices);
+    await expect(s.provider.castPublic(id, choices)).rejects.toMatchObject({ code: "already-voted" });
+    s.account(student);
+    await expect(s.provider.cast(id, choices)).rejects.toMatchObject({ code: "public-voting-required" });
+    await expect(s.provider.castPublic(id, choices)).rejects.toMatchObject({ code: "already-voted" });
+    s.account(owner); await s.provider.manage("close", id); await s.provider.manage("count", id);
+    expect((await s.provider.loadPublic(id)).results).toBeNull();
+    await s.provider.manage("publish", id); s.account(null);
+    expect((await s.provider.loadPublic(id)).results?.ballotCount).toBe(1);
+  });
+  it("refuses public access to university rounds and unavailable sandbox endpoints", async () => {
+    const s = setup(), id = await s.provider.manage("create", undefined, { title: "University only", method: "single" });
+    await expect(s.provider.loadPublic(id)).rejects.toMatchObject({ code: "public-round-required" });
+    await expect(s.provider.castPublic(id, ["a"])).rejects.toMatchObject({ code: "public-round-required" });
+    await expect(createApiVotingProvider().loadPublic(id)).rejects.toThrow("student_voting_api_unavailable");
+    await expect(createApiVotingProvider().castPublic(id, ["a"])).rejects.toThrow("student_voting_api_unavailable");
+  });
   it("lets only an organiser remove an empty draft and create a fresh round", async () => {
     const s = setup(); s.projects.splice(0);
     const id = await s.provider.manage("create", undefined, { title: "Empty draft", method: "single" });

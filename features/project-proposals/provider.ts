@@ -15,6 +15,12 @@ export type ProposalStatus = "submitted" | "shortlisted" | "rejected" | "publish
 export type ReviewDecision = Exclude<ProposalStatus, "published">;
 export interface ProposalImage { path: string; width: number; height: number; }
 export interface ProposalImageUpload { bytes: Uint8Array; width: number; height: number; }
+export interface ProposalRound {
+  id: string; title: string; opensAt: number; deletionPending?: boolean;
+  status?: "draft" | "open" | "closed" | "published";
+  closesAt?: number;
+  audience?: "university" | "public";
+}
 export interface Proposal extends Omit<ProposalInput, keyof ProposalEvidence> {
   id: string;
   status: ProposalStatus;
@@ -26,7 +32,9 @@ export type ProposalErrors = Partial<Record<ProposalField, "title" | "descriptio
 export interface ProposalProvider {
   readonly source: "fixture" | "emulator" | "api";
   list(): Promise<Proposal[]>;
+  listMine(): Promise<Proposal[]>;
   watch(next: (proposals: Proposal[]) => void, error: () => void): () => void;
+  watchRounds(next: (rounds: ProposalRound[]) => void, error: () => void): () => void;
   submit(input: ProposalInput, image?: ProposalImageUpload, attachment?: ProposalEvidenceUpload): Promise<Proposal>;
   imageBytes(image: ProposalImage): Promise<Uint8Array>;
   evidence(proposalId: string): Promise<ProposalEvidence | null>;

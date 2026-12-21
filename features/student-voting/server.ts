@@ -34,8 +34,9 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
     const budgetCents = source?.data.budgetCents;
     if (!Number.isSafeInteger(budgetCents) || (budgetCents as number) < 0) throw new VotingServerError("invalid-budget");
     const id = randomUUID();
-    const proposalSource = configuration.proposalSource ?? "students";
-    const round: VotingRound = { id, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", proposalSource, method: configuration.method, status: "draft",
+    const audience = configuration.audience ?? "university";
+    const proposalSource = audience === "public" ? "organisers" : configuration.proposalSource ?? "students";
+    const round: VotingRound = { id, title: configuration.title.trim(), proposalBrief: configuration.proposalBrief?.trim() ?? "", proposalSource, audience, method: configuration.method, status: "draft",
       manualVoting: true, includeLegacyProposals: !pointer && proposalSource === "students",
       opensAt: 1, closesAt: 253402300799999,
       budgetCents: budgetCents as number, projectIds: [], projects: [] };
@@ -68,6 +69,7 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
   } else if (action === "configure") {
     if (round.status !== "draft") throw new VotingServerError("method-locked", 409);
     if (!configuration || !validConfiguration(configuration)) throw new VotingServerError("invalid-configuration");
+    if (configuration.audience !== undefined && configuration.audience !== (round.audience ?? "university")) throw new VotingServerError("audience-locked", 409);
     if (configuration.proposalSource !== undefined && configuration.proposalSource !== (round.proposalSource ?? "students")) throw new VotingServerError("proposal-source-locked", 409);
     const schedule = await store.get("givingRoundSchedules/university");
     const title = configuration.title.trim(), proposalBrief = configuration.proposalBrief?.trim() ?? "";

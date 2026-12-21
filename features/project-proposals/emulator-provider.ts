@@ -7,6 +7,7 @@ import type { Proposal, ProposalProvider } from "./provider";
 import { normaliseProposal, splitProposalInput } from "./validation";
 import { imageContentType, imagePath, MAX_IMAGE_BYTES, validImageReference, validImageUpload } from "./image-validation";
 import { decodeEvidence, evidenceContentType, evidenceFile, MAX_EVIDENCE_BYTES, validEvidenceUpload } from "./evidence-file";
+import { decodeProposalRound } from "./round-groups";
 
 function decode(result: QuerySnapshot): Proposal[] {
   return result.docs.map<Proposal>(record => {
@@ -33,6 +34,18 @@ export function createEmulatorProposalProvider(): ProposalProvider {
   }
   return {
     source: "emulator",
+    async listMine() {
+      const account = await accounts.current();
+      if (!account) throw new Error("proposal_membership_required");
+      const source = query(collection(getDemoServices().db, "givingProposals"), where("status", "==", "published"), where("creatorUid", "==", account.id));
+      return decode(await getDocsFromServer(source));
+    },
+    watchRounds(next, error) {
+      return onSnapshot(collection(getDemoServices().db, "givingVotingRounds"), { includeMetadataChanges: true }, snapshot => {
+        if (snapshot.metadata.fromCache || snapshot.metadata.hasPendingWrites) return;
+        try { next(snapshot.docs.map(row => decodeProposalRound(row.id, row.data()))); } catch { error(); }
+      }, error);
+    },
     evidence: loadEvidence,
     async evidenceBytes(id) {
       const evidence = await loadEvidence(id);
