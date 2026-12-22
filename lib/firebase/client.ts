@@ -3,6 +3,7 @@ import { connectAuthEmulator, getAuth, type Auth } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore, type Firestore } from "firebase/firestore";
 import { connectStorageEmulator, getStorage, type FirebaseStorage } from "firebase/storage";
 import { emulatorsEnabled, FIREBASE_DEMO_PROJECT_ID, FIREBASE_EMULATOR_HOSTS } from "@/lib/config";
+import { onlineTesting, getPublicOnlineConfig } from "@/lib/config/environment";
 
 /**
  * Emulator-only Firebase client. The project id starts with "demo-", which
@@ -10,6 +11,11 @@ import { emulatorsEnabled, FIREBASE_DEMO_PROJECT_ID, FIREBASE_EMULATOR_HOSTS } f
  * the local emulators (npm run emulators). The launcher controls local import/export.
  */
 export function getDemoApp(): FirebaseApp {
+  if (onlineTesting()) {
+    const config = getPublicOnlineConfig();
+    const { apiKey, authDomain, projectId, appId, messagingSenderId } = config;
+    return getApps().find(app => app.name === "oc-online-test") ?? initializeApp({ apiKey, authDomain, projectId, appId, messagingSenderId }, "oc-online-test");
+  }
   const existing = getApps().find(app => app.name === "[DEFAULT]");
   if (existing) return existing;
   return initializeApp({ projectId: FIREBASE_DEMO_PROJECT_ID, apiKey: "demo-key", appId: "demo-app" });
@@ -43,6 +49,10 @@ export function getDemoStorage(): FirebaseStorage {
 }
 
 export function getDemoServices(): EmulatorServices {
+  if (onlineTesting()) {
+    const app = getDemoApp();
+    return { auth: getAuth(app), db: getFirestore(app) };
+  }
   if (!emulatorsEnabled()) {
     throw new Error("This template only talks to the Firebase emulators. Set NEXT_PUBLIC_FIREBASE_EMULATORS=true.");
   }

@@ -1,0 +1,26 @@
+rules_version = '2';
+// Cloud only. All application writes are verified in the Node backend.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function identity() { return request.auth != null && request.auth.token.role == 'authenticated'; }
+    function profile() { return get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data; }
+    function member() { return identity() && !profile().get('disabled', false) && !profile().get('claimsPending', false) && request.auth.token.app_role == profile().role; }
+    function organiser() { return member() && profile().role == 'organiser'; }
+    function validNames(data) { return data.firstName is string && data.lastName is string && data.firstName.size() >= 1 && data.firstName.size() <= 80 && data.lastName.size() >= 1 && data.lastName.size() <= 80 && data.firstName.matches('^\\S$|^\\S[\\s\\S]*\\S$') && data.lastName.matches('^\\S$|^\\S[\\s\\S]*\\S$'); }
+    match /givingAccounts/{uid} {
+      // Initial registration needs to observe its own profile before claims exist.
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, create, delete: if false;
+      allow update: if member() && request.auth.uid == uid && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName', 'lastName']) && validNames(request.resource.data);
+    }
+    match /givingPublicProposals/{id} { allow read: if resource.data.status == 'published'; allow write: if false; }
+    match /givingPublicRounds/{id} { allow read: if true; allow write: if false; }
+    match /givingPublicSettings/{id} { allow read: if id == 'schedule'; allow write: if false; }
+    match /givingProposals/{id} { allow read: if organiser(); allow write: if false; }
+    match /givingOrganiserRequests/{uid} { allow get: if request.auth != null && request.auth.uid == uid || organiser(); allow list: if organiser(); allow write: if false; }
+    match /givingNotifications/{uid}/items/{id} { allow read: if organiser() && request.auth.uid == uid; allow write: if false; }
+    // Private evidence, ballots, counts, setup invitations, rate limits and audit
+    // records are accessed through individually authorised server operations only.
+    match /{document=**} { allow read, write: if false; }
+  }
+}

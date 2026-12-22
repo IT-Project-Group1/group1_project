@@ -1,5 +1,7 @@
 import type { ProposalEvidence, ProposalEvidenceFile, ProposalEvidenceUpload } from "./provider";
 import { normaliseEvidence } from "./validation";
+import { onlineReference, MAX_ONLINE_FILE_BYTES } from "@/lib/storage/reference";
+import { onlineTesting } from "@/lib/config/environment";
 
 export const MAX_EVIDENCE_BYTES = 5 * 1024 * 1024;
 export const EVIDENCE_EXTENSIONS = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as const;
@@ -14,7 +16,7 @@ export function evidenceContentType(bytes: Uint8Array): keyof typeof EVIDENCE_EX
   return null;
 }
 export function validEvidenceUpload(file: ProposalEvidenceUpload): boolean {
-  return file.bytes instanceof Uint8Array && file.bytes.length <= MAX_EVIDENCE_BYTES
+  return file.bytes instanceof Uint8Array && file.bytes.length <= (onlineTesting() ? MAX_ONLINE_FILE_BYTES : MAX_EVIDENCE_BYTES)
     && evidenceContentType(file.bytes) === file.contentType && file.contentType in EVIDENCE_EXTENSIONS
     && typeof file.name === "string" && file.name.trim().length > 0 && file.name.length <= 255;
 }
@@ -29,11 +31,11 @@ export function validEvidenceFile(value: unknown, id: string): value is Proposal
   const file = value as ProposalEvidenceFile;
   return /^[A-Za-z0-9_-]{1,128}$/.test(id) && typeof file.contentType === "string"
     && Object.hasOwn(EVIDENCE_EXTENSIONS, file.contentType)
-    && file.path === `proposal-evidence/${id}/attachment.${EVIDENCE_EXTENSIONS[file.contentType as keyof typeof EVIDENCE_EXTENSIONS]}`
+    && (file.path === `proposal-evidence/${id}/attachment.${EVIDENCE_EXTENSIONS[file.contentType as keyof typeof EVIDENCE_EXTENSIONS]}` || !!onlineReference(file.path, "evidence", id))
     && typeof file.name === "string" && file.name.length > 0 && file.name.length <= 160
     && ![...file.name].some(unsafeNameCharacter)
     && file.name.endsWith(`.${EVIDENCE_EXTENSIONS[file.contentType as keyof typeof EVIDENCE_EXTENSIONS]}`)
-    && Number.isSafeInteger(file.size) && file.size >= 12 && file.size <= MAX_EVIDENCE_BYTES;
+    && Number.isSafeInteger(file.size) && file.size >= 12 && file.size <= (onlineReference(file.path) ? MAX_ONLINE_FILE_BYTES : MAX_EVIDENCE_BYTES);
 }
 export function decodeEvidence(value: Record<string, unknown>, id: string): ProposalEvidence | null {
   const notes = normaliseEvidence({ supportingUrl: value.supportingUrl as string | undefined, supportingInformation: value.supportingInformation as string | undefined });
@@ -42,7 +44,7 @@ export function decodeEvidence(value: Record<string, unknown>, id: string): Prop
 }
 export async function prepareEvidenceFile(file: File): Promise<ProposalEvidenceUpload> {
   if (!Object.hasOwn(EVIDENCE_EXTENSIONS, file.type)) throw new Error("evidence_type");
-  if (file.size < 12 || file.size > MAX_EVIDENCE_BYTES) throw new Error("evidence_size");
+  if (file.size < 12 || file.size > (onlineTesting() ? MAX_ONLINE_FILE_BYTES : MAX_EVIDENCE_BYTES)) throw new Error("evidence_size");
   const upload = { bytes: new Uint8Array(await file.arrayBuffer()), name: file.name, contentType: file.type };
   if (!validEvidenceUpload(upload)) throw new Error("evidence_type");
   return upload;

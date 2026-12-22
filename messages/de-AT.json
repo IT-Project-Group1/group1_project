@@ -95,7 +95,7 @@
     "continueWork": "Weiter zu deinem Arbeitsbereich",
     "signUpTitle": "Erstelle dein Konto",
     "signInTitle": "Willkommen zurück",
-    "signUpLead": "Registriere dich mit deiner universitären E-Mail-Adresse sowie Vor- und Nachnamen. Deine E-Mail-Domain bestimmt, ob du als Studierende oder als Organisation teilnimmst.",
+    "signUpLead": "Universitäres Testkonto erstellen. Organisationszugriff erfordert Einladung oder Freigabe.",
     "signInLead": "Melde dich an, um fortzufahren.",
     "email": "E-Mail-Adresse",
     "password": "Passwort",
@@ -114,7 +114,8 @@
     "role": "Rolle",
     "roles": {
       "participant": "Studierende",
-      "organiser": "Organisation"
+      "organiser": "Organisation",
+      "applicant": "Organisationsantrag"
     },
     "organiserInfo": "Du verwaltest diesen Bereich, prüfst Vorschläge und veröffentlichst ausgewählte Projekte. Prüfentscheidungen können bis zur Veröffentlichung geändert werden.",
     "participantInfo": "Du kannst Projektvorschläge einreichen und die von der Organisation veröffentlichten Projekte entdecken.",
@@ -168,7 +169,11 @@
     "signOutYes": "Ja, abmelden",
     "signOutNo": "Nein, angemeldet bleiben",
     "signOutFailed": "Du konntest nicht abgemeldet werden. Versuche es erneut oder wähle Nein, um angemeldet zu bleiben.",
-    "signOutNamedQuestion": "{name}, möchtest du dich wirklich abmelden?"
+    "signOutNamedQuestion": "{name}, möchtest du dich wirklich abmelden?",
+    "setupInvitation": "Einrichtungseinladung (Erste Organisationspersonen)",
+    "setupInvitationHint": "Für die ersten zwei Konten die private Einladung verwenden. Danach leer lassen, um Freigabe zu beantragen.",
+    "setupRequired": "Für die Ersteinrichtung ist eine an deine E-Mail gebundene Einladung erforderlich. Projekteigentümer kontaktieren.",
+    "applicantInfo": "Dein Organisationsantrag wartet auf eine Entscheidung oder wurde abgelehnt. Du hast keine Organisationsberechtigung."
   },
   "RoundRules": {
     "title": "Rundenregeln",
@@ -208,7 +213,8 @@
   },
   "ApplicationMetadata": {
     "title": "OpenCharities | Universitäre Förderung",
-    "description": "Schlage Projekte vor und gestalte die Förderrunde deiner Universität mit OpenCharities."
+    "description": "Schlage Projekte vor und gestalte die Förderrunde deiner Universität mit OpenCharities.",
+    "testingIndicator": "Universitärer Testprototyp. Fiktive Testkonten verwenden."
   },
   "Footer": {
     "home": "Startseite",
@@ -238,15 +244,99 @@
       "lucilla": "Lucilla"
     }
   },
-  "ProjectReport": {"title":"Meine Vorschläge","lead":"Ihre veröffentlichten Vorschläge, nach Förderrunde gruppiert.","navigation":"Navigation im Projektbericht","browse":"Projekte ansehen","refresh":"Aktualisieren","loading":"Ihre Projekte werden geladen...","signInNote":"Melden Sie sich an, um Ihre eigenen veröffentlichten Projekte zu sehen.","signIn":"Anmelden","error":"Ihre Projekte konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.","empty":"Sie haben noch keine veröffentlichten Projekte. Eingereichte Projekte erscheinen nach der Veröffentlichung durch die Organisation.","requested":"Beantragte Förderung","points":"Erhaltene Punkte","allocated":"Zugeteilte Förderung","full":"Der beantragte Betrag wurde vollständig zugeteilt.","partial":"Ein Teil des beantragten Betrags wurde zugeteilt.","none":"Diesem Projekt wurde keine Förderung zugeteilt.","results":"Rundenergebnisse ansehen","states":{"pending":"Ergebnisse ausstehend","published":"Ergebnisse veröffentlicht","unavailable":"Runde nicht verfügbar","unscoped":"Keine verknüpfte Abstimmungsrunde","notIncluded":"Nicht auf diesem Stimmzettel"},"proposalCount":"{count, plural, one {# Vorschlag} other {# Vorschläge}}","position":"Platz in der Runde: {rank}","sharedPosition":"Geteilter Platz in der Runde: {rank}","noPosition":"Kein Platz: keine Punkte erhalten"},
+  "ProjectReport": {
+    "title": "Meine Vorschläge",
+    "lead": "Ihre veröffentlichten Vorschläge, nach Förderrunde gruppiert.",
+    "navigation": "Navigation im Projektbericht",
+    "browse": "Projekte ansehen",
+    "refresh": "Aktualisieren",
+    "loading": "Ihre Projekte werden geladen...",
+    "signInNote": "Melden Sie sich an, um Ihre eigenen veröffentlichten Projekte zu sehen.",
+    "signIn": "Anmelden",
+    "error": "Ihre Projekte konnten nicht geladen werden. Bitte aktualisieren Sie die Seite.",
+    "empty": "Sie haben noch keine veröffentlichten Projekte. Eingereichte Projekte erscheinen nach der Veröffentlichung durch die Organisation.",
+    "requested": "Beantragte Förderung",
+    "points": "Erhaltene Punkte",
+    "allocated": "Zugeteilte Förderung",
+    "full": "Der beantragte Betrag wurde vollständig zugeteilt.",
+    "partial": "Ein Teil des beantragten Betrags wurde zugeteilt.",
+    "none": "Diesem Projekt wurde keine Förderung zugeteilt.",
+    "results": "Rundenergebnisse ansehen",
+    "states": {
+      "pending": "Ergebnisse ausstehend",
+      "published": "Ergebnisse veröffentlicht",
+      "unavailable": "Runde nicht verfügbar",
+      "unscoped": "Keine verknüpfte Abstimmungsrunde",
+      "notIncluded": "Nicht auf diesem Stimmzettel"
+    },
+    "proposalCount": "{count, plural, one {# Vorschlag} other {# Vorschläge}}",
+    "position": "Platz in der Runde: {rank}",
+    "sharedPosition": "Geteilter Platz in der Runde: {rank}",
+    "noPosition": "Kein Platz: keine Punkte erhalten"
+  },
   "Voting": {
     "simulatedFunding": "Alle Beträge sind simuliert; es wird kein echtes Geld verwahrt oder überwiesen.",
-    "budgetCheck": {"title":"Eine Gesamtzuteilung prüfen","note":"Prüfen Sie eine vorgeschlagene Summe gegen das Rundenbudget. Zuteilungen und Ergebnisse werden nicht geändert.","amount":"Vorgeschlagene Gesamtzuteilung (EUR)","check":"Summe prüfen","invalid-amount":"Geben Sie einen nicht negativen Betrag mit höchstens zwei Nachkommastellen ein, ohne Tausendertrennzeichen.","budget-exceeded":"Zuteilung abgelehnt: Die Summe darf das Rundenbudget von {limit} nicht überschreiten. Zuteilungen und Ergebnisse wurden nicht geändert.","within-budget":"Diese Summe liegt innerhalb des Rundenbudgets von {limit}. Zuteilungen und Ergebnisse wurden nicht geändert."},
-    "verification": {"title":"Auszählung prüfen","matched":"Summen stimmen überein","mismatch":"Summen prüfen","note":"Stimmzettel zählen Abgaben; Punkte hängen vom Abstimmungsverfahren ab. Diese Prüfung gleicht gespeicherte Summen ab und ist keine unabhängige Prüfung einzelner Stimmen. Entscheidungen und Identitäten werden nicht gezeigt.","ballots":"Gezählte Stimmzettel","points":"Gesamtpunkte","allocated":"Insgesamt zugeteilt","remaining":"Verbleibendes Budget","projects":"Projektpunkte und Zuteilungen","project":"Projekt","score":"Punkte","funding":"Zugeteilt","total":"Gesamt","reconciliation":"{allocated} zugeteilt + {remaining} verbleibend = {budget} Rundenbudget.","mismatchNote":"Die angezeigten Summen stimmen nicht überein. Aktualisieren Sie und lassen Sie die Auszählung prüfen."},
-    "ballotFeedback": {"selected":"Ausgewählt","selectionCount":"{count, plural, =0 {Keine Projekte ausgewählt} one {# Projekt ausgewählt} other {# Projekte ausgewählt}}","ranksEntered":"Rangplätze eingetragen: {count} von {total}"},
-    "dashboard": {"browse":"Runden ansehen","createNote":"Erstellen Sie eine neue Förderrunde und legen Sie Vorschläge und Abstimmung fest.","browseNote":"Alle Runden, Projekte und veröffentlichten Ergebnisse an einem Ort.","currentActions":"Aktionen für die aktuelle Runde","roundListNote":"Wählen Sie eine Runde für Details oder öffnen Sie veröffentlichte Ergebnisse. Geeignete Runden können Sie hier löschen."},
-    "catalogue": { "allRounds": "Alle Runden", "chooseResults": "Wähle eine Runde, um ihre veröffentlichten Ergebnisse anzusehen.", "chooseDetails": "Wähle eine Runde, um ihre Details und Projekte anzusehen.", "recordsNote": "Verwalte Löschungen hier. Abgeschlossene Runden und leere aktuelle Entwürfe können gelöscht werden; andere Runden bleiben erhalten.", "noResults": "Es wurden noch keine Abstimmungsergebnisse veröffentlicht.", "noRounds": "Es sind keine Runden verfügbar.", "chooseAnother": "Andere Runde wählen", "allResults": "Alle Ergebnisse ansehen", "sharingClosed": "Abstimmungslinks können nur während einer geöffneten öffentlichen Abstimmung geteilt werden.", "projects": "Projekte", "requested": "Beantragte Förderung: {amount}", "noProjects": "Zu dieser Runde wurden noch keine Projekte hinzugefügt." },
-    "menu": {"title":"Rundenaktionen","proposals":"Vorschläge verwalten","share":"Abstimmungslink teilen","history":"Runden ansehen","publicOnly":"QR-Codes können für öffentliche Abstimmungsrunden geteilt werden.","deleteNote":"Eine leere Runde kann gelöscht werden, bevor Vorschläge oder Stimmen hinzugefügt wurden.","noRecords":"Es sind keine abgeschlossenen Runden verfügbar."},
+    "budgetCheck": {
+      "title": "Eine Gesamtzuteilung prüfen",
+      "note": "Prüfen Sie eine vorgeschlagene Summe gegen das Rundenbudget. Zuteilungen und Ergebnisse werden nicht geändert.",
+      "amount": "Vorgeschlagene Gesamtzuteilung (EUR)",
+      "check": "Summe prüfen",
+      "invalid-amount": "Geben Sie einen nicht negativen Betrag mit höchstens zwei Nachkommastellen ein, ohne Tausendertrennzeichen.",
+      "budget-exceeded": "Zuteilung abgelehnt: Die Summe darf das Rundenbudget von {limit} nicht überschreiten. Zuteilungen und Ergebnisse wurden nicht geändert.",
+      "within-budget": "Diese Summe liegt innerhalb des Rundenbudgets von {limit}. Zuteilungen und Ergebnisse wurden nicht geändert."
+    },
+    "verification": {
+      "title": "Auszählung prüfen",
+      "matched": "Summen stimmen überein",
+      "mismatch": "Summen prüfen",
+      "note": "Stimmzettel zählen Abgaben; Punkte hängen vom Abstimmungsverfahren ab. Diese Prüfung gleicht gespeicherte Summen ab und ist keine unabhängige Prüfung einzelner Stimmen. Entscheidungen und Identitäten werden nicht gezeigt.",
+      "ballots": "Gezählte Stimmzettel",
+      "points": "Gesamtpunkte",
+      "allocated": "Insgesamt zugeteilt",
+      "remaining": "Verbleibendes Budget",
+      "projects": "Projektpunkte und Zuteilungen",
+      "project": "Projekt",
+      "score": "Punkte",
+      "funding": "Zugeteilt",
+      "total": "Gesamt",
+      "reconciliation": "{allocated} zugeteilt + {remaining} verbleibend = {budget} Rundenbudget.",
+      "mismatchNote": "Die angezeigten Summen stimmen nicht überein. Aktualisieren Sie und lassen Sie die Auszählung prüfen."
+    },
+    "ballotFeedback": {
+      "selected": "Ausgewählt",
+      "selectionCount": "{count, plural, =0 {Keine Projekte ausgewählt} one {# Projekt ausgewählt} other {# Projekte ausgewählt}}",
+      "ranksEntered": "Rangplätze eingetragen: {count} von {total}"
+    },
+    "dashboard": {
+      "browse": "Runden ansehen",
+      "createNote": "Erstellen Sie eine neue Förderrunde und legen Sie Vorschläge und Abstimmung fest.",
+      "browseNote": "Alle Runden, Projekte und veröffentlichten Ergebnisse an einem Ort.",
+      "currentActions": "Aktionen für die aktuelle Runde",
+      "roundListNote": "Wählen Sie eine Runde für Details oder öffnen Sie veröffentlichte Ergebnisse. Geeignete Runden können Sie hier löschen."
+    },
+    "catalogue": {
+      "allRounds": "Alle Runden",
+      "chooseResults": "Wähle eine Runde, um ihre veröffentlichten Ergebnisse anzusehen.",
+      "chooseDetails": "Wähle eine Runde, um ihre Details und Projekte anzusehen.",
+      "recordsNote": "Verwalte Löschungen hier. Abgeschlossene Runden und leere aktuelle Entwürfe können gelöscht werden; andere Runden bleiben erhalten.",
+      "noResults": "Es wurden noch keine Abstimmungsergebnisse veröffentlicht.",
+      "noRounds": "Es sind keine Runden verfügbar.",
+      "chooseAnother": "Andere Runde wählen",
+      "allResults": "Alle Ergebnisse ansehen",
+      "sharingClosed": "Abstimmungslinks können nur während einer geöffneten öffentlichen Abstimmung geteilt werden.",
+      "projects": "Projekte",
+      "requested": "Beantragte Förderung: {amount}",
+      "noProjects": "Zu dieser Runde wurden noch keine Projekte hinzugefügt."
+    },
+    "menu": {
+      "title": "Rundenaktionen",
+      "proposals": "Vorschläge verwalten",
+      "share": "Abstimmungslink teilen",
+      "history": "Runden ansehen",
+      "publicOnly": "QR-Codes können für öffentliche Abstimmungsrunden geteilt werden.",
+      "deleteNote": "Eine leere Runde kann gelöscht werden, bevor Vorschläge oder Stimmen hinzugefügt wurden.",
+      "noRecords": "Es sind keine abgeschlossenen Runden verfügbar."
+    },
     "public": {
       "ballots": "Abgegebene Stimmen",
       "chooseAudience": "Zugang zur Abstimmung",
@@ -270,7 +360,8 @@
       "copyFailed": "Markiere den Link oben und kopiere ihn manuell.",
       "openLink": "Öffentliche Abstimmung öffnen",
       "networkNote": "Öffne diese App vor dem Teilen des QR-Codes über eine Netzwerkadresse, die Handys erreichen können. Ein localhost-Link funktioniert nur auf diesem Computer.",
-      "modeLabel": "Zugang zur Abstimmung: {mode}"
+      "modeLabel": "Zugang zur Abstimmung: {mode}",
+      "networkOnlineNote": "Diesen Testlink mit externen Testpersonen teilen. Dein Computer muss nicht eingeschaltet bleiben."
     },
     "title": "Abstimmung für Studierende",
     "lead": "Stimme über die veröffentlichten Projekte deiner Runde ab. Jede studierende Person kann pro Runde einen endgültigen Stimmzettel abgeben.",
@@ -396,7 +487,8 @@
       "round-not-empty": "Diese Runde enthält Vorschläge oder Abstimmungsdaten und kann nicht als leere Runde gelöscht werden.",
       "proposal-source-locked": "Die Herkunft der Projekte kann nach dem Erstellen der Runde nicht geändert werden.",
       "close-before-counting": "Schließe die Abstimmung, bevor du die Stimmzettel auszählst.",
-      "count-before-publishing": "Zähle und prüfe die Stimmen, bevor du die Ergebnisse veröffentlichst."
+      "count-before-publishing": "Zähle und prüfe die Stimmen, bevor du die Ergebnisse veröffentlichst.",
+      "developer-feature-disabled": "Testbeispiele sind nur in der lokalen Entwicklung verfügbar."
     },
     "resultsLead": "Sieh dir das Abstimmungsergebnis und die Förderzuteilung an, nachdem die Organisation die Ergebnisse veröffentlicht hat.",
     "resultsWaiting": "Die Ergebnisse sind noch nicht veröffentlicht. Sie erscheinen hier nach der Veröffentlichung durch die Organisation.",
@@ -737,8 +829,21 @@
   },
   "Proposals": {
     "myProjects": "Meine Vorschläge",
-    "roundActions": { "results": "Ergebnisse ansehen", "vote": "Über Projekte abstimmen", "signIn": "Zum Abstimmen anmelden", "manage": "Abstimmung verwalten", "pending": "Ergebnisse folgen", "notOpen": "Abstimmung nicht geöffnet", "scheduled": "Abstimmung öffnet bald", "forRound": "{action}: {title}" },
-    "roundGroups": { "projectCount": "{count, plural, one {# Projekt} other {# Projekte}}", "otherProjects": "Weitere veröffentlichte Projekte", "loadError": "Die Titel der Förderrunden konnten nicht geladen werden. Bitte versuche es erneut." },
+    "roundActions": {
+      "results": "Ergebnisse ansehen",
+      "vote": "Über Projekte abstimmen",
+      "signIn": "Zum Abstimmen anmelden",
+      "manage": "Abstimmung verwalten",
+      "pending": "Ergebnisse folgen",
+      "notOpen": "Abstimmung nicht geöffnet",
+      "scheduled": "Abstimmung öffnet bald",
+      "forRound": "{action}: {title}"
+    },
+    "roundGroups": {
+      "projectCount": "{count, plural, one {# Projekt} other {# Projekte}}",
+      "otherProjects": "Weitere veröffentlichte Projekte",
+      "loadError": "Die Titel der Förderrunden konnten nicht geladen werden. Bitte versuche es erneut."
+    },
     "attachmentSaveError": "Die Speicherung deines Vorschlags samt Belegdatei konnte nicht bestätigt werden. Dein Formular bleibt erhalten. Prüfe deine Verbindung und aktualisiere die Seite vor einem erneuten Versuch.",
     "title": "Projektvorschläge",
     "intro": "Stelle dein Projekt vor und beantrage Fördermittel für die universitäre Runde. Veröffentlichte Vorschläge sind öffentlich; gib im Projekttext keine persönlichen Daten an.",
@@ -749,7 +854,8 @@
     "signedInRole": "Angemeldet als {role}",
     "roles": {
       "participant": "Studierende",
-      "organiser": "Organisation"
+      "organiser": "Organisation",
+      "applicant": "Organisationsantrag"
     },
     "loading": "Projekte werden geladen …",
     "refresh": "Gespeicherte Vorschläge aktualisieren",
@@ -907,7 +1013,39 @@
       "loading": "Ergänzende Informationen werden geladen …",
       "loadError": "Ergänzende Informationen konnten nicht geladen werden.",
       "retry": "Erneut versuchen",
-      "empty": "Es wurden keine ergänzenden Informationen angegeben."
+      "empty": "Es wurden keine ergänzenden Informationen angegeben.",
+      "onlineFileSizeError": "Eine Belegdatei mit höchstens 10 MB auswählen."
+    },
+    "imageOnlineSizeError": "Ein Bild mit höchstens 10 MB auswählen."
+  },
+  "OrganiserApproval": {
+    "title": "Organisationsanfragen",
+    "lead": "Anfragen prüfen. Eine aktive Organisationsperson kann entscheiden.",
+    "applicantLead": "Dein Antrag wird unten angezeigt. Nach der Freigabe erhältst du Zugriff.",
+    "navigation": "Navigation für Organisationsanfragen",
+    "back": "Zurück",
+    "refresh": "Aktualisieren",
+    "loading": "Anfragen werden geladen...",
+    "signIn": "Als Organisationsperson Anmelden",
+    "restricted": "Organisationsberechtigung erforderlich.",
+    "empty": "Keine Organisationsanfragen.",
+    "applied": "Beantragt am {date}",
+    "approve": "Freigeben",
+    "reject": "Ablehnen",
+    "markRead": "Als Gelesen Markieren",
+    "activate": "Organisationszugriff Aktivieren",
+    "notificationLabel": "Organisationsanfragen: {count} ungelesen",
+    "states": {
+      "pending": "Ausstehend",
+      "approved": "Freigegeben",
+      "rejected": "Abgelehnt"
+    },
+    "errors": {
+      "unavailable": "Anfragen konnten nicht geladen werden. Bitte erneut versuchen.",
+      "refresh-required": "Bitte Sitzung aktualisieren oder erneut anmelden.",
+      "organiser-limit": "Alle drei Organisationsplätze sind belegt.",
+      "request-resolved": "Eine andere Organisationsperson hat bereits entschieden.",
+      "organiser-required": "Nur eine aktive Organisationsperson darf entscheiden."
     }
   }
 }

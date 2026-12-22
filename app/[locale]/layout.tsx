@@ -9,6 +9,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { PageShell } from "@/components/brand";
 import { VisualMotion } from "@/components/VisualMotion";
+import { onlineTesting } from "@/lib/config/environment";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -38,9 +39,10 @@ export default async function LocaleLayout({
         <link rel="stylesheet" href={FONTS_URL} />
       </head>
       <body>
-        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Proposals: messages.Proposals, Voting: messages.Voting, ProjectReport: messages.ProjectReport }}>
+        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Proposals: messages.Proposals, Voting: messages.Voting, ProjectReport: messages.ProjectReport, OrganiserApproval: messages.OrganiserApproval }}>
           <AccountProvider>
           <PageShell homeLabel={t("home")} footerNote={t("footer")} footerContent={<ApplicationFooter locale={locale} />} headerEnd={<HeaderControls />}>
+            {onlineTesting() && <p className="oc-hint my-3" role="note">{String((messages.ApplicationMetadata as Record<string, string>).testingIndicator)}</p>}
             <VisualMotion>{children}</VisualMotion>
           </PageShell>
           </AccountProvider>

@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { createEmulatorVotingProvider } from "./emulator-provider";
+import { createVotingProvider } from "./client";
 import type { VotingOverview } from "./provider";
+import { onlineTesting } from "@/lib/config/environment";
 
 export function useVoting(accountId: string | undefined, accountLoading: boolean, roundId?: string) {
-  const [provider] = useState(createEmulatorVotingProvider);
+  const [provider] = useState(createVotingProvider);
   const [overview, setOverview] = useState<VotingOverview | null>(null);
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const [failed, setFailed] = useState(false), [version, setVersion] = useState(0);
@@ -24,7 +25,7 @@ export function useVoting(accountId: string | undefined, accountLoading: boolean
       finally { pending = false; }
     }
     void refresh();
-    const timer = setInterval(() => void refresh(), 10000);
+    const timer = setInterval(() => { if (!onlineTesting() || !document.hidden) void refresh(); }, onlineTesting() ? 60000 : 10000);
     return () => { active = false; clearInterval(timer); };
   }, [provider, accountLoading, key, roundId, version]);
   useEffect(() => { const timer = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(timer); }, []);

@@ -1,0 +1,53 @@
+name: Manually Deploy The University Test Site
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type DEPLOY-TESTING to authorise this deployment
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: temporary-online-testing
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.repository == 'IT-Project-Group1/group1_project' && github.ref == 'refs/heads/main' && inputs.confirmation == 'DEPLOY-TESTING'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_APP_ENV: online-test
+      NEXT_PUBLIC_FIREBASE_EMULATORS: 'false'
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: group1-testing
+      NEXT_PUBLIC_FIREBASE_API_KEY: ${{ vars.NEXT_PUBLIC_FIREBASE_API_KEY }}
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN }}
+      NEXT_PUBLIC_FIREBASE_APP_ID: ${{ vars.NEXT_PUBLIC_FIREBASE_APP_ID }}
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: ${{ vars.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID }}
+      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - name: Build Dynamic Next.js Artifacts Locally In CI
+        run: npx --yes netlify-cli@27.33.0 build --offline
+      - name: Refuse Private Files Or Secrets In Deployment Artifacts
+        run: node scripts/check-deployment-artifacts.mjs
+      - name: Deploy Reviewed Artifacts To The Existing Test Site
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+        run: |
+          if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then
+            echo "Configure the approved existing test site and deployment token first."
+            exit 1
+          fi
+          npx --yes netlify-cli@27.33.0 deploy --no-build --prod

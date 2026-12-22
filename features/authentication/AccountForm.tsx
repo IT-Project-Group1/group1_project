@@ -26,7 +26,7 @@ export function AccountForm({ mode, requestedRole, returnRound }: { mode: "sign-
     if (lock.current) return;
     const form = event.currentTarget;
     const data = new FormData(form);
-    const input = { firstName: field(data, "firstName"), lastName: field(data, "lastName"), email: field(data, "email"), password: field(data, "password"), consent: data.get("consent") === "on" };
+    const input = { firstName: field(data, "firstName"), lastName: field(data, "lastName"), email: field(data, "email"), password: field(data, "password"), consent: data.get("consent") === "on", setupInvitation: field(data, "setupInvitation") };
     const found: typeof errors = register ? validateRegistration(input, requestedRole) : validateSignIn(input.email, input.password, requestedRole);
     if (register && input.password !== field(data, "confirm")) found.confirm = true;
     setErrors(found); setError(null);
@@ -37,11 +37,11 @@ export function AccountForm({ mode, requestedRole, returnRound }: { mode: "sign-
     }
     lock.current = true; setBusy(true);
     try {
-      if (register) await account.signUp(input); else await account.signIn(input.email, input.password, requestedRole);
-      router.replace(accountDestination(input.email.trim().toLowerCase().endsWith("@student.uibk.ac.at") ? "participant" : "organiser", votingRound));
+      const session = register ? await account.signUp(input) : await account.signIn(input.email, input.password, requestedRole);
+      router.replace(accountDestination(session.role, votingRound));
     } catch (caught) {
       const code = typeof caught === "object" && caught !== null && "code" in caught ? String(caught.code) : "";
-      setError(code === "account/organiser-limit" ? "organiserLimitReached" : code === "account/email-domain" ? "emailDomainError" : code === "account/profile-incomplete" ? "profileIncomplete" : code === "account/role-mismatch" ? "roleMismatch" : code === "auth/email-already-in-use" ? "emailUsed" : code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" ? "invalidCredentials" : "connectionError");
+      setError(code === "setup-invitation-required" ? "setupRequired" : code === "account/organiser-limit" ? "organiserLimitReached" : code === "account/email-domain" ? "emailDomainError" : code === "account/profile-incomplete" ? "profileIncomplete" : code === "account/role-mismatch" ? "roleMismatch" : code === "auth/email-already-in-use" ? "emailUsed" : code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found" ? "invalidCredentials" : "connectionError");
     } finally { setBusy(false); lock.current = false; }
   }
   async function switchAccount() {
@@ -50,7 +50,7 @@ export function AccountForm({ mode, requestedRole, returnRound }: { mode: "sign-
     try { await account.signOut(); } catch { setError("connectionError"); }
     finally { lock.current = false; setBusy(false); }
   }
-  const differentRole = requestedRole && account.session && account.session.role !== requestedRole;
+  const differentRole = requestedRole && account.session && account.session.role !== requestedRole && !(requestedRole === "organiser" && account.session.role === "applicant");
   const registrationNavigation = register && <nav aria-label={t("registrationNavigation")} className="flex flex-wrap gap-3">
     <Link href={{ pathname: "/sign-up", query: { role: "organiser", ...roundQuery } }} className={buttonClassName} data-variant={requestedRole === "organiser" ? "primary" : "secondary"} aria-current={requestedRole === "organiser" ? "page" : undefined}>{t("organiserSignUp")}</Link>
     <Link href={{ pathname: "/sign-up", query: { role: "student", ...roundQuery } }} className={buttonClassName} data-variant={requestedRole === "participant" ? "primary" : "secondary"} aria-current={requestedRole === "participant" ? "page" : undefined}>{t("studentSignUp")}</Link>
@@ -66,6 +66,7 @@ export function AccountForm({ mode, requestedRole, returnRound }: { mode: "sign-
           <form onSubmit={submit} noValidate className="grid gap-5" aria-busy={busy}>
             {register && <Input id="account-first-name" name="firstName" label={t("firstName")} autoComplete="given-name" maxLength={80} required disabled={busy || account.loading} error={errors.firstName ? t("errors.firstName") : undefined} />}
             {register && <Input id="account-last-name" name="lastName" label={t("lastName")} autoComplete="family-name" maxLength={80} required disabled={busy || account.loading} error={errors.lastName ? t("errors.lastName") : undefined} />}
+            {register && requestedRole === "organiser" && <Input id="setup-invitation" name="setupInvitation" type="password" autoComplete="off" label={t("setupInvitation")} hint={t("setupInvitationHint")} maxLength={160} disabled={busy || account.loading} />}
             <Input id="account-email" name="email" type="email" autoComplete="email" label={t("email")} hint={t(requestedRole === "organiser" ? "organiserEmailHint" : requestedRole === "participant" ? "studentEmailHint" : "emailHint")} required maxLength={254} disabled={busy || account.loading} error={errors.email ? t(requestedRole === "organiser" ? "errors.organiserEmail" : requestedRole === "participant" ? "errors.studentEmail" : "errors.email") : undefined} />
             <Input id="account-password" name="password" type="password" autoComplete={register ? "new-password" : "current-password"} label={t("password")} hint={register ? t("passwordHint") : undefined} required maxLength={128} disabled={busy || account.loading} error={errors.password ? t("errors.password") : undefined} />
             {register && <Input id="account-confirm" name="confirm" type="password" autoComplete="new-password" label={t("confirm")} required disabled={busy || account.loading} error={errors.confirm ? t("errors.confirm") : undefined} />}

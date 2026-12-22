@@ -8,7 +8,7 @@ export class AccountRoleMismatchError extends Error {
 /** Role choice selects a login portal; it never assigns or changes an account role. */
 export async function signInForRole(provider: AccountProvider, email: string, password: string, requiredRole?: AccountSession["role"]): Promise<AccountSession> {
   const session = await provider.signIn(email, password);
-  if (requiredRole && session.role !== requiredRole) {
+  if (requiredRole && session.role !== requiredRole && !(requiredRole === "organiser" && session.role === "applicant")) {
     await provider.signOut();
     throw new AccountRoleMismatchError();
   }

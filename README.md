@@ -1,4 +1,27 @@
-# OpenCharities Innsbruck - Local Setup Guide
+# OpenCharities Innsbruck — Setup And Testing
+
+## Current setup: local development and optional online testing
+
+For the completed cloud acceptance status, clean testing environment and colleague/deployment steps, read [FINAL-HANDOVER.md](docs/cloud/FINAL-HANDOVER.md). The latest cloud source is still uncommitted/unpushed; public deployment and repository release require separate approval.
+
+Local development remains the default: Node.js 24, Java 21, `npm ci`, `npm run emulators`, then `npm run dev` in a second VS Code terminal. Existing `.env.local` and `.firebase/local-data` remain private and unchanged.
+
+Online testing is a separate, explicitly configured environment for demonstrations until approximately **14–21 January 2027**. It uses Firebase Authentication/Firestore `group1-testing` (Spark), private Supabase Storage (Free) and a proposed manually deployed Next.js host. No cloud policies or deployment are applied by installing this code.
+
+Read these current guides before online setup or team handover:
+
+- [Cloud architecture and protected configuration](docs/cloud/SETUP.md)
+- [Organiser invitations, approvals and recovery](docs/cloud/ORGANISERS.md)
+- [Free hosting and manual deployment](docs/cloud/DEPLOYMENT.md)
+- [Team development and repository ownership](CONTRIBUTING.md)
+- [Backups, retention and January shutdown](docs/cloud/BACKUP-AND-SHUTDOWN.md)
+- [Implementation report and verification status](docs/cloud/IMPLEMENTATION-REPORT.md)
+
+To prepare online settings, copy `.env.online-test.example` to `.env.online-test.local` and enter values locally. Never paste secrets into chat. After cloud setup is separately authorised, use `npm run dev:online-test` on port 3002, or `npm run build:online-test` followed by `npm run start:online-test`. These commands use `.next-online-test`, separate from local output and browser sessions.
+
+Student test accounts do not require mailbox verification. The first two organisers need owner-issued, email-bound setup invitations; later applicants require an existing organiser's approval. Organiser-looking addresses alone never grant organiser permissions. Existing local organiser accounts remain valid. See the organiser guide before using a fresh emulator installation.
+
+The original installation instructions below remain useful for installing VS Code, Node and Java. Their earlier descriptions of domain-assigned organiser access are superseded by the protected workflow above.
 
 This guide explains how to install and run the university giving prototype from the supplied source-code ZIP. It covers the actual application and its setup, without sample accounts, sample projects or walkthrough examples.
 
@@ -107,7 +130,7 @@ For the university giving website, leave the supplied local defaults in place:
 - NEXT_PUBLIC_FIREBASE_EMULATORS must remain true.
 - OC_DATA_SOURCE remains fixture.
 - NEXT_PUBLIC_APP_URL remains http://localhost:3001.
-- Leave the group key, Stripe keys and Privy app ID empty.
+- Leave the group key and Stripe keys empty. The unused optional wallet demo and its SDKs have been removed.
 
 The accounts, proposals, voting and results features do not require external service credentials. Environment values belong only in .env.local. Never send that file with a project copy or commit it to GitHub. Restart the website after changing local configuration.
 

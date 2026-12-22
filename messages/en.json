@@ -186,8 +186,21 @@
   },
   "Proposals": {
     "myProjects": "My Proposals",
-    "roundActions": { "results": "View Results", "vote": "Vote On Projects", "signIn": "Sign In To Vote", "manage": "Manage Voting", "pending": "Results Pending", "notOpen": "Voting Not Open", "scheduled": "Voting Opens Soon", "forRound": "{action}: {title}" },
-    "roundGroups": { "projectCount": "{count, plural, one {# project} other {# projects}}", "otherProjects": "Other published projects", "loadError": "Funding round titles could not be loaded. Please try again." },
+    "roundActions": {
+      "results": "View Results",
+      "vote": "Vote On Projects",
+      "signIn": "Sign In To Vote",
+      "manage": "Manage Voting",
+      "pending": "Results Pending",
+      "notOpen": "Voting Not Open",
+      "scheduled": "Voting Opens Soon",
+      "forRound": "{action}: {title}"
+    },
+    "roundGroups": {
+      "projectCount": "{count, plural, one {# project} other {# projects}}",
+      "otherProjects": "Other published projects",
+      "loadError": "Funding round titles could not be loaded. Please try again."
+    },
     "attachmentSaveError": "We could not confirm that your proposal and supporting file were saved. Your form is unchanged. Check your connection, then refresh before retrying.",
     "title": "Project Proposals",
     "intro": "Share your project and request funding for the university round. Published proposals are public; keep personal details out of project text.",
@@ -198,7 +211,8 @@
     "signedInRole": "Signed in as {role}",
     "roles": {
       "participant": "Student",
-      "organiser": "Organiser"
+      "organiser": "Organiser",
+      "applicant": "Organiser Applicant"
     },
     "loading": "Loading projects...",
     "refresh": "Refresh Saved Proposals",
@@ -356,8 +370,10 @@
       "loading": "Loading supporting information...",
       "loadError": "Supporting information could not be loaded.",
       "retry": "Try Again",
-      "empty": "No supporting information was supplied."
-    }
+      "empty": "No supporting information was supplied.",
+      "onlineFileSizeError": "Choose a supporting file up to 10 MB."
+    },
+    "imageOnlineSizeError": "Choose a picture up to 10 MB."
   },
   "Navigation": {
     "label": "Main Navigation",
@@ -383,7 +399,11 @@
     "pageLinksLabel": "Page Navigation",
     "myProfile": "My Profile",
     "languageLabel": "Language",
-    "languageNames": { "en": "English", "nl": "Nederlands", "de-AT": "Deutsch (Österreich)" },
+    "languageNames": {
+      "en": "English",
+      "nl": "Nederlands",
+      "de-AT": "Deutsch (Österreich)"
+    },
     "voting": "Vote",
     "results": "Voting Results",
     "rounds": "Manage Funding Round"
@@ -451,7 +471,7 @@
     "continueWork": "Continue To Your Workspace",
     "signUpTitle": "Create Your Account",
     "signInTitle": "Welcome Back",
-    "signUpLead": "Register with your university email and your first and last name. Your email domain determines whether you join as a student or organiser.",
+    "signUpLead": "Create your university test account. Organiser access requires a setup invitation or approval.",
     "signInLead": "Sign in to your account to continue.",
     "email": "Email Address",
     "password": "Password",
@@ -470,7 +490,8 @@
     "role": "Role",
     "roles": {
       "participant": "Student",
-      "organiser": "Organiser"
+      "organiser": "Organiser",
+      "applicant": "Organiser Applicant"
     },
     "organiserInfo": "You organise this workspace, review proposals and publish shortlisted projects. Review decisions stay editable until publication.",
     "participantInfo": "You can submit project proposals and explore the projects published by the organiser.",
@@ -524,14 +545,18 @@
     "signOutYes": "Yes, Sign Out",
     "signOutNo": "No, Stay Signed In",
     "signOutFailed": "We could not sign you out. Please try again or choose No to stay signed in.",
-    "signOutNamedQuestion": "{name}, are you sure you want to sign out?"
+    "signOutNamedQuestion": "{name}, are you sure you want to sign out?",
+    "setupInvitation": "Setup Invitation (Initial Organisers Only)",
+    "setupInvitationHint": "Use your private invitation for the first two accounts. Leave empty to request approval after setup.",
+    "setupRequired": "Initial organiser setup requires your email-bound invitation. Ask the project owner.",
+    "applicantInfo": "Your organiser request is awaiting a decision or has been rejected. You do not have organiser permissions."
   },
   "RoundRules": {
     "title": "Round rules",
     "lead": "An open place for your proposals, with clear rules for review, voting and funding.",
     "accounts": {
       "title": "Who can take part?",
-      "text": "University rounds use student accounts with @student.uibk.ac.at and organiser accounts with @organisors.uibk.ac.at. Names, email and password are required. The email domain determines the role; this prototype does not verify enrolment or mailbox ownership. Organisers manage the round; student accounts cast university ballots."
+      "text": "University test accounts use the student and organiser email formats. Names, email and password are required. Organiser access requires a protected setup invitation or approval. This prototype does not verify enrolment or mailbox ownership. Only student accounts cast university ballots."
     },
     "projects": {
       "title": "Who can propose?",
@@ -564,17 +589,102 @@
   },
   "ApplicationMetadata": {
     "title": "OpenCharities | University Giving",
-    "description": "Propose projects and shape your university giving round with OpenCharities."
+    "description": "Propose projects and shape your university giving round with OpenCharities.",
+    "testingIndicator": "University testing prototype. Use fictional test accounts."
   },
-  "ProjectReport": {"title":"My Proposals","lead":"Your published proposals, grouped by funding round.","navigation":"Project report navigation","browse":"Browse Projects","refresh":"Refresh","loading":"Loading your projects...","signInNote":"Sign in to see your own published projects.","signIn":"Sign In","error":"Your projects could not be loaded. Please refresh to try again.","empty":"You have no published projects yet. Submitted projects appear here after organiser publication.","requested":"Requested funding","points":"Points received","allocated":"Funding allocated","full":"The requested amount was fully allocated.","partial":"Part of the requested amount was allocated.","none":"No funding was allocated to this project.","results":"View Round Results","states":{"pending":"Results Pending","published":"Results Published","unavailable":"Round Unavailable","unscoped":"No Linked Voting Round","notIncluded":"Not on This Ballot"},"proposalCount":"{count, plural, one {# proposal} other {# proposals}}","position":"Round position: {rank}","sharedPosition":"Shared round position: {rank}","noPosition":"No position: no points received"},
+  "ProjectReport": {
+    "title": "My Proposals",
+    "lead": "Your published proposals, grouped by funding round.",
+    "navigation": "Project report navigation",
+    "browse": "Browse Projects",
+    "refresh": "Refresh",
+    "loading": "Loading your projects...",
+    "signInNote": "Sign in to see your own published projects.",
+    "signIn": "Sign In",
+    "error": "Your projects could not be loaded. Please refresh to try again.",
+    "empty": "You have no published projects yet. Submitted projects appear here after organiser publication.",
+    "requested": "Requested funding",
+    "points": "Points received",
+    "allocated": "Funding allocated",
+    "full": "The requested amount was fully allocated.",
+    "partial": "Part of the requested amount was allocated.",
+    "none": "No funding was allocated to this project.",
+    "results": "View Round Results",
+    "states": {
+      "pending": "Results Pending",
+      "published": "Results Published",
+      "unavailable": "Round Unavailable",
+      "unscoped": "No Linked Voting Round",
+      "notIncluded": "Not on This Ballot"
+    },
+    "proposalCount": "{count, plural, one {# proposal} other {# proposals}}",
+    "position": "Round position: {rank}",
+    "sharedPosition": "Shared round position: {rank}",
+    "noPosition": "No position: no points received"
+  },
   "Voting": {
     "simulatedFunding": "All amounts are simulated; no real money is held or transferred.",
-    "budgetCheck": {"title":"Check an Allocation Total","note":"Check a proposed total against this round’s budget. This does not change project allocations or results.","amount":"Proposed total allocation (EUR)","check":"Check Total","invalid-amount":"Enter a non-negative amount with up to two decimal places. Use no thousands separators.","budget-exceeded":"Allocation refused: the total cannot exceed the round budget of {limit}. No allocations or results were changed.","within-budget":"This total is within the round budget of {limit}. No allocations or results were changed."},
-    "verification": {"title":"Count Verification","matched":"Totals Reconcile","mismatch":"Totals Need Review","note":"Ballots count submissions; points depend on the voting method. These checks reconcile the stored summary, not an independent audit of individual ballots. Individual choices and voter identities are not shown.","ballots":"Ballots counted","points":"Total points","allocated":"Total allocated","remaining":"Remaining budget","projects":"Project scores and allocations","project":"Project","score":"Points","funding":"Allocated","total":"Total","reconciliation":"{allocated} allocated + {remaining} remaining = {budget} round budget.","mismatchNote":"The displayed totals do not reconcile. Refresh and ask the organiser to review the count."},
-    "ballotFeedback": {"selected":"Selected","selectionCount":"{count, plural, =0 {No projects selected} one {# project selected} other {# projects selected}}","ranksEntered":"Ranks entered: {count} of {total}"},
-    "dashboard": {"browse":"Browse Rounds","createNote":"Set up a new funding round and choose how proposals and voting will work.","browseNote":"Find every round, its projects and published results in one place.","currentActions":"Current Round Actions","roundListNote":"Select a round for its details, or open its published results. Eligible rounds can be deleted here."},
-    "catalogue": { "allRounds": "All Rounds", "chooseResults": "Select a round to view its published results.", "chooseDetails": "Select a round to view its details and projects.", "recordsNote": "Manage deletion here. Completed rounds and empty current drafts can be deleted; other rounds are kept.", "noResults": "No voting results have been published yet.", "noRounds": "No rounds are available.", "chooseAnother": "Choose Another Round", "allResults": "View All Results", "sharingClosed": "Voting links can be shared only while a public vote is open.", "projects": "Projects", "requested": "Requested funding: {amount}", "noProjects": "No projects have been added to this round." },
-    "menu": {"title":"Round Actions","proposals":"Manage Proposals","share":"Share Voting Link","history":"Browse Rounds","publicOnly":"QR sharing is available for public voting rounds.","deleteNote":"An empty round can be deleted before any proposals or votes have been added.","noRecords":"No completed rounds are available."},
+    "budgetCheck": {
+      "title": "Check an Allocation Total",
+      "note": "Check a proposed total against this round’s budget. This does not change project allocations or results.",
+      "amount": "Proposed total allocation (EUR)",
+      "check": "Check Total",
+      "invalid-amount": "Enter a non-negative amount with up to two decimal places. Use no thousands separators.",
+      "budget-exceeded": "Allocation refused: the total cannot exceed the round budget of {limit}. No allocations or results were changed.",
+      "within-budget": "This total is within the round budget of {limit}. No allocations or results were changed."
+    },
+    "verification": {
+      "title": "Count Verification",
+      "matched": "Totals Reconcile",
+      "mismatch": "Totals Need Review",
+      "note": "Ballots count submissions; points depend on the voting method. These checks reconcile the stored summary, not an independent audit of individual ballots. Individual choices and voter identities are not shown.",
+      "ballots": "Ballots counted",
+      "points": "Total points",
+      "allocated": "Total allocated",
+      "remaining": "Remaining budget",
+      "projects": "Project scores and allocations",
+      "project": "Project",
+      "score": "Points",
+      "funding": "Allocated",
+      "total": "Total",
+      "reconciliation": "{allocated} allocated + {remaining} remaining = {budget} round budget.",
+      "mismatchNote": "The displayed totals do not reconcile. Refresh and ask the organiser to review the count."
+    },
+    "ballotFeedback": {
+      "selected": "Selected",
+      "selectionCount": "{count, plural, =0 {No projects selected} one {# project selected} other {# projects selected}}",
+      "ranksEntered": "Ranks entered: {count} of {total}"
+    },
+    "dashboard": {
+      "browse": "Browse Rounds",
+      "createNote": "Set up a new funding round and choose how proposals and voting will work.",
+      "browseNote": "Find every round, its projects and published results in one place.",
+      "currentActions": "Current Round Actions",
+      "roundListNote": "Select a round for its details, or open its published results. Eligible rounds can be deleted here."
+    },
+    "catalogue": {
+      "allRounds": "All Rounds",
+      "chooseResults": "Select a round to view its published results.",
+      "chooseDetails": "Select a round to view its details and projects.",
+      "recordsNote": "Manage deletion here. Completed rounds and empty current drafts can be deleted; other rounds are kept.",
+      "noResults": "No voting results have been published yet.",
+      "noRounds": "No rounds are available.",
+      "chooseAnother": "Choose Another Round",
+      "allResults": "View All Results",
+      "sharingClosed": "Voting links can be shared only while a public vote is open.",
+      "projects": "Projects",
+      "requested": "Requested funding: {amount}",
+      "noProjects": "No projects have been added to this round."
+    },
+    "menu": {
+      "title": "Round Actions",
+      "proposals": "Manage Proposals",
+      "share": "Share Voting Link",
+      "history": "Browse Rounds",
+      "publicOnly": "QR sharing is available for public voting rounds.",
+      "deleteNote": "An empty round can be deleted before any proposals or votes have been added.",
+      "noRecords": "No completed rounds are available."
+    },
     "public": {
       "ballots": "Ballots Received",
       "chooseAudience": "Voting Access",
@@ -598,7 +708,8 @@
       "copyFailed": "Select the link above and copy it manually.",
       "openLink": "Open Public Voting",
       "networkNote": "For phones, open this app using a network address they can reach before sharing the QR code. A localhost link only works on this computer.",
-      "modeLabel": "Voting access: {mode}"
+      "modeLabel": "Voting access: {mode}",
+      "networkOnlineNote": "Share this testing link with external testers. Your computer does not need to stay on."
     },
     "title": "Student Voting",
     "lead": "Vote on the published projects in your round. Each student can submit one final ballot per round.",
@@ -724,7 +835,8 @@
       "round-not-empty": "This round contains proposals or voting records and cannot be deleted as an empty round.",
       "proposal-source-locked": "The project source cannot be changed after this round is created.",
       "close-before-counting": "Close voting before counting the ballots.",
-      "count-before-publishing": "Count and review the votes before publishing the results."
+      "count-before-publishing": "Count and review the votes before publishing the results.",
+      "developer-feature-disabled": "Testing examples are available in local development only."
     },
     "resultsLead": "See the voting outcome and funding allocation after the organiser publishes the results.",
     "resultsWaiting": "Results are not published yet. They will appear here once the organiser publishes them.",
@@ -904,6 +1016,36 @@
       "hani": "Hani",
       "noah": "Noah",
       "lucilla": "Lucilla"
+    }
+  },
+  "OrganiserApproval": {
+    "title": "Organiser Requests",
+    "lead": "Review organiser applications. Either active organiser can decide.",
+    "applicantLead": "Your organiser application is shown below. Access starts after approval.",
+    "navigation": "Organiser request navigation",
+    "back": "Back",
+    "refresh": "Refresh",
+    "loading": "Loading requests...",
+    "signIn": "Sign In As An Organiser",
+    "restricted": "Organiser access is required.",
+    "empty": "No organiser requests.",
+    "applied": "Applied {date}",
+    "approve": "Approve",
+    "reject": "Reject",
+    "markRead": "Mark As Read",
+    "activate": "Activate Organiser Access",
+    "notificationLabel": "Organiser requests: {count} unread",
+    "states": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "errors": {
+      "unavailable": "Requests could not be loaded. Please try again.",
+      "refresh-required": "Please refresh your session or sign in again.",
+      "organiser-limit": "All three organiser positions are occupied.",
+      "request-resolved": "Another organiser has already decided this request.",
+      "organiser-required": "Only an active organiser can decide this request."
     }
   }
 }

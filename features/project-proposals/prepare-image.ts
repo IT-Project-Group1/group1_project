@@ -1,6 +1,8 @@
 "use client";
 import { imageFileError, MAX_IMAGE_SIDE, validImageUpload } from "./image-validation";
 import type { ProposalImageUpload } from "./provider";
+import { onlineTesting } from "@/lib/config/environment";
+import { OPTIMISED_IMAGE_BYTES } from "@/lib/storage/reference";
 
 export async function prepareProposalImage(file: File): Promise<ProposalImageUpload> {
   const error = imageFileError(file);
@@ -14,8 +16,9 @@ export async function prepareProposalImage(file: File): Promise<ProposalImageUpl
     const context = canvas.getContext("2d");
     if (!context) throw new Error("proposal_image_decode");
     context.drawImage(bitmap, 0, 0, width, height);
-    const encode = (type: string) => new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("proposal_image_decode")), type, 0.85));
+    const encode = (type: string, quality = 0.85) => new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("proposal_image_decode")), type, quality));
     let encoded = await encode("image/webp");
+    if (onlineTesting()) for (const quality of [0.75, 0.65, 0.55]) { if (encoded.size <= OPTIMISED_IMAGE_BYTES) break; encoded = await encode("image/webp", quality); }
     // Some browsers decode WebP but cannot encode it. Re-encode JPEG rather than
     // accidentally uploading their PNG fallback under a WebP content type.
     if (encoded.type !== "image/webp") {

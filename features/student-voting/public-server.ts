@@ -2,6 +2,7 @@ import { decodeBallot, decodeResults, decodeRound } from "./decode";
 import { validChoices, votingState } from "./logic";
 import type { PublicVotingOverview, VotingRound } from "./provider";
 import { VotingServerError, type createVotingAdminStore } from "./server-rest";
+import { onlineReference } from "@/lib/storage/reference";
 
 type Store = Pick<ReturnType<typeof createVotingAdminStore>, "get" | "commit">;
 export function validBrowserId(value: unknown): value is string {
@@ -55,6 +56,6 @@ export async function publicProjectImage(store: Store, roundId: unknown, project
   const { round } = await publicRound(store, roundId);
   const image = round.projects.find(project => project.id === projectId)?.image;
   if (!image || typeof projectId !== "string" || !/^[A-Za-z0-9_-]{1,128}$/.test(projectId)
-    || ![`proposal-images/${projectId}/image.webp`, `proposal-images/${projectId}/image.jpg`].includes(image.path)) throw new VotingServerError("image-not-found", 404);
+    || (![`proposal-images/${projectId}/image.webp`, `proposal-images/${projectId}/image.jpg`].includes(image.path) && !onlineReference(image.path, "image", projectId))) throw new VotingServerError("image-not-found", 404);
   return image.path;
 }

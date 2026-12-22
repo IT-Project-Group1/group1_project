@@ -1,0 +1,54 @@
+name: Verify Online Testing Build (No Deployment)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-online-testing
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'IT-Project-Group1/group1_project' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_APP_ENV: online-test
+      NEXT_PUBLIC_FIREBASE_EMULATORS: 'false'
+      NEXT_PUBLIC_FIREBASE_PROJECT_ID: group1-testing
+      NEXT_PUBLIC_FIREBASE_API_KEY: verification-only-public-placeholder
+      NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: group1-testing.firebaseapp.com
+      NEXT_PUBLIC_FIREBASE_APP_ID: verification-only-app
+      NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: '000000000000'
+      NEXT_PUBLIC_SUPABASE_URL: https://verification-only.supabase.co
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_verification-only-placeholder
+      NEXT_PUBLIC_APP_URL: https://verification-only.netlify.app
+      FIREBASE_ADMIN_PRIVATE_KEY: ''
+      FIREBASE_ADMIN_CLIENT_EMAIL: ''
+      SUPABASE_SECRET_KEY: ''
+      ORGANISER_SETUP_INVITES_JSON: ''
+      OWNER_RECOVERY_UIDS: ''
+      NETLIFY_AUTH_TOKEN: ''
+      NETLIFY_SITE_ID: ''
+      FIREBASE_AUTH_EMULATOR_HOST: ''
+      FIRESTORE_EMULATOR_HOST: ''
+      FIREBASE_STORAGE_EMULATOR_HOST: ''
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Confirm Linux And Node 24
+        run: node -e "if(process.platform!=='linux'||process.versions.node.split('.')[0]!=='24')process.exit(1);console.log(process.platform,process.version)"
+      - name: Install The Reviewed Lockfile
+        run: npm ci
+      - run: npm run lint && npm run typecheck && npm test
+      - name: Build Next.js And Package Netlify Node And Edge Functions
+        run: npx --yes netlify-cli@27.33.0 build --offline
+      - name: Reject Private Files And Known Secret Values In Artifacts
+        run: node scripts/check-deployment-artifacts.mjs
+      - name: Explain Verification Scope
+        run: |
+          echo "Linux Node24 compilation, Netlify packaging and artifact privacy checks passed. No deploy command or cloud credentials were used. Live Firebase/Supabase permissions and runtime still require separate testing." >> "$GITHUB_STEP_SUMMARY"

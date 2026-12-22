@@ -1,0 +1,19 @@
+# Defence in depth for any later approved CLI source upload.
+# This does not remove tracked files from a public GitHub repository.
+.env
+.env.*
+!.env.example
+!.env.online-test.example
+.firebase
+.secrets
+.netlify
+.next
+.next-online-test
+.next-verification
+node_modules
+coverage
+*.log
+*.tsbuildinfo
+*service-account*.json
+firebase-adminsdk-*.json
+docs/project/evidence

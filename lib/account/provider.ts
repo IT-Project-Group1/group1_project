@@ -1,4 +1,4 @@
-export type AccountRole = "participant" | "organiser";
+export type AccountRole = "participant" | "organiser" | "applicant";
 
 export interface AccountSession {
   id: string;
@@ -17,6 +17,7 @@ export interface RegistrationInput extends ProfileNameInput {
   email: string;
   password: string;
   consent: boolean;
+  setupInvitation?: string;
 }
 
 export interface AccountProvider {

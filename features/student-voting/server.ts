@@ -7,6 +7,7 @@ import { createVotingAdminStore, VotingServerError } from "./server-rest";
 import { demoProposals } from "./demo-proposals";
 import { deleteCompletedRound } from "./delete-round";
 import { deleteEmptyDraftRound } from "./delete-empty-round";
+import { onlineTesting } from "@/lib/config/environment";
 
 type Store = ReturnType<typeof createVotingAdminStore>;
 function requireId(value: unknown): string {
@@ -18,6 +19,7 @@ export async function manageVotingRound(store: Store, input: unknown, now: numbe
   const body = input as { action?: unknown; roundId?: unknown; configuration?: unknown };
   if (!["create", "configure", "open", "close", "count", "publish", "demo-proposals", "delete", "delete-empty"].includes(String(body.action))) throw new VotingServerError("invalid-request");
   const action = body.action as RoundAction;
+  if (onlineTesting() && action === "demo-proposals") throw new VotingServerError("developer-feature-disabled", 403);
   const pointer = await store.get("givingVotingSettings/university");
   const configuration = body.configuration as RoundConfiguration | undefined;
   const path = (id: string) => `givingVotingRounds/${id}`;

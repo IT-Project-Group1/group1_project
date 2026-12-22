@@ -5,6 +5,7 @@ import { Button, Card, buttonClassName } from "@/components/brand";
 import { Link } from "@/i18n/routing";
 import type { VotingRound } from "./provider";
 import { canShareVoting } from "./round-navigation";
+import { onlineTesting } from "@/lib/config/environment";
 
 export function RoundMenu({ round, readyToOpen, counted, now }: {
   round: VotingRound | null; readyToOpen: boolean; counted: boolean; now: number;
@@ -25,7 +26,7 @@ export function RoundMenu({ round, readyToOpen, counted, now }: {
     { id: "publish", label: "publishResults", href: { pathname: "/voting", query: { panel: "publish" } }, enabled: counted },
   );
   if (canShareVoting(round, now)) items.push({ id: "share", label: "menu.share", href: { pathname: "/voting", query: { panel: "share" } } });
-  if (round?.status === "draft") items.push({ id: "testing", label: "screens.testingLink", href: { pathname: "/voting", query: { panel: "testing" } } });
+  if (round?.status === "draft" && !onlineTesting()) items.push({ id: "testing", label: "screens.testingLink", href: { pathname: "/voting", query: { panel: "testing" } } });
   return <div className="grid min-w-0 gap-6">
     {items.length > 0 && <Card accent="blue" className="grid min-w-0 gap-4">
       <h2>{t("dashboard.currentActions")}</h2>

@@ -8,8 +8,8 @@ interface AccountContextValue {
   session: AccountSession | null;
   loading: boolean;
   unavailable: boolean;
-  signIn(email: string, password: string, requiredRole?: AccountSession["role"]): Promise<void>;
-  signUp(input: RegistrationInput): Promise<void>;
+  signIn(email: string, password: string, requiredRole?: AccountSession["role"]): Promise<AccountSession>;
+  signUp(input: RegistrationInput): Promise<AccountSession>;
   updateName(input: ProfileNameInput): Promise<void>;
   signOut(): Promise<boolean>;
 }
@@ -49,12 +49,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       try {
         const account = await signInForRole(provider, email, password, requiredRole);
         setSession(account); setUnavailable(false);
+        return account;
       } catch (error) {
         if (error instanceof AccountRoleMismatchError) setSession(null);
         throw error;
       }
     },
-    async signUp(input) { const account = await provider.signUp(input); setSession(account); setUnavailable(false); },
+    async signUp(input) { const account = await provider.signUp(input); setSession(account); setUnavailable(false); return account; },
     async updateName(input) { const account = await provider.updateName(input); setSession(account); setUnavailable(false); },
     signOut() {
       if (confirmation.current) return confirmation.current.promise;

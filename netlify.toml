@@ -1,0 +1,14 @@
+# Read by Netlify tooling only. No site is created or deployed by this file.
+[build]
+  command = "npm run build"
+  publish = ".next-online-test"
+
+[build.environment]
+  NODE_VERSION = "24"
+  NEXT_PUBLIC_APP_ENV = "online-test"
+  NEXT_PUBLIC_FIREBASE_EMULATORS = "false"
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID = "group1-testing"
+
+# Set AWS_LAMBDA_JS_RUNTIME=nodejs24.x in the Netlify dashboard, not this file.
+# Set all other public and server-only values securely in their proper scopes.
+# The automatically detected Netlify Next.js adapter handles dynamic routes.

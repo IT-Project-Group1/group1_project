@@ -1,5 +1,7 @@
 import { emulatorsEnabled, FIREBASE_DEMO_PROJECT_ID, FIREBASE_EMULATOR_HOSTS } from "@/lib/config";
 import { normaliseEmail, roleForEmail, validName } from "@/lib/account/policy";
+import { onlineTesting } from "@/lib/config/environment";
+import { createCloudVotingAdminStore } from "./cloud-store";
 
 type Value = { nullValue?: null; booleanValue?: boolean; integerValue?: string; doubleValue?: number; stringValue?: string; timestampValue?: string; arrayValue?: { values?: Value[] }; mapValue?: { fields?: Record<string, Value> } };
 export interface StoredDocument { id: string; data: Record<string, unknown>; updateTime: string; }
@@ -35,6 +37,7 @@ export function decodeValue(value: Value): unknown {
   throw new Error("unsupported_firestore_value");
 }
 export async function downloadPublicProjectImage(path: string, fetchImpl: typeof fetch = fetch) {
+  if (onlineTesting()) { const { downloadOnlineImage } = await import("@/lib/storage/server"); return downloadOnlineImage(path); }
   if (!emulatorsEnabled() || FIREBASE_DEMO_PROJECT_ID !== "demo-oc-innsbruck" || FIREBASE_EMULATOR_HOSTS.storage.host !== "127.0.0.1") throw new VotingServerError("emulator-only", 503);
   if (!/^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(path)) throw new VotingServerError("image-not-found", 404);
   const response = await fetchImpl(`http://127.0.0.1:${FIREBASE_EMULATOR_HOSTS.storage.port}/v0/b/${FIREBASE_DEMO_PROJECT_ID}.appspot.com/o/${encodeURIComponent(path)}?alt=media`, {
@@ -52,6 +55,7 @@ function stored(value: { name: string; fields?: Record<string, Value>; updateTim
 
 /** Trusted local server access only. Never imported by the voting client barrel. */
 export function createVotingAdminStore(fetchImpl: typeof fetch = fetch) {
+  if (onlineTesting()) return createCloudVotingAdminStore();
   if (!emulatorsEnabled() || FIREBASE_DEMO_PROJECT_ID !== "demo-oc-innsbruck"
     || FIREBASE_EMULATOR_HOSTS.firestore.host !== "127.0.0.1" || FIREBASE_EMULATOR_HOSTS.auth !== "http://127.0.0.1:9099") throw new VotingServerError("emulator-only", 503);
   const resource = `projects/${FIREBASE_DEMO_PROJECT_ID}/databases/(default)/documents`;
@@ -150,7 +154,7 @@ export function createVotingAdminStore(fetchImpl: typeof fetch = fetch) {
       const profileResponse = await request(`${base}/givingAccounts/${safePath(user.localId)}`);
       if (!profileResponse.ok) throw new VotingServerError("organiser-required", 403);
       const profile = stored(await profileResponse.json() as Parameters<typeof stored>[0]).data;
-      if (profile.registrationVersion !== 1 || profile.role !== "organiser" || !validName(profile.firstName) || !validName(profile.lastName)) throw new VotingServerError("organiser-required", 403);
+      if (profile.registrationVersion !== 1 || profile.role !== "organiser" || profile.disabled || profile.claimsPending || !validName(profile.firstName) || !validName(profile.lastName)) throw new VotingServerError("organiser-required", 403);
       return user.localId;
     },
   };

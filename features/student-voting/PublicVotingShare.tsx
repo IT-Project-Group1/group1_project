@@ -7,6 +7,7 @@ import { Button, Card, Input, buttonClassName } from "@/components/brand";
 import { Link } from "@/i18n/routing";
 import type { VotingRound } from "./provider";
 import styles from "./PublicVotingShare.module.css";
+import { onlineTesting } from "@/lib/config/environment";
 
 function RoundQr({ url, label }: { url: string; label: string }) {
   const { modules } = create(url, { errorCorrectionLevel: "M" });
@@ -30,6 +31,6 @@ export function PublicVotingShare({ round }: { round: VotingRound }) {
     <Input id="public-voting-link" label={t("public.linkLabel")} value={url} readOnly onFocus={event => event.currentTarget.select()} />
     <div className="flex flex-wrap gap-3"><Button variant="secondary" disabled={!url} onClick={() => void copy()}>{t("public.copy")}</Button><Link href={{ pathname: "/public-voting", query: { round: round.id } }} className={buttonClassName} data-variant="secondary">{t("public.openLink")}</Link></div>
     {copied && <p role="status" className="oc-hint m-0">{t(`public.${copied}`)}</p>}
-    <p className="oc-hint m-0">{t("public.networkNote")}</p>
+    <p className="oc-hint m-0">{t(onlineTesting() ? "public.networkOnlineNote" : "public.networkNote")}</p>
   </Card>;
 }

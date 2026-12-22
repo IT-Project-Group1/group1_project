@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getOcApi, OcApiError, type ApiTrace } from "@/lib/oc-api";
+import { onlineTesting } from "@/lib/config/environment";
 
 /**
  * Demo proxy: the browser calls this route, this route calls the sandbox API
@@ -11,6 +12,7 @@ import { getOcApi, OcApiError, type ApiTrace } from "@/lib/oc-api";
 const ALLOWED = /^v1\/(health|initiatives|ngos|donations|recipients|payout-batches|field-agents|delivery-events|proofs|companies|giving-rounds)(\/[A-Za-z0-9_-]+)?(\/(confirmations|votes))?$/;
 
 async function forward(request: NextRequest, params: Promise<{ path: string[] }>, method: "GET" | "POST") {
+  if (onlineTesting()) return NextResponse.json({ error: { code: "not-found" } }, { status: 404 });
   const { path } = await params;
   const joined = path.join("/");
   if (!ALLOWED.test(joined)) {

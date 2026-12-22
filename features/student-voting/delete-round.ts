@@ -1,5 +1,6 @@
 import { VotingServerError, type createVotingAdminStore, type StoredDocument } from "./server-rest";
 import { decodeRound } from "./decode";
+import { onlineReference } from "@/lib/storage/reference";
 
 type Store = ReturnType<typeof createVotingAdminStore>;
 interface DeletionPlan { title: string; paths: string[]; images: string[]; }
@@ -31,13 +32,13 @@ export async function deleteCompletedRound(store: Store, id: string, pointer: St
     for (const item of [...owned.map(row => ({ id: row.id, image: row.data.image })), ...round.projects]) {
       if (!ids.has(item.id) || !item.image || typeof item.image !== "object" || !("path" in item.image)) continue;
       const path = item.image.path;
-      if (path === `proposal-images/${item.id}/image.webp` || path === `proposal-images/${item.id}/image.jpg`) images.add(path);
+      if (path === `proposal-images/${item.id}/image.webp` || path === `proposal-images/${item.id}/image.jpg` || onlineReference(path, "image", item.id)) images.add(path as string);
     }
     const supportingFiles = await Promise.all([...ids].map(async proposalId => ({ proposalId, evidence: await store.get(`givingProposalEvidence/${proposalId}`) })));
     for (const { proposalId, evidence } of supportingFiles) {
       const file = evidence?.data.file;
       if (!file || typeof file !== "object" || !("path" in file)) continue;
-      if (["pdf", "jpg", "png", "webp"].some(extension => file.path === `proposal-evidence/${proposalId}/attachment.${extension}`)) images.add(file.path as string);
+      if (["pdf", "jpg", "png", "webp"].some(extension => file.path === `proposal-evidence/${proposalId}/attachment.${extension}`) || onlineReference(file.path, "evidence", proposalId)) images.add(file.path as string);
     }
     const plan: DeletionPlan = { title: round.title, images: [...images], paths: [
       ...[...ids].flatMap(proposalId => [`givingProposals/${proposalId}`, `givingProposalImages/${proposalId}`, `givingProposalEvidence/${proposalId}`, `givingEvidenceUploads/${proposalId}`]),

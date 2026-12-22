@@ -5,7 +5,7 @@ import { ACCOUNT_LIMITS, AccountPolicyError, capacityError, normaliseEmail, role
 /** Empty, in-memory reference implementation. No predefined accounts. */
 export function createFixtureAccountProvider(): AccountProvider {
   const users = new Map<string, { session: AccountSession; password: string }>();
-  const counts: Record<AccountRole, number> = { participant: 0, organiser: 0 };
+  const counts: Record<AccountRole, number> = { participant: 0, organiser: 0, applicant: 0 };
   const listeners = new Set<(session: AccountSession | null) => void>();
   let current: AccountSession | null = null;
   const emit = () => listeners.forEach(next => next(current ? { ...current } : null));

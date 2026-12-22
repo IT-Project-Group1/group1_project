@@ -15,6 +15,7 @@ import { PublishedResults } from "./PublishedResults";
 import { PublicVotingShare } from "./PublicVotingShare";
 import { RoundMenu } from "./RoundMenu";
 import { canShareVoting } from "./round-navigation";
+import { onlineTesting } from "@/lib/config/environment";
 
 export function RoundManager({ round, provider, changed, archived, panel = "overview", countedResults }: { round: VotingRound | null; provider: VotingProvider; changed: () => void; archived: boolean; panel?: OrganiserPanel; countedResults?: VotingResults | null }) {
   const t = useTranslations("Voting");
@@ -112,7 +113,7 @@ export function RoundManager({ round, provider, changed, archived, panel = "over
   if (panel === "proposals" && round.status !== "draft") return <Card accent="blue">{t("errors.method-locked")}</Card>;
   if (panel === "open" && round.status !== "draft") return <Card accent="blue">{t("screens.votingAlreadyStarted")}</Card>;
   if ((panel === "publish" || panel === "count") && round.status === "published") return <Card accent="mint" className="grid gap-4"><p className="m-0">{t("states.published")}</p><Link href={{ pathname: "/results", query: { round: round.id } }}>{t("viewPublishedResults")}</Link></Card>;
-  if (panel === "testing") return <Card accent="yellow" className="grid gap-4">
+  if (panel === "testing" && !onlineTesting()) return <Card accent="yellow" className="grid gap-4">
     <h2>{t("clarity.temporaryTesting")}</h2><p className="m-0">{t("demoNote")}</p>
     {!collecting && <p className="m-0">{t(organiserProvided ? "flow.preparationClosedNote" : "errors.demo-submissions-closed")}</p>}
     <div><Button variant="secondary" disabled={busy || round.status !== "draft" || !collecting || schedule.loading || schedule.failed} onClick={() => void perform("demo-proposals")}>{t(busy ? "working" : "addDemoProposals")}</Button></div>{feedback}

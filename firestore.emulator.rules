@@ -37,6 +37,8 @@ service cloud.firestore {
     }
     function accountMember() {
       return signedInAccount() && hasRegistration(request.auth.uid)
+        && !get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.get('disabled', false)
+        && !get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.get('claimsPending', false)
         && get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.role == emailRole()
         && validNames(get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data);
     }
@@ -51,7 +53,7 @@ service cloud.firestore {
         && withinCapacity(role, quota.count) && quota.lastAccountUid == uid;
     }
     function registrationFields(uid) {
-      return signedInAccount() && request.auth.uid == uid
+      return emailRole() == 'participant' && signedInAccount() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['role', 'firstName', 'lastName', 'registrationVersion'])
         && request.resource.data.keys().hasAll(['role', 'firstName', 'lastName', 'registrationVersion'])
         && request.resource.data.role == emailRole()
@@ -61,7 +63,7 @@ service cloud.firestore {
     }
     function quotaFields(role) {
       let account = getAfter(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data;
-      return signedInAccount() && role == emailRole() && !hasRegistration(request.auth.uid)
+      return role == 'participant' && signedInAccount() && role == emailRole() && !hasRegistration(request.auth.uid)
         && request.resource.data.keys().hasOnly(['count', 'lastAccountUid'])
         && request.resource.data.keys().hasAll(['count', 'lastAccountUid'])
         && request.resource.data.count is int
@@ -110,20 +112,32 @@ service cloud.firestore {
             && (data.get('proposalMode', '') == 'manual' || data.votingOpensAt >= data.proposalClosesAt) && data.votingOpensAt < data.votingClosesAt
             && data.votingClosesAt <= 253402300799999));
     }
-    function organiser() { return accountMember() && emailRole() == 'organiser'; }
+    function organiser() { return accountMember() && emailRole() == 'organiser'
+      && !get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.get('disabled', false)
+      && !get(/databases/$(database)/documents/givingAccounts/$(request.auth.uid)).data.get('claimsPending', false); }
     match /notes/{noteId} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
     match /givingAccounts/{uid} {
       allow read: if signedInAccount() && request.auth.uid == uid;
       allow create: if registrationFields(uid);
       // Legacy completion reserves a slot; members can later edit only their own names.
       allow update: if (!hasRegistration(uid) && registrationFields(uid))
-        || (accountMember() && request.auth.uid == uid
+        || (signedInAccount() && hasRegistration(uid) && request.auth.uid == uid
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['firstName', 'lastName'])
           && validNames(request.resource.data));
       allow delete: if false;
     }
+    match /givingOrganiserRequests/{uid} {
+      allow read: if request.auth != null && (request.auth.uid == uid || organiser());
+      allow write: if false;
+    }
+    match /givingNotifications/{uid}/items/{id} {
+      allow read: if request.auth != null && request.auth.uid == uid && organiser();
+      allow write: if false;
+    }
+    match /givingOrganiserSetup/{id} { allow read, write: if false; }
+    match /givingOrganiserAudit/{id} { allow read, write: if false; }
     match /givingAccountQuotas/{role} {
       allow get: if signedInAccount() && role == emailRole();
       allow list: if false;

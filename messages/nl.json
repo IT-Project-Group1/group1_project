@@ -186,8 +186,21 @@
   },
   "Proposals": {
     "myProjects": "Mijn voorstellen",
-    "roundActions": { "results": "Resultaten bekijken", "vote": "Stem op projecten", "signIn": "Log in om te stemmen", "manage": "Stemming beheren", "pending": "Resultaten volgen", "notOpen": "Stemming niet open", "scheduled": "Stemming opent binnenkort", "forRound": "{action}: {title}" },
-    "roundGroups": { "projectCount": "{count, plural, one {# project} other {# projecten}}", "otherProjects": "Overige gepubliceerde projecten", "loadError": "De titels van de financieringsrondes konden niet worden geladen. Probeer het opnieuw." },
+    "roundActions": {
+      "results": "Resultaten bekijken",
+      "vote": "Stem op projecten",
+      "signIn": "Log in om te stemmen",
+      "manage": "Stemming beheren",
+      "pending": "Resultaten volgen",
+      "notOpen": "Stemming niet open",
+      "scheduled": "Stemming opent binnenkort",
+      "forRound": "{action}: {title}"
+    },
+    "roundGroups": {
+      "projectCount": "{count, plural, one {# project} other {# projecten}}",
+      "otherProjects": "Overige gepubliceerde projecten",
+      "loadError": "De titels van de financieringsrondes konden niet worden geladen. Probeer het opnieuw."
+    },
     "attachmentSaveError": "We konden niet bevestigen dat je voorstel en ondersteunende bestand zijn opgeslagen. Je formulier is ongewijzigd. Controleer je verbinding en vernieuw de pagina voordat je het opnieuw probeert.",
     "title": "Projectvoorstellen",
     "intro": "Deel je project en vraag financiering aan voor de universitaire ronde. Gepubliceerde voorstellen zijn openbaar; zet geen persoonlijke gegevens in projectteksten.",
@@ -198,7 +211,8 @@
     "signedInRole": "Ingelogd als {role}",
     "roles": {
       "participant": "Student",
-      "organiser": "Organisator"
+      "organiser": "Organisator",
+      "applicant": "Kandidaat-Organisator"
     },
     "loading": "Projecten laden...",
     "refresh": "Opgeslagen voorstellen vernieuwen",
@@ -356,8 +370,10 @@
       "loading": "Ondersteunende informatie laden...",
       "loadError": "De ondersteunende informatie kon niet worden geladen.",
       "retry": "Opnieuw proberen",
-      "empty": "Er is geen ondersteunende informatie toegevoegd."
-    }
+      "empty": "Er is geen ondersteunende informatie toegevoegd.",
+      "onlineFileSizeError": "Kies een ondersteunend bestand tot 10 MB."
+    },
+    "imageOnlineSizeError": "Kies een foto tot 10 MB."
   },
   "Navigation": {
     "label": "Hoofdnavigatie",
@@ -383,7 +399,11 @@
     "pageLinksLabel": "Paginanavigatie",
     "myProfile": "Mijn profiel",
     "languageLabel": "Taal",
-    "languageNames": { "en": "English", "nl": "Nederlands", "de-AT": "Deutsch (Österreich)" },
+    "languageNames": {
+      "en": "English",
+      "nl": "Nederlands",
+      "de-AT": "Deutsch (Österreich)"
+    },
     "voting": "Stemmen",
     "results": "Stemresultaten",
     "rounds": "Financieringsronde beheren"
@@ -451,7 +471,7 @@
     "continueWork": "Ga naar je werkruimte",
     "signUpTitle": "Maak je account",
     "signInTitle": "Welkom terug",
-    "signUpLead": "Registreer met je universitaire e-mailadres, voornaam en achternaam. Je e-maildomein bepaalt of je student of organisator wordt.",
+    "signUpLead": "Maak je universitaire testaccount. Organisatoren hebben een uitnodiging of goedkeuring nodig.",
     "signInLead": "Log in op je account om verder te gaan.",
     "email": "E-mailadres",
     "password": "Wachtwoord",
@@ -470,7 +490,8 @@
     "role": "Rol",
     "roles": {
       "participant": "Student",
-      "organiser": "Organisator"
+      "organiser": "Organisator",
+      "applicant": "Kandidaat-Organisator"
     },
     "organiserInfo": "Je beheert deze werkruimte, beoordeelt voorstellen en publiceert projecten op de shortlist. Beoordelingsbesluiten blijven tot publicatie wijzigbaar.",
     "participantInfo": "Je kunt projectvoorstellen indienen en projecten bekijken die door de organisator zijn gepubliceerd.",
@@ -524,7 +545,11 @@
     "signOutYes": "Ja, uitloggen",
     "signOutNo": "Nee, ingelogd blijven",
     "signOutFailed": "Uitloggen is niet gelukt. Probeer het opnieuw of kies Nee om ingelogd te blijven.",
-    "signOutNamedQuestion": "{name}, weet je zeker dat je wilt uitloggen?"
+    "signOutNamedQuestion": "{name}, weet je zeker dat je wilt uitloggen?",
+    "setupInvitation": "Uitnodiging Voor Eerste Organisatoren",
+    "setupInvitationHint": "Gebruik je privé-uitnodiging voor de eerste twee accounts. Laat leeg om daarna goedkeuring te vragen.",
+    "setupRequired": "Voor de eerste organisatoren is een uitnodiging voor jouw e-mail nodig. Vraag de projecteigenaar.",
+    "applicantInfo": "Je aanvraag wacht op een beslissing of is afgewezen. Je hebt geen organisatierechten."
   },
   "RoundRules": {
     "title": "Ronderegels",
@@ -564,17 +589,102 @@
   },
   "ApplicationMetadata": {
     "title": "OpenCharities | Universitair geven",
-    "description": "Stel projecten voor en geef richting aan de geefronde van je universiteit met OpenCharities."
+    "description": "Stel projecten voor en geef richting aan de geefronde van je universiteit met OpenCharities.",
+    "testingIndicator": "Universitair testprototype. Gebruik fictieve testaccounts."
   },
-  "ProjectReport": {"title":"Mijn voorstellen","lead":"Uw gepubliceerde voorstellen, gegroepeerd per financieringsronde.","navigation":"Navigatie projectoverzicht","browse":"Projecten bekijken","refresh":"Vernieuwen","loading":"Uw projecten laden...","signInNote":"Meld u aan om uw eigen gepubliceerde projecten te zien.","signIn":"Aanmelden","error":"Uw projecten konden niet worden geladen. Vernieuw om opnieuw te proberen.","empty":"U heeft nog geen gepubliceerde projecten. Ingediende projecten verschijnen hier na publicatie door de organisator.","requested":"Gevraagde financiering","points":"Ontvangen punten","allocated":"Toegewezen financiering","full":"Het gevraagde bedrag is volledig toegewezen.","partial":"Een deel van het gevraagde bedrag is toegewezen.","none":"Aan dit project is geen financiering toegewezen.","results":"Ronderesultaten bekijken","states":{"pending":"Resultaten volgen","published":"Resultaten gepubliceerd","unavailable":"Ronde niet beschikbaar","unscoped":"Geen gekoppelde stemronde","notIncluded":"Niet op dit stembiljet"},"proposalCount":"{count, plural, one {# voorstel} other {# voorstellen}}","position":"Plaats in de ronde: {rank}","sharedPosition":"Gedeelde plaats in de ronde: {rank}","noPosition":"Geen plaats: geen punten ontvangen"},
+  "ProjectReport": {
+    "title": "Mijn voorstellen",
+    "lead": "Uw gepubliceerde voorstellen, gegroepeerd per financieringsronde.",
+    "navigation": "Navigatie projectoverzicht",
+    "browse": "Projecten bekijken",
+    "refresh": "Vernieuwen",
+    "loading": "Uw projecten laden...",
+    "signInNote": "Meld u aan om uw eigen gepubliceerde projecten te zien.",
+    "signIn": "Aanmelden",
+    "error": "Uw projecten konden niet worden geladen. Vernieuw om opnieuw te proberen.",
+    "empty": "U heeft nog geen gepubliceerde projecten. Ingediende projecten verschijnen hier na publicatie door de organisator.",
+    "requested": "Gevraagde financiering",
+    "points": "Ontvangen punten",
+    "allocated": "Toegewezen financiering",
+    "full": "Het gevraagde bedrag is volledig toegewezen.",
+    "partial": "Een deel van het gevraagde bedrag is toegewezen.",
+    "none": "Aan dit project is geen financiering toegewezen.",
+    "results": "Ronderesultaten bekijken",
+    "states": {
+      "pending": "Resultaten volgen",
+      "published": "Resultaten gepubliceerd",
+      "unavailable": "Ronde niet beschikbaar",
+      "unscoped": "Geen gekoppelde stemronde",
+      "notIncluded": "Niet op dit stembiljet"
+    },
+    "proposalCount": "{count, plural, one {# voorstel} other {# voorstellen}}",
+    "position": "Plaats in de ronde: {rank}",
+    "sharedPosition": "Gedeelde plaats in de ronde: {rank}",
+    "noPosition": "Geen plaats: geen punten ontvangen"
+  },
   "Voting": {
     "simulatedFunding": "Alle bedragen zijn gesimuleerd; er wordt geen echt geld beheerd of overgemaakt.",
-    "budgetCheck": {"title":"Een toewijzingstotaal controleren","note":"Controleer een voorgesteld totaal tegen het rondebudget. Projecttoewijzingen en resultaten veranderen niet.","amount":"Voorgestelde totale toewijzing (EUR)","check":"Totaal controleren","invalid-amount":"Voer een niet-negatief bedrag in met maximaal twee decimalen, zonder scheidingstekens voor duizendtallen.","budget-exceeded":"Toewijzing geweigerd: het totaal mag het rondebudget van {limit} niet overschrijden. Toewijzingen en resultaten zijn niet gewijzigd.","within-budget":"Dit totaal valt binnen het rondebudget van {limit}. Toewijzingen en resultaten zijn niet gewijzigd."},
-    "verification": {"title":"Telling controleren","matched":"Totalen kloppen","mismatch":"Totalen controleren","note":"Stembiljetten tellen inzendingen; punten hangen af van de stemmethode. Deze controle vergelijkt de opgeslagen totalen en is geen onafhankelijke controle van individuele stemmen. Keuzes en identiteiten worden niet getoond.","ballots":"Getelde stembiljetten","points":"Totaal punten","allocated":"Totaal toegewezen","remaining":"Resterend budget","projects":"Projectscores en toewijzingen","project":"Project","score":"Punten","funding":"Toegewezen","total":"Totaal","reconciliation":"{allocated} toegewezen + {remaining} resterend = {budget} rondebudget.","mismatchNote":"De getoonde totalen kloppen niet. Vernieuw en vraag de organisator de telling te controleren."},
-    "ballotFeedback": {"selected":"Geselecteerd","selectionCount":"{count, plural, =0 {Geen projecten geselecteerd} one {# project geselecteerd} other {# projecten geselecteerd}}","ranksEntered":"Rangschikkingen ingevuld: {count} van {total}"},
-    "dashboard": {"browse":"Rondes bekijken","createNote":"Maak een nieuwe financieringsronde en kies hoe voorstellen en stemmen werken.","browseNote":"Vind alle rondes, projecten en gepubliceerde resultaten op één plek.","currentActions":"Acties voor de huidige ronde","roundListNote":"Selecteer een ronde voor de details of open de gepubliceerde resultaten. Geschikte rondes kunt u hier verwijderen."},
-    "catalogue": { "allRounds": "Alle rondes", "chooseResults": "Selecteer een ronde om de gepubliceerde resultaten te bekijken.", "chooseDetails": "Selecteer een ronde om de details en projecten te bekijken.", "recordsNote": "Beheer verwijderingen hier. Afgeronde rondes en lege huidige concepten kunnen worden verwijderd; andere rondes blijven behouden.", "noResults": "Er zijn nog geen stemresultaten gepubliceerd.", "noRounds": "Er zijn geen rondes beschikbaar.", "chooseAnother": "Andere ronde kiezen", "allResults": "Alle resultaten bekijken", "sharingClosed": "Stemlinks kunnen alleen worden gedeeld terwijl een openbare stemming open is.", "projects": "Projecten", "requested": "Aangevraagde financiering: {amount}", "noProjects": "Er zijn nog geen projecten aan deze ronde toegevoegd." },
-    "menu": {"title":"Rondeacties","proposals":"Voorstellen beheren","share":"Stemlink delen","history":"Rondes bekijken","publicOnly":"QR-delen is beschikbaar voor openbare stemrondes.","deleteNote":"Een lege ronde kan worden verwijderd voordat er voorstellen of stemmen zijn toegevoegd.","noRecords":"Er zijn geen afgeronde rondes beschikbaar."},
+    "budgetCheck": {
+      "title": "Een toewijzingstotaal controleren",
+      "note": "Controleer een voorgesteld totaal tegen het rondebudget. Projecttoewijzingen en resultaten veranderen niet.",
+      "amount": "Voorgestelde totale toewijzing (EUR)",
+      "check": "Totaal controleren",
+      "invalid-amount": "Voer een niet-negatief bedrag in met maximaal twee decimalen, zonder scheidingstekens voor duizendtallen.",
+      "budget-exceeded": "Toewijzing geweigerd: het totaal mag het rondebudget van {limit} niet overschrijden. Toewijzingen en resultaten zijn niet gewijzigd.",
+      "within-budget": "Dit totaal valt binnen het rondebudget van {limit}. Toewijzingen en resultaten zijn niet gewijzigd."
+    },
+    "verification": {
+      "title": "Telling controleren",
+      "matched": "Totalen kloppen",
+      "mismatch": "Totalen controleren",
+      "note": "Stembiljetten tellen inzendingen; punten hangen af van de stemmethode. Deze controle vergelijkt de opgeslagen totalen en is geen onafhankelijke controle van individuele stemmen. Keuzes en identiteiten worden niet getoond.",
+      "ballots": "Getelde stembiljetten",
+      "points": "Totaal punten",
+      "allocated": "Totaal toegewezen",
+      "remaining": "Resterend budget",
+      "projects": "Projectscores en toewijzingen",
+      "project": "Project",
+      "score": "Punten",
+      "funding": "Toegewezen",
+      "total": "Totaal",
+      "reconciliation": "{allocated} toegewezen + {remaining} resterend = {budget} rondebudget.",
+      "mismatchNote": "De getoonde totalen kloppen niet. Vernieuw en vraag de organisator de telling te controleren."
+    },
+    "ballotFeedback": {
+      "selected": "Geselecteerd",
+      "selectionCount": "{count, plural, =0 {Geen projecten geselecteerd} one {# project geselecteerd} other {# projecten geselecteerd}}",
+      "ranksEntered": "Rangschikkingen ingevuld: {count} van {total}"
+    },
+    "dashboard": {
+      "browse": "Rondes bekijken",
+      "createNote": "Maak een nieuwe financieringsronde en kies hoe voorstellen en stemmen werken.",
+      "browseNote": "Vind alle rondes, projecten en gepubliceerde resultaten op één plek.",
+      "currentActions": "Acties voor de huidige ronde",
+      "roundListNote": "Selecteer een ronde voor de details of open de gepubliceerde resultaten. Geschikte rondes kunt u hier verwijderen."
+    },
+    "catalogue": {
+      "allRounds": "Alle rondes",
+      "chooseResults": "Selecteer een ronde om de gepubliceerde resultaten te bekijken.",
+      "chooseDetails": "Selecteer een ronde om de details en projecten te bekijken.",
+      "recordsNote": "Beheer verwijderingen hier. Afgeronde rondes en lege huidige concepten kunnen worden verwijderd; andere rondes blijven behouden.",
+      "noResults": "Er zijn nog geen stemresultaten gepubliceerd.",
+      "noRounds": "Er zijn geen rondes beschikbaar.",
+      "chooseAnother": "Andere ronde kiezen",
+      "allResults": "Alle resultaten bekijken",
+      "sharingClosed": "Stemlinks kunnen alleen worden gedeeld terwijl een openbare stemming open is.",
+      "projects": "Projecten",
+      "requested": "Aangevraagde financiering: {amount}",
+      "noProjects": "Er zijn nog geen projecten aan deze ronde toegevoegd."
+    },
+    "menu": {
+      "title": "Rondeacties",
+      "proposals": "Voorstellen beheren",
+      "share": "Stemlink delen",
+      "history": "Rondes bekijken",
+      "publicOnly": "QR-delen is beschikbaar voor openbare stemrondes.",
+      "deleteNote": "Een lege ronde kan worden verwijderd voordat er voorstellen of stemmen zijn toegevoegd.",
+      "noRecords": "Er zijn geen afgeronde rondes beschikbaar."
+    },
     "public": {
       "ballots": "Ontvangen stemmen",
       "chooseAudience": "Toegang tot stemmen",
@@ -598,7 +708,8 @@
       "copyFailed": "Selecteer de link hierboven en kopieer deze handmatig.",
       "openLink": "Openbare stemming openen",
       "networkNote": "Open deze app via een netwerkadres dat telefoons kunnen bereiken voordat je de QR-code deelt. Een localhost-link werkt alleen op deze computer.",
-      "modeLabel": "Toegang tot stemmen: {mode}"
+      "modeLabel": "Toegang tot stemmen: {mode}",
+      "networkOnlineNote": "Deel deze testlink met externe testers. Je computer hoeft niet aan te blijven."
     },
     "title": "Studentenstemming",
     "lead": "Stem op de gepubliceerde projecten in jouw ronde. Elke student kan per ronde een definitief stembiljet indienen.",
@@ -724,7 +835,8 @@
       "round-not-empty": "Deze ronde bevat voorstellen of stemgegevens en kan niet als lege ronde worden verwijderd.",
       "proposal-source-locked": "De projectbron kan na het aanmaken van deze ronde niet meer worden gewijzigd.",
       "close-before-counting": "Sluit de stemming voordat je de stemmen telt.",
-      "count-before-publishing": "Tel en controleer de stemmen voordat je de resultaten publiceert."
+      "count-before-publishing": "Tel en controleer de stemmen voordat je de resultaten publiceert.",
+      "developer-feature-disabled": "Testvoorbeelden zijn alleen lokaal beschikbaar."
     },
     "resultsLead": "Bekijk de uitslag en de verdeling van het budget nadat de organisator de resultaten heeft gepubliceerd.",
     "resultsWaiting": "De resultaten zijn nog niet gepubliceerd. Ze verschijnen hier zodra de organisator ze publiceert.",
@@ -904,6 +1016,36 @@
       "hani": "Hani",
       "noah": "Noah",
       "lucilla": "Lucilla"
+    }
+  },
+  "OrganiserApproval": {
+    "title": "Aanvragen Van Organisatoren",
+    "lead": "Beoordeel aanvragen. Een actieve organisator kan beslissen.",
+    "applicantLead": "Hieronder staat je aanvraag. Na goedkeuring krijg je toegang.",
+    "navigation": "Navigatie voor aanvragen",
+    "back": "Terug",
+    "refresh": "Vernieuwen",
+    "loading": "Aanvragen laden...",
+    "signIn": "Inloggen Als Organisator",
+    "restricted": "Toegang als organisator is vereist.",
+    "empty": "Geen aanvragen van organisatoren.",
+    "applied": "Aangevraagd op {date}",
+    "approve": "Goedkeuren",
+    "reject": "Afwijzen",
+    "markRead": "Markeren Als Gelezen",
+    "activate": "Toegang Als Organisator Activeren",
+    "notificationLabel": "Aanvragen van organisatoren: {count} ongelezen",
+    "states": {
+      "pending": "In Afwachting",
+      "approved": "Goedgekeurd",
+      "rejected": "Afgewezen"
+    },
+    "errors": {
+      "unavailable": "Aanvragen konden niet worden geladen. Probeer opnieuw.",
+      "refresh-required": "Vernieuw je sessie of log opnieuw in.",
+      "organiser-limit": "Alle drie plaatsen voor organisatoren zijn bezet.",
+      "request-resolved": "Een andere organisator heeft al beslist.",
+      "organiser-required": "Alleen een actieve organisator kan beslissen."
     }
   }
 }

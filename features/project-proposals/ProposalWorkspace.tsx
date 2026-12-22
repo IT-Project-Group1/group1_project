@@ -15,6 +15,7 @@ import { ProposalPicture } from "./ProposalPicture";
 import { canSubmitProposal } from "@/lib/proposal-source";
 import { ProposalEvidenceDetails } from "./ProposalEvidenceDetails";
 import { prepareEvidenceFile } from "./evidence-file";
+import { onlineTesting } from "@/lib/config/environment";
 import styles from "./ProposalWorkspace.module.css";
 import { groupPublishedProposals } from "./round-groups";
 import { proposalRoundAction } from "./round-action";
@@ -204,7 +205,7 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
               <div hidden><Input id="proposal-image" name="image" type="file" label={t("imageLabel")} accept="image/jpeg,image/png,image/webp" disabled={disabled} onChange={event => void chooseImage(event)} /></div>
               <Button variant="secondary" className={`${styles.compactPicker} ${styles.picturePicker}`} disabled={disabled || preparingImage} aria-controls="proposal-image" aria-describedby="proposal-image-label" onClick={event => event.currentTarget.form?.querySelector<HTMLInputElement>("#proposal-image")?.click()}>{t("attachImage")}</Button>
             </div>
-            {imageError && <p id="proposal-image-error" className="oc-hint m-0" role="alert">{t(imageError)}</p>}
+            {imageError && <p id="proposal-image-error" className="oc-hint m-0" role="alert">{t(onlineTesting() && imageError === "imageSizeError" ? "imageOnlineSizeError" : imageError)}</p>}
             {preparingImage && <p className="oc-hint m-0" role="status">{t("imagePreparing")}</p>}
             {image && <div className="grid gap-3"><p className="m-0 font-semibold">{t("imagePreview")}</p><ProposalPicture preview={image} title={t("formTitle")} /></div>}
             {imageSelected && <div><Button variant="secondary" className={`${styles.compactPicker} ${styles.picturePicker}`} disabled={busy} onClick={removeImage}>{t("removeImage")}</Button></div>}
@@ -218,7 +219,7 @@ export function ProposalWorkspace({ view = "published" }: { view?: "published" |
               {attachment && <span className="oc-hint min-w-0 break-all">{attachment.name}</span>}
               {attachmentSelected && <Button variant="secondary" className={styles.compactPicker} disabled={disabled} onClick={removeAttachment}>{t("supporting.removeFile")}</Button>}
             </div>
-            {evidenceError && <p id="proposal-supporting-file-error" className="oc-hint m-0" role="alert">{t(evidenceError)}</p>}
+            {evidenceError && <p id="proposal-supporting-file-error" className="oc-hint m-0" role="alert">{t(onlineTesting() && evidenceError === "supporting.fileSizeError" ? "supporting.onlineFileSizeError" : evidenceError)}</p>}
             {preparingEvidence && <p className="oc-hint m-0" role="status">{t("supporting.filePreparing")}</p>}
           </div>
           <div><Button type="submit" disabled={disabled || preparingImage || !!imageError || preparingEvidence || !!evidenceError}>{busy ? t("working") : t(organiserProvided ? "flow.saveProject" : "submit")}</Button></div>

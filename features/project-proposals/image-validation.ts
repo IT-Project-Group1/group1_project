@@ -1,4 +1,6 @@
 import type { ProposalImage, ProposalImageUpload } from "./provider";
+import { onlineReference, MAX_ONLINE_FILE_BYTES } from "@/lib/storage/reference";
+import { onlineTesting } from "@/lib/config/environment";
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 export const MAX_IMAGE_SIDE = 1600;
@@ -12,8 +14,8 @@ export function imagePath(proposalId: string, contentType: string = "image/webp"
 export function validImageReference(value: unknown, proposalId?: string): value is ProposalImage {
   if (!value || typeof value !== "object") return false;
   const image = value as ProposalImage;
-  return typeof image.path === "string" && /^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(image.path)
-    && (proposalId === undefined || image.path === imagePath(proposalId) || image.path === imagePath(proposalId, "image/jpeg"))
+  return typeof image.path === "string" && ((/^proposal-images\/[A-Za-z0-9_-]{1,128}\/image\.(webp|jpg)$/.test(image.path)
+    && (proposalId === undefined || image.path === imagePath(proposalId) || image.path === imagePath(proposalId, "image/jpeg"))) || !!onlineReference(image.path, "image", proposalId))
     && Number.isInteger(image.width) && image.width > 0 && image.width <= MAX_IMAGE_SIDE
     && Number.isInteger(image.height) && image.height > 0 && image.height <= MAX_IMAGE_SIDE;
 }
@@ -24,5 +26,5 @@ export function validImageUpload(image: ProposalImageUpload) {
 }
 export function imageFileError(file: Pick<File, "type" | "size">): "type" | "size" | null {
   if (!(IMAGE_TYPES as readonly string[]).includes(file.type)) return "type";
-  return file.size <= 0 || file.size > MAX_IMAGE_BYTES ? "size" : null;
+  return file.size <= 0 || file.size > (onlineTesting() ? MAX_ONLINE_FILE_BYTES : MAX_IMAGE_BYTES) ? "size" : null;
 }

@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { createEmulatorScheduleProvider } from "./emulator-provider";
+import { createScheduleProvider } from "./client";
 import type { RoundSchedule } from "./provider";
 
 export function useRoundSchedule(accountId: string | undefined, accountLoading: boolean) {
-  const [provider] = useState(createEmulatorScheduleProvider);
+  const [provider] = useState(createScheduleProvider);
   const [schedule, setSchedule] = useState<RoundSchedule | null>(null);
   const [loadedFor, setLoadedFor] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);

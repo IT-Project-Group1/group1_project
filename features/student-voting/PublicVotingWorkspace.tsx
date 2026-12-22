@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Badge, Button, Card } from "@/components/brand";
-import { createEmulatorVotingProvider } from "./emulator-provider";
+import { createVotingProvider } from "./client";
+import { onlineTesting } from "@/lib/config/environment";
 import { BallotForm } from "./BallotForm";
 import { PublishedResults } from "./PublishedResults";
 import { votingState } from "./logic";
@@ -12,7 +13,7 @@ import type { PublicVotingOverview } from "./provider";
 /** Public access never creates or replaces the application's signed-in account. */
 export function PublicVotingWorkspace({ roundId }: { roundId: string }) {
   const t = useTranslations("Voting");
-  const [provider] = useState(createEmulatorVotingProvider);
+  const [provider] = useState(createVotingProvider);
   const [overview, setOverview] = useState<PublicVotingOverview | null>(null);
   const [failed, setFailed] = useState<string | null>(null), [version, setVersion] = useState(0);
   const [now, setNow] = useState(0);
@@ -29,7 +30,7 @@ export function PublicVotingWorkspace({ roundId }: { roundId: string }) {
         if (active) setFailed(typeof error === "object" && error !== null && "code" in error ? String(error.code) : "voting-unavailable");
       } finally { pending = false; }
     }
-    void load(); const timer = setInterval(() => void load(), 10000);
+    void load(); const timer = setInterval(() => { if (!onlineTesting() || !document.hidden) void load(); }, onlineTesting() ? 60000 : 10000);
     return () => { active = false; clearInterval(timer); };
   }, [provider, roundId, version]);
   const status = overview ? votingState(overview.round, now) : null;

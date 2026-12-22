@@ -6,7 +6,7 @@ export const REGISTRATION_VERSION = 1;
 
 export function normaliseEmail(email: string) { return email.trim().toLowerCase(); }
 
-export function roleForEmail(email: string): AccountRole | null {
+export function roleForEmail(email: string): Exclude<AccountRole, "applicant"> | null {
   const address = normaliseEmail(email);
   if (address.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(address)) return null;
   const domain = address.slice(address.lastIndexOf("@") + 1);

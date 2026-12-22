@@ -3,12 +3,14 @@ import Stripe from "stripe";
 import { getAppUrl, getStripeSecretKey } from "@/lib/config";
 import { LiveKeyRefusedError } from "@/lib/config/stripe-guard";
 import { clampAmountEur, isLocale } from "@/lib/payments/checkout";
+import { onlineTesting } from "@/lib/config/environment";
 
 /**
  * Stripe TEST-mode Checkout Session (payments only, no Connect).
  * getStripeSecretKey() refuses anything that is not an sk_test_ key.
  */
 export async function POST(request: Request) {
+  if (onlineTesting()) return NextResponse.json({ error: { code: "not-found" } }, { status: 404 });
   let input: { amountEur?: unknown; locale?: unknown } = {};
   try {
     input = (await request.json()) as typeof input;

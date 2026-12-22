@@ -3,6 +3,7 @@
  * Server-only values must never be imported from client components.
  */
 import { assertNoLiveKeysInEnv, assertTestKey, assertNotLiveKey } from "./stripe-guard";
+import { getAppEnvironment, getPublicOnlineConfig } from "./environment";
 
 export const DEFAULT_SANDBOX_API_URL = "https://sandbox-api.opencharities.com";
 
@@ -39,11 +40,6 @@ export function getStripePublishableKey(): string | undefined {
   return key;
 }
 
-/** Privy app id; the Privy example is disabled while this is empty. */
-export function getPrivyAppId(): string | undefined {
-  return process.env.NEXT_PUBLIC_PRIVY_APP_ID || undefined;
-}
-
 export function emulatorsEnabled(): boolean {
   return process.env.NEXT_PUBLIC_FIREBASE_EMULATORS !== "false";
 }
@@ -51,6 +47,8 @@ export function emulatorsEnabled(): boolean {
 /** Called once at server startup (instrumentation.ts). */
 export function assertSafeEnvironment(): void {
   assertNoLiveKeysInEnv(process.env);
+  if (getAppEnvironment() === "online-test") getPublicOnlineConfig();
 }
 
 export { FIREBASE_DEMO_PROJECT_ID, FIREBASE_EMULATOR_HOSTS } from "./firebase-demo.mjs";
+export { getAppEnvironment, onlineTesting, getPublicOnlineConfig } from "./environment";

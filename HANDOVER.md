@@ -1,4 +1,24 @@
-# Handover — application accounts and navigation
+# Handover — Application And Cloud Testing
+
+## Current handover (22 December 2026)
+
+Start with [docs/cloud/FINAL-HANDOVER.md](docs/cloud/FINAL-HANDOVER.md). Approved test-project policy publication, live API/browser acceptance and scoped synthetic cleanup are complete. The two intended organisers remain; private login details stay outside Git. The app runs on localhost3002, while source upload/public hosting remain unapproved. No company repository/project, local emulator data or billing was changed.
+
+The authorised dual-environment implementation is described in [docs/cloud/IMPLEMENTATION-REPORT.md](docs/cloud/IMPLEMENTATION-REPORT.md). It supersedes historical statements below about emulator-only operation, domain-assigned organiser privileges, old branches, dependencies, environment templates and previous test counts. The historical notes are preserved as development context.
+
+The temporary online environment is intended only through approximately 14–21 January 2027. Default local Auth/Firestore/Storage remain on `demo-oc-innsbruck`. Online Auth/Firestore use `group1-testing`; online assets use two private Supabase buckets. The owner configured protected test services; approved Firestore/Supabase policies are active and cloud-connected acceptance/cleanup completed. No public hosting, billing change or company-project modification was performed.
+
+New seams: managed account registration in `lib/account`, `features/organiser-approval` (provider, fixture and API), cloud proposal/schedule/voting providers, shared `lib/backend` token/permission/transaction operations and `lib/storage` private object access. Existing fixture implementations and local providers remain available. Node 24, Next 16, React 19 and existing brand components remain in place.
+
+New dependencies are justified by the requested architecture: `firebase-admin` verifies identities and performs trusted Firestore/claim operations; `@supabase/supabase-js` performs server-only private storage operations; explicit `sharp` validates decoded images. Browser uploads use Firebase JWTs directly with exact-path storage RLS grants. No second registration system, paid function service or paid image transformation is introduced.
+
+New routes: `/[locale]/organiser-requests`, `/api/accounts/register`, `/api/accounts/recovery`, `/api/accounts/maintenance`, `/api/organisers`, `/api/online/proposals`, `/api/online/image`, `/api/online/schedule`, `/api/online/voting`. Existing voting management, public voting and image routes select the corresponding backend. Developer examples and sandbox/Stripe endpoints are blocked online.
+
+Configuration names and entry instructions are in `.env.online-test.example` and the setup guide; secrets stay outside Git. Existing `.env.local`, emulator exports and Git remotes must remain unchanged. `main` is the only development branch to use; commits and pushes need explicit authorisation.
+
+All new EN, NL and Austrian German UI copy is a first pass for team review. Live Firebase/Supabase API and browser acceptance passed. The proposed Vercel runtime (Netlify fallback) and external-device testing remain pending separate public-deployment approval. The unused optional Privy/viem Sepolia demo was removed; it is not part of university accounts or simulated funding. Public source release remains conditional on company permission and personal/asset review in docs/cloud/PUBLIC-REPOSITORY-REVIEW.md. Do not describe mock/local tests as successful cloud tests.
+
+## Historical implementation notes
 
 ## Current user-requested behaviour
 

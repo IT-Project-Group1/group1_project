@@ -1,0 +1,10 @@
+import { describe, expect, it } from "vitest";
+import { decisionError } from "./logic";
+import { createFixtureApprovalProvider } from "./fixture-provider";
+const pending = { uid: "applicant", email: "test@organisors.uibk.ac.at", firstName: "Test", lastName: "Applicant", status: "pending" as const, createdAt: 1 };
+describe("organiser approval decisions", () => {
+  it.each(["first", "second"])("allows either active organiser %s to approve", async actor => { const provider = createFixtureApprovalProvider({ requests: [pending], notifications: [{ id: pending.uid, read: false, status: "pending" }] }, actor, () => 2); await provider.decide(pending.uid, "approved"); const state = await provider.load(); expect(state.requests[0].status).toBe("approved"); expect(state.notifications[0].status).toBe("approved"); });
+  it("keeps rejected applicants without organiser access and prevents a second decision", async () => { const provider = createFixtureApprovalProvider({ requests: [pending], notifications: [] }, "first", () => 2); await provider.decide(pending.uid, "rejected"); await expect(provider.decide(pending.uid, "approved")).rejects.toThrow("request-resolved"); });
+  it("blocks self approval, non-organisers and a fourth active organiser", () => { const input = { actor: "first", applicant: "applicant", organiser: true, status: "pending" as const, decision: "approved", activeCount: 2 }; expect(decisionError({ ...input, actor: "applicant" })).toBe("organiser-required"); expect(decisionError({ ...input, organiser: false })).toBe("organiser-required"); expect(decisionError({ ...input, activeCount: 3 })).toBe("organiser-limit"); expect(decisionError({ ...input, activeCount: 3, decision: "rejected" })).toBeNull(); });
+  it("marks notifications read without mutating caller data", async () => { const seed = { requests: [pending], notifications: [{ id: pending.uid, read: false, status: "pending" }] }; const provider = createFixtureApprovalProvider(seed, "first", () => 2); await provider.markRead(pending.uid); expect((await provider.load()).notifications[0].read).toBe(true); expect(seed.notifications[0].read).toBe(false); });
+});

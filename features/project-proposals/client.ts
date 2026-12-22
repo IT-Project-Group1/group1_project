@@ -1,7 +1,9 @@
 "use client";
 
 import { createEmulatorProposalProvider } from "./emulator-provider";
+import { createCloudProposalProvider } from "./cloud-provider";
+import { onlineTesting } from "@/lib/config/environment";
 
 export function getProposalProvider() {
-  return createEmulatorProposalProvider();
+  return onlineTesting() ? createCloudProposalProvider() : createEmulatorProposalProvider();
 }
