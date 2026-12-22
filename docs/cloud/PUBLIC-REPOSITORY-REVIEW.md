@@ -10,7 +10,7 @@ The pattern scan is bounded: it cannot prove the absence of arbitrary passwords,
 
 ## Configuration and local data
 
-- `.env.local` and `.firebase/` are present and ignored. Their existing values/accounts/files are private and remain untouched. `.env.online-test.local` is absent. Only `.env.example` and `.env.online-test.example` are allowed templates; verify both remain value-free except explicit nonsecret mode/project defaults.
+- `.env.local`, `.env.online-test.local`, `.secrets/` and `.firebase/` are present and ignored. Protected online credentials/owner UID are now configured privately; the old absence-of-cloud-configuration preparation stage is superseded. Only `.env.example` and `.env.online-test.example` are allowed templates; verify both remain value-free except explicit nonsecret mode/project defaults.
 - No emulator exports, Auth records, private evidence, database snapshots or protected backups were found among scanned upload candidates/history by the path/content checks. Ignored verification records may contain synthetic credentials and remain excluded too.
 - Browser Firebase configuration and Supabase **publishable** identifiers are expected to be public after a website build; they do not grant administrative access. Server keys, service-account JSON, secret Supabase keys, invitations, recovery UIDs and host tokens must stay outside Git/browser bundles. Strong rules and server checks remain required.
 - `.gitignore`, `.vercelignore` and Next tracing exclusions provide separate protections. A CLI ignore file cannot conceal an already tracked file from public GitHub. Host build source can read host build credentials; public code and untrusted contributions must be reviewed before a privileged build.

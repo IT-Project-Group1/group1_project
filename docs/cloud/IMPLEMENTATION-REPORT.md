@@ -2,9 +2,15 @@
 
 Prepared: **22 December 2026**. Intended online testing period: until approximately **14–21 January 2027**.
 
-**Status:** reviewed Firestore rules/indexes were published with explicit approval exclusively to group1-testing; both indexes are READY. Supabase policy/rollback setup is owner-confirmed and live acceptance passed. The app runs locally on port3002. Authorised cleanup removed the temporary fixtures while preserving the two intended organisers and sealed bootstrap. Public hosting/repository release remain unapproved. No commit, push, public deployment, local-data migration, company-project change or billing change was performed. No conversation transcript was added or shared.
+**Status:** reviewed Firestore rules/indexes were published with explicit approval exclusively to group1-testing; both indexes are READY. Supabase policy/rollback setup is owner-confirmed and live acceptance passed. The app runs locally on port3002. Authorised cleanup removed the temporary fixtures while preserving the two intended organisers and sealed bootstrap. Public hosting/repository release remain unapproved. The approved cloud source was committed/uploaded privately as8a40fc65ea6312b8cff939b63064851ed072e60b. The newer automatic-hosting preparation remains uncommitted/unpushed. No public deployment, local-data migration, company-project change or billing change occurred. No conversation transcript was added or shared.
 
 ## Follow-up Review — 22 December 2026
+
+### Latest: automatic main-deployment preparation
+
+The cloud implementation was previously committed/uploaded privately to team/main as8a40fc65ea6312b8cff939b63064851ed072e60b; origin and origin/main upstream remained unchanged. The owner now selected native Vercel Hobby GitHub integration with automatic main deployments. Current official documentation states collaboration on public repositories is free, while private organisation Git integration is unsupported on Hobby. GitHub Admin access does not confer paid host seats/dashboard rights. A colleague-authored Production push remains a required post-approval activation check; no actual Vercel build/deploy is claimed.
+
+Prepared vercel.json main=true plus catch-all **=false, preserving native Next/Node24/Frankfurt/build settings. Added VERCEL-AUTOMATIC-DEPLOYMENTS.md with exact release/asset/history permission gates, Production variables, organisation-scoped GitHub App access, main Production branch, owner-controlled initial deployment and routine colleague-push workflow. Updated the older manual-only deployment guidance. Local config-rule validation is appropriate to this JSON/docs-only change; completed application tests were not repeated. The new changes remain uncommitted/unpushed. No repository visibility, cloud policy, private credential, emulator data, Git remote, billing or public deployment was changed.
 
 ### Owner recovery and private source upload preparation
 
@@ -188,7 +194,7 @@ Approved cloud publication, acceptance/cleanup and protected owner recovery conf
 
 ## 10. Repository Collaboration
 
-Active branch remains **main**, existing commit **f1168b8**; this implementation is uncommitted. No branch was created. Origin remains `https://github.com/opencharities-innsbruck/group-01.git`; team remains `https://github.com/IT-Project-Group1/group1_project.git`. Main still tracks origin/main. The existing pushboth alias remains configured but was not run. No remote was modified and neither repository received an upload.
+Active branch remains **main**, with the approved cloud implementation committed/uploaded privately as **8a40fc65ea6312b8cff939b63064851ed072e60b**. The new automatic-hosting config/docs are uncommitted. No branch was created. Origin remains `https://github.com/opencharities-innsbruck/group-01.git`; team remains `https://github.com/IT-Project-Group1/group1_project.git`. Main still tracks origin/main. The existing pushboth alias remains configured but was not run. No remote was modified and neither repository received an upload.
 
 Friends clone the private team repository using their own GitHub accounts, VS Code, Node24 and Java21; their own AI accounts are optional. Grant only needed repository permissions while retaining owner/admin/MFA/recovery control. Coordinate main-only changes and use fast-forward pulls; inspect divergent history and merge deliberately, never force-push. Authorised independent commands in the owner's workspace are `git push team main` and, with separate company approval, `git push origin main`. Do not automatically synchronise friends' work into the company remote. See CONTRIBUTING.md.
 

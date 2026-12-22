@@ -2,6 +2,8 @@
 
 ## Current handover (22 December 2026)
 
+Latest hosting decision: [automatic Vercel main deployments](docs/cloud/VERCEL-AUTOMATIC-DEPLOYMENTS.md) after publication permissions/approval. Public-repository Git collaboration is documented as free without paid Vercel seats; the present private organisation repository is not eligible for that Hobby Git path. Local vercel.json now enables only main and disables other branch deployments. This preparation is uncommitted; the previously approved cloud implementation was uploaded privately as8a40fc65ea6312b8cff939b63064851ed072e60b. No public activation occurred.
+
 Start with [docs/cloud/FINAL-HANDOVER.md](docs/cloud/FINAL-HANDOVER.md). Approved test-project policy publication, live API/browser acceptance and scoped synthetic cleanup are complete. The two intended organisers remain; private login details stay outside Git. The app runs on localhost3002, while source upload/public hosting remain unapproved. No company repository/project, local emulator data or billing was changed.
 
 The authorised dual-environment implementation is described in [docs/cloud/IMPLEMENTATION-REPORT.md](docs/cloud/IMPLEMENTATION-REPORT.md). It supersedes historical statements below about emulator-only operation, domain-assigned organiser privileges, old branches, dependencies, environment templates and previous test counts. The historical notes are preserved as development context.
