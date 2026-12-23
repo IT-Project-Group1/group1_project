@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // Bundle the Admin SDK authentication chain: some serverless runtimes disable require(ESM).
   transpilePackages: ["firebase-admin", "jwks-rsa", "jose"],
+  // Firestore's REST serializer recognises int64 values by the Long constructor name.
+  serverExternalPackages: ["long"],
   outputFileTracingExcludes: {
     "/*": ["./.env", "./.env.*", "./.firebase/**/*", "./.secrets/**/*", "./docs/project/evidence/**/*", "./*service-account*.json", "./firebase-adminsdk-*.json"],
   },
