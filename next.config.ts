@@ -11,6 +11,8 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   distDir: nextOutputDirectory(),
   allowedDevOrigins: ["127.0.0.1"],
+  // Bundle the Admin SDK authentication chain: some serverless runtimes disable require(ESM).
+  transpilePackages: ["firebase-admin", "jwks-rsa", "jose"],
   outputFileTracingExcludes: {
     "/*": ["./.env", "./.env.*", "./.firebase/**/*", "./.secrets/**/*", "./docs/project/evidence/**/*", "./*service-account*.json", "./firebase-adminsdk-*.json"],
   },

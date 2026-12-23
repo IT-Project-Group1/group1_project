@@ -18,7 +18,8 @@
     "dev:online-test": "node scripts/online-test.mjs dev",
     "build:online-test": "node scripts/online-test.mjs build",
     "start:online-test": "node scripts/online-test.mjs start",
-    "build:netlify-online-test": "node scripts/online-test.mjs netlify-build"
+    "build:netlify-online-test": "node scripts/online-test.mjs netlify-build",
+    "test:online-runtime": "node scripts/check-firebase-admin-runtime.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",
