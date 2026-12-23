@@ -2,14 +2,15 @@ import { NextResponse } from "next/server";
 import { manageVotingRound } from "@/features/student-voting/server";
 import { createVotingAdminStore, VotingServerError } from "@/features/student-voting/server-rest";
 import { onlineTesting } from "@/lib/config/environment";
-import { checkOrigin, readJson, errorResponse } from "@/lib/backend/http";
+import { bearer, checkOrigin, readJson, errorResponse } from "@/lib/backend/http";
 import { rateLimit } from "@/lib/backend/rate-limit";
-import { AccessError } from "@/lib/backend/admin";
+import { AccessError, trustedAccount } from "@/lib/backend/admin";
 
 export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
-    if (onlineTesting()) checkOrigin(request);
+    checkOrigin(request);
+    await trustedAccount(bearer(request), true);
     if (Number(request.headers.get("content-length") ?? 0) > 16384) return NextResponse.json({ error: { code: "invalid-request" } }, { status: 413 });
     const store = createVotingAdminStore();
     const authorization = request.headers.get("authorization");

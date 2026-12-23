@@ -25,3 +25,6 @@ export function getSetupInvitations(): { email: string; token: string }[] {
   return value as { email: string; token: string }[];
 }
 export function getRecoveryUids() { return (process.env.OWNER_RECOVERY_UIDS ?? "").split(",").map(value => value.trim()).filter(Boolean); }
+export function getLocalRecoveryHash() {
+  return getAppEnvironment() === "local" && /^[a-f0-9]{64}$/.test(process.env.LOCAL_ACCOUNT_RECOVERY_HASH ?? "") ? process.env.LOCAL_ACCOUNT_RECOVERY_HASH! : "";
+}

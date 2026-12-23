@@ -3,6 +3,7 @@ import { synchroniseClaims } from "@/lib/backend/registration";
 import { bearer, checkOrigin, errorResponse, readJson } from "@/lib/backend/http";
 import { decideRequest } from "@/features/organiser-approval/server";
 import { rateLimit } from "@/lib/backend/rate-limit";
+import { requireRecent } from "@/features/account-lifecycle/control";
 export const runtime = "nodejs";
 export async function GET(request: Request) {
   try {
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
     await rateLimit(`approval-${identity.uid}`, 20, 60000);
     if (input.action === "mark-read" && typeof input.uid === "string" && /^[A-Za-z0-9_-]{1,128}$/.test(input.uid)) {
       await getAdminServices().db.doc(`givingNotifications/${identity.uid}/items/${input.uid}`).update({ read: true });
-    } else if (input.action === "decide" && typeof input.uid === "string" && typeof input.decision === "string") await decideRequest(identity.uid, input.uid, input.decision);
+    } else if (input.action === "decide" && typeof input.uid === "string" && typeof input.decision === "string") { requireRecent(identity); await decideRequest(identity.uid, input.uid, input.decision); }
     else throw new AccessError("invalid-request");
     return Response.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) { return errorResponse(error); }

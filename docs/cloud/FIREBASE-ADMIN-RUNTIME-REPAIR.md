@@ -1,6 +1,6 @@
 # Firebase Admin production-runtime repair
 
-Prepared 23 December 2026 in group-01. Local changes only: no commit, push or deployment; no cloud account/reset, policy, storage, ballot or proposal mutations.
+Initially prepared 23 December 2026 in group-01. The owner subsequently approved commit 16248dfca08c12eac769aa8b4e72df472ae944fc and a push exclusively to team/main. Vercel reported a successful automatic deployment and 16 production API checks passed. No cloud account reset, policy, storage, ballot or proposal mutation was performed.
 
 ## Root cause and evidence
 
@@ -75,3 +75,31 @@ The missing deployed hostname in Firebase Auth authorised domains was identified
 - https://github.com/auth0/node-jwks-rsa/issues/507
 - https://github.com/firebase/firebase-admin-node/issues/3181
 - https://vercel.com/docs/functions/runtimes/node-js/node-js-versions
+
+## Production log review and non-blocking maintenance warning
+
+On 23 December 2026 the owner reported reviewing the latest Vercel runtime logs. In the selected timeline the only message was from /api/online/voting:
+
+> The credentials option is deprecated. Please use the auth object constructor instead.
+
+Classification: non-blocking maintenance issue. The owner reported no ERR_REQUIRE_ESM or HTTP 500 errors in that selected timeline. This is owner-provided log evidence, not an independently authenticated log inspection or a claim that every historical request is error-free. Independent production verification already passed all 16 public-read/authentication/origin checks.
+
+Action: retain the warning in the maintenance backlog and review the upstream constructor migration during a separately justified, compatible SDK update. Do not change dependencies, service-account credentials, authentication configuration, token verification or security checks solely to suppress this message. No specific emitting library/version is asserted without a full warning stack. The warning does not block the controlled account-reset plan.
+
+## Account-reset readiness and lockout safeguards
+
+Read-only recheck: group1-testing still has two enabled organisers, the initial bootstrap remains closed with both original invitations consumed, and Email/Password sign-in is enabled. The deployed hostname group1-project-pi.vercel.app is now present in Firebase Auth authorised domains; the earlier missing-domain item has been resolved outside this documentation update. Existing local invitation configuration parses as two distinct eligible email-bound entries, but these are the old invitations, not newly generated ones. No fresh invitations or replacement accounts have been created.
+
+Technical deployment readiness is confirmed for the previously tested API boundaries. Destructive reset execution remains conditional on the owner's separate final confirmation and completion of the following preflight; this message is not authorisation to delete accounts or alter settings:
+
+1. Recheck and privately snapshot the exact account-related reset scope. Stop if unexpected users or dependent records appear. Preserve the shared givingRounds/university workspace, unrelated projects/votes/funding, all stored objects and local emulator data. The preserved workspace's historical creator reference will not automatically transfer to the new UID.
+2. During the approved cutover, generate two fresh independent 32-byte random invitation tokens, bound to [protected account identifier redacted] and [protected account identifier redacted]. Store tokens only in the protected .env.online-test.local and ignored .secrets/organiser-invitations.json. Never print tokens or include them in Git/reports. Validate two distinct normalised eligible emails and sufficiently long distinct tokens before use.
+3. While bootstrap is still sealed, load the replacement ORGANISER_SETUP_INVITES_JSON and an empty obsolete OWNER_RECOVERY_UIDS value in Vercel Production, then redeploy. Vercel needs raw JSON, without dotenv's surrounding single quotes. Verify the intended new deployment is active before deleting/reopening setup. Do not assume changing local configuration updates Vercel or an existing deployment. No runtime configuration change has been made during this readiness check.
+4. Check obsolete deployment URLs and other cloud-connected app instances before reopening bootstrap: they must not provide an accessible path that accepts the old invitation configuration. Earlier deployments retain earlier environment values. Use the current production website for registration; any necessary restriction/retirement of obsolete deployments or local cloud instances requires explicit approval. Do not alter emulator accounts/data or remove rollback source history.
+5. Confirm that the cutover deployment has cleared the obsolete OWNER_RECOVERY_UIDS setting, then perform only the approved Auth/profile/setup/account-related cleanup. Old accounts must not remain active while their setup record is reopened. Confirm the new invitation-bearing deployment and zero-user/zero-profile reset state before the owner begins registration. Do not broaden roles, rules, domain eligibility or organiser limits to avoid a setup error.
+6. The owner personally registers the first organiser through the deployed website, entering their own name, password and matching invitation. The assistant must not create that account or record the password. Keep the second invitation available until the second intended organiser completes registration; do not clear all invitations after the first success or prematurely close bootstrap.
+7. Verify the first account's new Firebase UID privately against its email, organiser profile, trusted claims and claimsPending=false. Configure that UID in protected local and Vercel Production OWNER_RECOVERY_UIDS, then redeploy. Recovery is UID-bound, not email-bound; the old UID must not be reused or printed. Normal invitation registration does not require the recovery allowlist to be populated.
+8. The second invitation completes controlled bootstrap. Later organiser registrations become applicants; existing organisers approve them, subject to the unchanged three-active-organiser cap. A failure during signup must trigger inspection of the same Auth UID/profile/setup state and a supported retry, not another blind reset, account recreation or direct role grant.
+9. After confirmed account deletion, remove .secrets/organiser-logins.json and retire any obsolete local invitation copies as approved. Retain the fresh invitation records installed during preflight until both intended registrations are complete. Do not remove private cloud/emulator backups indiscriminately or change unrelated credentials. New account passwords are not stored by the assistant.
+
+Current disposition: ready to schedule the controlled reset once its configuration preflight and final approval are complete. No reset, invitation rotation, credential cleanup, recovery reconfiguration, dependency change or additional deployment has occurred in this documentation step.

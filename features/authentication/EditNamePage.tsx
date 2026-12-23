@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Button, Card, Input, buttonClassName } from "@/components/brand";
 import { Link } from "@/i18n/routing";
 import { validateProfileNames } from "@/lib/account";
+import { ProfileSecurity } from "@/features/account-lifecycle/Settings";
 import { useAccount } from "./AccountContext";
 
 export function EditNamePage() {
@@ -46,5 +47,6 @@ export function EditNamePage() {
         </form>
       </Card>
     </> : <Card accent="blue" className="grid gap-4"><p>{t("signedOut")}</p><Link href="/sign-in" className={buttonClassName}>{t("signIn")}</Link></Card>}
+    <ProfileSecurity />
   </div>;
 }

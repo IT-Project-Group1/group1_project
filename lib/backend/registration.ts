@@ -4,11 +4,13 @@ import { getSetupInvitations } from "@/lib/config/server";
 import { roleForEmail, validName, normaliseEmail } from "@/lib/account/policy";
 import type { DecodedIdToken } from "firebase-admin/auth";
 import type { AccountRole } from "@/lib/account/provider";
+import { controlPath, digest } from "@/features/account-lifecycle/control";
 
 const sameToken = (a: string, b: string) => Buffer.byteLength(a) === Buffer.byteLength(b) && timingSafeEqual(Buffer.from(a), Buffer.from(b));
 export async function synchroniseClaims(uid: string) {
   const { db, auth } = getAdminServices(); const ref = db.doc(`givingAccounts/${uid}`), snapshot = await ref.get(), profile = snapshot.data();
-  if (!profile || !["organiser", "participant", "applicant"].includes(String(profile.role))) throw new AccessError("account-required", 403);
+  if (!profile || profile.deletionPending || !["organiser", "participant", "applicant"].includes(String(profile.role))) throw new AccessError("account-required", 403);
+  if ((await db.doc(controlPath).get()).data()?.resetInProgress) throw new AccessError("reset-in-progress", 409);
   const user = await auth.getUser(uid);
   await auth.setCustomUserClaims(uid, { ...user.customClaims, role: "authenticated", app_role: profile.disabled ? "applicant" : profile.role });
   await ref.update({ claimsPending: false });
@@ -20,16 +22,24 @@ export async function registerAccount(identity: DecodedIdToken, input: Record<st
   const accountRef = db.doc(`givingAccounts/${identity.uid}`), setupRef = db.doc("givingOrganiserSetup/state"), workspace = db.doc("givingRounds/university");
   const invitations = getSetupInvitations();
   await db.runTransaction(async tx => {
-    const account = await tx.get(accountRef);
+    const controlRef = db.doc(controlPath), [account, control] = await Promise.all([tx.get(accountRef), tx.get(db.doc(controlPath))]);
+    if (control.data()?.resetInProgress) throw new AccessError("reset-in-progress", 409);
     if (account.exists) return;
-    const [setup, organisers, round] = await Promise.all([tx.get(setupRef), tx.get(db.collection("givingAccounts").where("role", "==", "organiser")), tx.get(workspace)]);
+    const invitationToken = typeof input.setupInvitation === "string" ? input.setupInvitation : "";
+    const [setup, organisers, round, invitation] = await Promise.all([tx.get(setupRef), tx.get(db.collection("givingAccounts").where("role", "==", "organiser")), tx.get(workspace), tx.get(db.doc(`givingAccountInvitations/${digest(invitationToken)}`))]);
     const active = organisers.docs.filter(row => !row.data().disabled);
     const state = setup.data() ?? { closed: active.length > 0, usedEmails: [], initialCount: active.length > 0 ? 2 : 0 };
     const firstName = String(input.firstName).trim(), lastName = String(input.lastName).trim();
     let role: AccountRole = desired;
     if (desired === "organiser") {
       const used = Array.isArray(state.usedEmails) ? state.usedEmails as string[] : [];
-      if (!state.closed) {
+      const reusable = invitation.data();
+      if (invitationToken && reusable) {
+        if (reusable.consumed || reusable.email !== email || Number(reusable.expiresAt) <= now || active.length >= 3) throw new AccessError("invalid-invitation", 403);
+        tx.update(invitation.ref, { consumed: true, consumedAt: now });
+        if (reusable.ownerBootstrap) tx.set(controlRef, { ownerUids: [...new Set([...(control.data()?.ownerUids ?? []), identity.uid])] }, { merge: true });
+      } else if (invitationToken && control.data()?.lifecycleEnabled) throw new AccessError("invalid-invitation", 403);
+      else if (!state.closed && !control.data()?.lifecycleEnabled) {
         const token = typeof input.setupInvitation === "string" ? input.setupInvitation : "";
         if (invitations.length !== 2 || !invitations.some(invite => normaliseEmail(invite.email) === email && sameToken(invite.token, token)) || used.includes(email) || active.length >= 2) throw new AccessError("setup-invitation-required", 403);
         const initialCount = Number(state.initialCount ?? 0) + 1;
@@ -41,6 +51,7 @@ export async function registerAccount(identity: DecodedIdToken, input: Record<st
         if (!setup.exists) tx.set(setupRef, { ...state, updatedAt: now });
       }
     }
+    tx.set(controlRef, { revision: Number(control.data()?.revision ?? 0) + 1 }, { merge: true });
     tx.set(accountRef, { role, firstName, lastName, registrationVersion: 1, claimsPending: true, createdAt: now });
     if (!round.exists) tx.set(workspace, { createdByUid: identity.uid, phase: "proposals", budgetCents: 10000000 });
   });

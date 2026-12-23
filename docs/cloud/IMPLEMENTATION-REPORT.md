@@ -1,5 +1,20 @@
 # OpenCharities Innsbruck — Temporary Cloud Testing Implementation Report
 
+## Account lifecycle update ? 23 December 2026
+
+Navigation/privacy refinement: User Management is now a separate organiser profile-menu destination, with two summary cards and two expandable administration rows. Its API excludes student identity records and sign-in activity. Password change and self-deletion are part of Edit Your Profile; the previous settings URL redirects there. The header notification graphic and unread counter are smaller.
+
+The new lifecycle implementation is local and uncommitted. The existing deployed runtime repair remains at commit `16248dfca08c12eac769aa8b4e72df472ae944fc`; no new push or deployment has been performed. The manual cloud account reset remains paused and both existing cloud organisers are preserved.
+
+[ACCOUNT-LIFECYCLE.md](ACCOUNT-LIFECYCLE.md) documents the settings and organiser screens, account-only deletion/reset semantics, private invitations, owner recovery without a website account, concurrency controls, test results and approval gates. It also distinguishes tested emulator/API behaviour, read-only online checks and the still-pending authenticated live cloud acceptance. New UI copy is a first pass for team review.
+
+Final verification: lint and TypeScript passed; 317 unit/regression tests passed; the 11 separate Auth/Firestore/Storage acceptance cases passed; both production builds passed; all 31 production-runtime checks passed; 18 signed-out desktop/mobile/language browser checks passed. The final artifact scan checked 1,455 files with zero findings, and the 54 source candidates contain no protected values. No files are staged.
+
+The read-only cloud inventory still contains the two intended enabled organisers and two profiles. No lifecycle control document has been created online. The next steps requiring explicit approval are rules/index publication, scoped synthetic cloud acceptance, and separately the team-only commit/push/automatic deployment and real account reset.
+
+The earlier runtime-warning note remains non-blocking. Two private login-email identifiers were redacted from its uncommitted readiness section during the candidate security check. Protected environment and credential files were not edited. Existing remotes, main, upstream, data, branding and assets remain intact. Historical sections below describe their original review dates and are not the activation status of this new lifecycle feature.
+
+
 Prepared: **22 December 2026**. Intended online testing period: until approximately **14–21 January 2027**.
 
 **Status:** reviewed Firestore rules/indexes were published with explicit approval exclusively to group1-testing; both indexes are READY. Supabase policy/rollback setup is owner-confirmed and live acceptance passed. The app runs locally on port3002. Authorised cleanup removed the temporary fixtures while preserving the two intended organisers and sealed bootstrap. Public hosting/repository release remain unapproved. The approved cloud source was committed/uploaded privately as8a40fc65ea6312b8cff939b63064851ed072e60b. The newer automatic-hosting preparation remains uncommitted/unpushed. No public deployment, local-data migration, company-project change or billing change occurred. No conversation transcript was added or shared.

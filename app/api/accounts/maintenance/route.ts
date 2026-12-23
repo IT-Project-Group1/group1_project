@@ -1,4 +1,4 @@
-import { getRecoveryUids } from "@/lib/config/server";
+import { requireOwner } from "@/features/account-lifecycle/control";
 import { AccessError, getAdminServices, verifiedIdentity } from "@/lib/backend/admin";
 import { bearer, checkOrigin, readJson, errorResponse } from "@/lib/backend/http";
 import { cleanupExpiredUploads } from "@/lib/storage/server";
@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export async function POST(request: Request) {
   try {
     checkOrigin(request); const identity = await verifiedIdentity(bearer(request));
-    if (!getRecoveryUids().includes(identity.uid)) throw new AccessError("owner-required", 403);
+    await requireOwner(identity);
     await rateLimit(`maintenance-${identity.uid}`, 5, 60000); const input = await readJson(request);
     if (input.action !== "cleanup-expired") throw new AccessError("invalid-request");
     const { db } = getAdminServices(); let uploads = 0;

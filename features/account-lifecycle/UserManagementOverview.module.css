@@ -1,0 +1,112 @@
+.overview {
+  display: grid;
+  gap: var(--oc-space-3);
+  padding: var(--oc-space-3);
+}
+
+.heading {
+  font-size: var(--oc-type-h3-size);
+  line-height: var(--oc-type-h3-leading);
+}
+
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--oc-space-2);
+}
+
+.statistic {
+  display: grid;
+  min-width: 0;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-3);
+}
+
+.value {
+  margin: 0;
+  font-size: var(--oc-type-h2-size);
+  font-weight: var(--oc-type-label-weight);
+  line-height: var(--oc-type-h2-leading);
+}
+
+.caption {
+  display: grid;
+  gap: var(--oc-space-1);
+  margin-top: var(--oc-space-2);
+  overflow-wrap: anywhere;
+}
+
+.caption h2 {
+  font-size: var(--oc-type-body-size);
+  font-weight: var(--oc-type-body-weight);
+  line-height: var(--oc-type-body-leading);
+}
+
+.caption p {
+  margin: 0;
+  color: var(--oc-text-muted);
+  font-size: var(--oc-type-label-size);
+  line-height: var(--oc-type-label-leading);
+}
+
+.administration {
+  display: grid;
+  border-top: 1px solid var(--oc-border);
+  margin-top: var(--oc-space-1);
+  padding-top: var(--oc-space-5);
+}
+
+.administration h2 {
+  margin-bottom: var(--oc-space-2);
+  font-size: var(--oc-type-body-size);
+  font-weight: var(--oc-type-label-weight);
+  line-height: var(--oc-type-body-leading);
+}
+
+.action {
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--oc-space-2);
+  padding: var(--oc-space-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--oc-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.action span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.action svg {
+  flex-shrink: 0;
+}
+
+.action:hover,
+.action[aria-expanded="true"] {
+  color: var(--oc-purple);
+}
+
+.action:disabled {
+  cursor: wait;
+}
+
+.chevron {
+  margin-left: auto;
+  color: var(--oc-text-muted);
+}
+
+.action[aria-expanded="true"] .chevron {
+  transform: rotate(90deg);
+}
+
+@media (max-width: 480px) {
+  .statistics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

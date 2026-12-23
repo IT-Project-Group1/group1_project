@@ -1,0 +1,224 @@
+{
+  "scope": "group-01 account lifecycle; uncommitted local work",
+  "existingCommit": "16248dfca08c12eac769aa8b4e72df472ae944fc",
+  "preExistingChange": "docs/cloud/FIREBASE-ADMIN-RUNTIME-REPAIR.md already had an uncommitted warning/readiness update; two private login emails have additionally been redacted.",
+  "fileCount": 54,
+  "files": [
+    {
+      "path": ".env.example",
+      "status": "modified"
+    },
+    {
+      "path": "app/[locale]/account/settings/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/[locale]/account/users/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/[locale]/layout.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "app/[locale]/owner-recovery/page.tsx",
+      "status": "added"
+    },
+    {
+      "path": "app/api/accounts/bootstrap/route.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/api/accounts/lifecycle/route.ts",
+      "status": "added"
+    },
+    {
+      "path": "app/api/accounts/maintenance/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/api/accounts/recovery/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/api/online/voting/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/api/organisers/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "app/api/voting/rounds/route.ts",
+      "status": "modified"
+    },
+    {
+      "path": "docs/cloud/ACCOUNT-LIFECYCLE-FILES.json",
+      "status": "added"
+    },
+    {
+      "path": "docs/cloud/ACCOUNT-LIFECYCLE.md",
+      "status": "added"
+    },
+    {
+      "path": "docs/cloud/FIREBASE-ADMIN-RUNTIME-REPAIR.md",
+      "status": "modified"
+    },
+    {
+      "path": "docs/cloud/IMPLEMENTATION-REPORT.md",
+      "status": "modified"
+    },
+    {
+      "path": "docs/cloud/ORGANISERS.md",
+      "status": "modified"
+    },
+    {
+      "path": "features/account-lifecycle/client.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/control.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/deletion.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/emulator.acceptance.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/OwnerRecovery.tsx",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/policy.test.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/policy.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/server.ts",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/Settings.tsx",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/UserManagement.tsx",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/UserManagementOverview.module.css",
+      "status": "added"
+    },
+    {
+      "path": "features/account-lifecycle/UserManagementOverview.tsx",
+      "status": "added"
+    },
+    {
+      "path": "features/application-navigation/ProfileNavigation.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "features/authentication/EditNamePage.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "features/organiser-approval/NotificationLink.module.css",
+      "status": "added"
+    },
+    {
+      "path": "features/organiser-approval/NotificationLink.tsx",
+      "status": "modified"
+    },
+    {
+      "path": "features/organiser-approval/server.ts",
+      "status": "modified"
+    },
+    {
+      "path": "features/student-voting/emulator-provider.ts",
+      "status": "modified"
+    },
+    {
+      "path": "features/student-voting/online-server.ts",
+      "status": "modified"
+    },
+    {
+      "path": "firestore.cloud.indexes.json",
+      "status": "modified"
+    },
+    {
+      "path": "firestore.cloud.rules",
+      "status": "modified"
+    },
+    {
+      "path": "firestore.emulator.rules",
+      "status": "modified"
+    },
+    {
+      "path": "lib/backend/admin.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/backend/owner-recovery.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/backend/registration.ts",
+      "status": "modified"
+    },
+    {
+      "path": "lib/config/deployment-safety.mjs",
+      "status": "modified"
+    },
+    {
+      "path": "lib/config/lifecycle-testing.mjs",
+      "status": "added"
+    },
+    {
+      "path": "lib/config/local-owner-setup.mjs",
+      "status": "added"
+    },
+    {
+      "path": "lib/config/server.ts",
+      "status": "modified"
+    },
+    {
+      "path": "messages/de-AT.json",
+      "status": "modified"
+    },
+    {
+      "path": "messages/en.json",
+      "status": "modified"
+    },
+    {
+      "path": "messages/nl.json",
+      "status": "modified"
+    },
+    {
+      "path": "package.json",
+      "status": "modified"
+    },
+    {
+      "path": "README.md",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/check-firebase-admin-runtime.mjs",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/test-account-lifecycle.mjs",
+      "status": "added"
+    },
+    {
+      "path": "storage.emulator.rules",
+      "status": "modified"
+    }
+  ]
+}

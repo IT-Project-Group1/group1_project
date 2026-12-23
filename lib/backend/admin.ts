@@ -28,7 +28,8 @@ export async function trustedAccount(token: string | null, organiser = false) {
   const identity = await verifiedIdentity(token);
   const profile = await getAdminServices().db.doc(`givingAccounts/${identity.uid}`).get();
   const data = profile.data();
-  if (!data || !["participant", "organiser", "applicant"].includes(String(data.role)) || data.disabled || data.claimsPending) throw new AccessError("account-required", 403);
+  if (!data || !["participant", "organiser", "applicant"].includes(String(data.role)) || data.disabled || data.claimsPending || data.deletionPending) throw new AccessError("account-required", 403);
+  if ((await getAdminServices().db.doc("givingAccountControl/state").get()).data()?.resetInProgress) throw new AccessError("reset-in-progress", 409);
   if (getServerEnvironment().mode === "online-test" && (identity.role !== "authenticated" || identity.app_role !== data.role)) throw new AccessError("refresh-token-required", 403);
   if (organiser && data.role !== "organiser") throw new AccessError("organiser-required", 403);
   return { identity, profile: data };

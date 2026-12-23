@@ -39,7 +39,7 @@ export default async function LocaleLayout({
         <link rel="stylesheet" href={FONTS_URL} />
       </head>
       <body>
-        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Proposals: messages.Proposals, Voting: messages.Voting, ProjectReport: messages.ProjectReport, OrganiserApproval: messages.OrganiserApproval }}>
+        <NextIntlClientProvider messages={{ Navigation: messages.Navigation, Account: messages.Account, Lifecycle: messages.Lifecycle, Proposals: messages.Proposals, Voting: messages.Voting, ProjectReport: messages.ProjectReport, OrganiserApproval: messages.OrganiserApproval }}>
           <AccountProvider>
           <PageShell homeLabel={t("home")} footerNote={t("footer")} footerContent={<ApplicationFooter locale={locale} />} headerEnd={<HeaderControls />}>
             {onlineTesting() && <p className="oc-hint my-3" role="note">{String((messages.ApplicationMetadata as Record<string, string>).testingIndicator)}</p>}

@@ -40,7 +40,7 @@ async function main() {
       await delay(200);
     }
     if (!ready) throw new Error("Production server did not become ready");
-    for (const [path, expected] of [["/api/accounts/recovery", 405], ["/api/accounts/register", 405], ["/api/organisers", 401], ["/api/online/voting", 200]]) {
+    for (const [path, expected] of [["/api/accounts/recovery", 405], ["/api/accounts/register", 405], ["/api/accounts/lifecycle", 401], ["/api/accounts/bootstrap", 405], ["/api/organisers", 401], ["/api/online/voting", 200]]) {
       const response = await request(path);
       results.push({ path, method: "GET", expected, status: response.status });
       if (path === "/api/online/voting" && response.status === 200) {
@@ -48,7 +48,7 @@ async function main() {
         if (body.ballot != null || body.countedResults != null) throw new Error("Guest overview exposed private ballot/count data");
       }
     }
-    for (const path of ["/api/accounts/recovery", "/api/accounts/register", "/api/organisers", "/api/online/voting"]) {
+    for (const path of ["/api/accounts/recovery", "/api/accounts/register", "/api/accounts/lifecycle", "/api/organisers", "/api/online/voting"]) {
       for (const credential of ["absent", "malformed"]) {
         const headers = { "Content-Type": "application/json", Origin: origin };
         if (credential === "malformed") headers.Authorization = "Bearer malformed-local-verification-token";
@@ -61,6 +61,13 @@ async function main() {
       const body = await response.json();
       results.push({ path, method: "POST", credential: "disallowed-origin", expected: 403, status: response.status });
       if (body.error?.code !== "origin-denied") throw new Error("Origin enforcement did not reject the request");
+    }
+    const deniedRecovery = await request("/api/accounts/bootstrap", { method: "POST", headers: { "Content-Type": "application/json", Origin: origin }, body: JSON.stringify({ action: "preview", key: "invalid" }) });
+    results.push({ path: "/api/accounts/bootstrap", method: "POST", credential: "invalid-offline-key", expected: 403, status: deniedRecovery.status });
+    for (const locale of ["en", "nl", "de-AT"]) for (const page of ["account/edit", "account/users", "owner-recovery"]) {
+      const path = `/${locale}/${page}`, response = await request(path), html = await response.text();
+      results.push({ path, method: "GET", expected: 200, status: response.status });
+      if (html.includes("MISSING_MESSAGE")) throw new Error("Lifecycle translation missing in production");
     }
     const passed = results.every(result => result.status === result.expected) && !output.includes("ERR_REQUIRE_ESM");
     console.info(JSON.stringify({ node: process.version, nativeRequireEsm: false, productionRuntimePassed: passed, cases: results, scope: "No valid user credentials, account changes, votes, recovery actions or other cloud writes are performed. The guest overview reads public Firestore records." }, null, 2));

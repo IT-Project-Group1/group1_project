@@ -1,5 +1,7 @@
 # Organiser Setup, Approval And Recovery
 
+> Local lifecycle extension: see [ACCOUNT-LIFECYCLE.md](ACCOUNT-LIFECYCLE.md) for reusable invitations, account management and offline owner recovery. Activation is pending approval. Once enabled, the server seals legacy setup invitations permanently; do not reopen setup or replace the recovery allowlist during a reset. The original setup instructions below remain for initial legacy installations.
+
 The email domain is an eligibility format only. It never directly authorises organiser privileges. Firebase Authentication verifies credentials; the trusted backend owns role assignment. Cloud Supabase requires the technical JWT role `authenticated`; application roles are separately `participant`, `applicant` or `organiser`.
 
 The invitation, approval and notification implementation now passes actual cloud checks as well as the earlier isolated emulator checks. Both configured invitations were consumed by registrations with synthetic names/passwords; bootstrap is sealed. Actual third-organiser approval/claim activation, duplicate-decision refusal, both notification feeds/independent read state, capacity denial and fourth-applicant rejection passed. Authorised cleanup removed the extra synthetic accounts and retained the two intended organisers; their private logins are in ignored `.secrets/organiser-logins.json`, never in this document. Follow [ACTIVATION.md](ACTIVATION.md) for current status and the remaining protected owner-recovery UID choice.

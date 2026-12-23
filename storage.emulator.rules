@@ -2,6 +2,8 @@ rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
     function activeAccount() { return request.auth != null
+      && (!firestore.exists(/databases/(default)/documents/givingAccountControl/state)
+        || firestore.get(/databases/(default)/documents/givingAccountControl/state).data.get('resetInProgress', '') == '')
       && !firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.get('disabled', false)
       && !firestore.get(/databases/(default)/documents/givingAccounts/$(request.auth.uid)).data.get('claimsPending', false); }
     match /proposal-evidence/{proposalId}/{filename} {

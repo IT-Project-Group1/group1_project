@@ -349,3 +349,11 @@ Keep your existing .env.local and .firebase/local-data when updating your own in
 Read INTEGRATION.md before changing features and BRAND.md before changing the interface. Use the existing project structure and brand components. The project is supplied for the University of Innsbruck course; see LICENSE-NOTICE for usage restrictions.
 
 This setup guide describes the local prototype. It does not configure public hosting, real payments, cloud Firebase or automatic email delivery.
+
+## Account lifecycle and presentation recovery
+
+Personal controls: `/en/account/edit`. Organiser controls: `/en/account/users`, available from the organiser profile menu. Account-independent recovery: `/en/owner-recovery`. See [the lifecycle implementation and activation guide](docs/cloud/ACCOUNT-LIFECYCLE.md) before resetting any accounts. Existing cloud activation and destructive tests require explicit owner approval.
+
+Run `npm run test:account-lifecycle` with Node.js 24 and Java installed to test against fresh verification emulators on ports 9599, 8588 and 9299. It refuses occupied ports and existing data, imports/exports nothing and stops only its own services. Normal `npm test` deliberately skips that separate acceptance suite.
+
+On a fresh local installation only, `npm run owner:local-key` creates a protected offline bootstrap key in `.secrets/local-owner-recovery.json` and adds its hash to `.env.local`; restart the local server afterwards. Keep that file private. Existing owners should enrol or rotate recovery through User Management instead. This command never configures the online environment.

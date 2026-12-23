@@ -1,9 +1,11 @@
-import { collection, doc, getDocFromServer, getDocsFromServer, query, runTransaction, serverTimestamp, where } from "firebase/firestore";
+import { collection, doc, getDocFromServer, getDocsFromServer, query, where } from "firebase/firestore";
+import { authenticatedRequest } from "@/lib/backend/client";
+import type { Ballot } from "./provider";
 import { getAccountProvider } from "@/lib/account";
 import { getDemoServices } from "@/lib/firebase/client";
 import { getValidatedUser } from "@/lib/firebase/session";
 import { decodeBallot, decodeResults, decodeRound } from "./decode";
-import { validChoices, VotingError, votingState } from "./logic";
+import { VotingError } from "./logic";
 import type { VotingProvider, VotingResults } from "./provider";
 import { loadPublicVoting, castPublicVote } from "./public-client";
 import { roundReferences } from "./round-navigation";
@@ -50,22 +52,7 @@ export function createEmulatorVotingProvider(): VotingProvider {
     async cast(roundId, choices) {
       const account = await accounts.current();
       if (account?.role !== "participant") throw new VotingError("student-required");
-      const { db } = getDemoServices();
-      const ballotRef = doc(db, "givingVotingRounds", validId(roundId), "ballots", account.id);
-      await runTransaction(db, async transaction => {
-        const roundRecord = await transaction.get(doc(db, "givingVotingRounds", roundId));
-        const previous = await transaction.get(ballotRef);
-        if (previous.exists()) throw new VotingError("already-voted");
-        if (!roundRecord.exists()) throw new VotingError("round-not-found");
-        const round = decodeRound(roundId, roundRecord.data());
-        if (round.audience === "public") throw new VotingError("public-voting-required");
-        if (votingState(round, Date.now()) !== "open") throw new VotingError("voting-not-open");
-        if (!validChoices(round.method, round.projectIds, choices)) throw new VotingError("invalid-ballot");
-        transaction.set(ballotRef, { choices: [...choices], castAt: serverTimestamp() });
-      });
-      const record = await getDocFromServer(ballotRef);
-      const roundRecord = await getDocFromServer(doc(db, "givingVotingRounds", roundId));
-      return decodeBallot(decodeRound(roundId, roundRecord.data()!), record.data()!);
+      return authenticatedRequest<Ballot>("/api/online/voting", { roundId: validId(roundId), choices });
     },
     async manage(action, roundId, configuration) {
       if ((await accounts.current())?.role !== "organiser") throw new VotingError("organiser-required");

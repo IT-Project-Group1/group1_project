@@ -19,7 +19,9 @@
     "build:online-test": "node scripts/online-test.mjs build",
     "start:online-test": "node scripts/online-test.mjs start",
     "build:netlify-online-test": "node scripts/online-test.mjs netlify-build",
-    "test:online-runtime": "node scripts/check-firebase-admin-runtime.mjs"
+    "test:online-runtime": "node scripts/check-firebase-admin-runtime.mjs",
+    "owner:local-key": "node lib/config/local-owner-setup.mjs",
+    "test:account-lifecycle": "node scripts/test-account-lifecycle.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

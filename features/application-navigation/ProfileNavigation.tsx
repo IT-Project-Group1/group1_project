@@ -11,6 +11,7 @@ import styles from "./HeaderNavigation.module.css";
 
 export function ProfileNavigation({ open, toggle, close }: { open: boolean; toggle: () => void; close: () => void }) {
   const t = useTranslations("Navigation");
+  const lifecycle = useTranslations("Lifecycle");
   const menuId = useId();
   const root = useHeaderDisclosure(open, close);
   const account = useAccount();
@@ -29,6 +30,7 @@ export function ProfileNavigation({ open, toggle, close }: { open: boolean; togg
             <p className="oc-eyebrow m-0">{t("accountSection")}</p>
             <p className="m-0 break-words px-2 font-semibold">{account.session.firstName} {account.session.lastName}</p>
             <Link href="/account" className="flex min-h-11 items-center px-2 py-2" onClick={close}>{t("myProfile")}</Link>
+            {account.session.role === "organiser" && <Link href="/account/users" className="flex min-h-11 items-center px-2 py-2" onClick={close}>{lifecycle("users")}</Link>}
             <Button variant="secondary" onClick={() => void leave()}>{t("signOut")}</Button>
         </nav>
       </Card>}
