@@ -1,6 +1,12 @@
 "use client";
 import { EmailAuthProvider, reauthenticateWithCredential } from "firebase/auth";
 import { getDemoServices } from "@/lib/firebase/client";
+import { recentAuthentication } from "./policy";
+export async function authenticationIsRecent() {
+  const user = getDemoServices().auth.currentUser;
+  if (!user) throw new Error("sign-in-required");
+  return recentAuthentication((await user.getIdTokenResult()).claims.auth_time);
+}
 export async function freshAuthentication(password: string) {
   const user = getDemoServices().auth.currentUser;
   if (!user?.email) throw new Error("sign-in-required");

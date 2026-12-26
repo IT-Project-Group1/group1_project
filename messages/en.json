@@ -1060,6 +1060,8 @@
     "newPassword": "New password (at least 8 characters)",
     "changePassword": "Change Password",
     "deleteTitle": "Delete Account",
+    "deleteConfirmDescription": "Permanently delete your account? This cannot be undone. Your proposals, files, votes and published results will be preserved.",
+    "deletePasswordHint": "For your security, sign in again with your current password to continue.",
     "deleteNote": "Permanent deletion removes your login, profile, application and personal notifications. Proposals, files, ballots and published results remain, with account references anonymised. Your previous votes still count and cannot be cast again after re-registration.",
     "preview": "Preview Affected Records",
     "previewSummary": "Notifications: {notifications}. Applications: {applications}. Upload reservations revoked: {pendingUploadsRevoked}. Proposals retained: {proposalsRetained}.",

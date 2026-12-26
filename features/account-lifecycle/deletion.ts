@@ -31,7 +31,9 @@ export async function resetPreview() {
 }
 export async function beginDeletion(uid: string, confirmation: unknown, actor: string, ownerKey?: unknown, resetJob?: string) {
   if (confirmation !== CONFIRM_DELETE) throw new AccessError("confirmation-required");
-  if ((await protectedOwners()).includes(uid)) await recoveryControl(ownerKey);
+  // The HTTP route requires a verified recent identity for self-deletion.
+  // Administrative deletion and offline resets retain owner protection.
+  if (uid !== actor && (await protectedOwners()).includes(uid)) await recoveryControl(ownerKey);
   await accountControl();
   const { db } = getAdminServices(), ref = db.collection("givingAccountJobs").doc(), receipt = secret();
   const preview = await accountPreview(uid), hash = preview.email ? await identityKey(preview.email) : "";

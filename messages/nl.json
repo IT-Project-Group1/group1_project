@@ -1060,6 +1060,8 @@
     "newPassword": "Nieuw wachtwoord (minstens 8 tekens)",
     "changePassword": "Wachtwoord Wijzigen",
     "deleteTitle": "Account Verwijderen",
+    "deleteConfirmDescription": "Je account permanent verwijderen? Dit kan niet ongedaan worden gemaakt. Je voorstellen, bestanden, stemmen en gepubliceerde resultaten blijven behouden.",
+    "deletePasswordHint": "Voer voor je veiligheid je huidige wachtwoord opnieuw in om door te gaan.",
     "deleteNote": "Definitieve verwijdering wist je aanmelding, profiel, aanvraag en persoonlijke meldingen. Voorstellen, bestanden, stemmen en gepubliceerde resultaten blijven behouden, met geanonimiseerde accountverwijzingen. Eerdere stemmen blijven meetellen; na herregistratie kun je niet opnieuw stemmen.",
     "preview": "Betrokken Gegevens Bekijken",
     "previewSummary": "Meldingen: {notifications}. Aanvragen: {applications}. Ingetrokken uploadreserveringen: {pendingUploadsRevoked}. Behouden voorstellen: {proposalsRetained}.",

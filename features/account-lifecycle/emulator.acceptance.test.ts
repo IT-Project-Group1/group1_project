@@ -13,6 +13,8 @@ import { POST as bootstrapPost } from "@/app/api/accounts/bootstrap/route";
 import * as adminModule from "@/lib/backend/admin";
 import * as configModule from "@/lib/config/server";
 import * as storageModule from "@/lib/storage/server";
+import { createAdministrativeInvitation } from "./admin-recovery.mjs";
+import { FieldValue } from "firebase-admin/firestore";
 
 const enabled = process.env.ACCOUNT_LIFECYCLE_EMULATOR_TEST === "true";
 describe.skipIf(!enabled).sequential("isolated account lifecycle acceptance (never cloud or saved emulators)", () => {
@@ -190,8 +192,8 @@ describe.skipIf(!enabled).sequential("isolated account lifecycle acceptance (nev
     await registerAccount(fresh, registration(invite.token));
     expect((await getAdminServices().db.doc(`givingAccounts/${fresh.uid}`).get()).data()?.role).toBe("organiser");
   }, 30000);
-  it("requires recovery possession for owner deletion and survives deletion failure after Auth removal", async () => {
-    await expect(beginDeletion(owner.uid, "DELETE ACCOUNT", owner.uid)).rejects.toMatchObject({ code: "recovery-denied" });
+  it("requires recovery for administrative owner deletion and survives an Auth deletion failure", async () => {
+    await expect(beginDeletion(owner.uid, "DELETE ACCOUNT", "offline-owner")).rejects.toMatchObject({ code: "recovery-denied" });
     const temporary = await identity("synthetic-retry-delete", "participant"), { auth } = getAdminServices();
     const job = await beginDeletion(temporary.uid, "DELETE ACCOUNT", temporary.uid);
     await continueDeletion(job.jobId, job.receipt); await continueDeletion(job.jobId, job.receipt); await continueDeletion(job.jobId, job.receipt);
@@ -232,4 +234,47 @@ describe.skipIf(!enabled).sequential("isolated account lifecycle acceptance (nev
     await registerAccount(uninvited, registration());
     expect((await db.doc(`givingAccounts/${uninvited.uid}`).get()).data()?.role).toBe("applicant");
   }, 60000);
+  it("requires explicit confirmation and recent authentication for simple self-deletion of every role", async () => {
+    const { db, auth } = getAdminServices();
+    for (const role of ["participant", "organiser", "owner"]) {
+      const user = await identity(`synthetic-simple-${role}`, role === "owner" ? "organiser" : role);
+      if (role === "owner") await db.doc("givingAccountControl/state").update({ ownerUids: FieldValue.arrayUnion(user.uid) });
+      const bearer = await token(user.uid);
+      const request = (confirmed?: boolean) => new Request("http://localhost:3001/api/accounts/lifecycle", { method: "POST", headers: { Origin: "http://localhost:3001", "Content-Type": "application/json", Authorization: `Bearer ${bearer}` }, body: JSON.stringify({ action: "delete", confirmed }) });
+      expect((await lifecyclePost(request())).status).toBe(400);
+      expect((await lifecyclePost(request(false))).status).toBe(400);
+      const trusted = await trustedAccount(bearer);
+      const stale = vi.spyOn(adminModule, "trustedAccount").mockResolvedValueOnce({ ...trusted, identity: { ...trusted.identity, auth_time: 1 } });
+      try { expect((await lifecyclePost(request(true))).status).toBe(401); } finally { stale.mockRestore(); }
+      expect((await auth.getUser(user.uid)).disabled).toBe(false);
+      const response = await lifecyclePost(request(true)); expect(response.status).toBe(200);
+      const job = await response.json() as { jobId: string; receipt: string };
+      for (let i = 0; i < 8; i++) if ((await continueDeletion(job.jobId, job.receipt)).complete) break;
+      await expect(auth.getUser(user.uid)).rejects.toMatchObject({ code: "auth/user-not-found" });
+      expect((await db.doc(`givingAccounts/${user.uid}`).get()).exists).toBe(false);
+    }
+  }, 30000);
+  it("recovers after the last protected organiser self-deletes with no configured recovery key", async () => {
+    const { db, auth } = getAdminServices(), uid = "synthetic-restored-owner";
+    expect((await db.collection("givingAccounts").where("role", "==", "organiser").get()).size).toBe(1);
+    await db.doc("givingAccountControl/state").update({ recoveryHash: FieldValue.delete() });
+    const response = await lifecyclePost(new Request("http://localhost:3001/api/accounts/lifecycle", { method: "POST", headers: { Origin: "http://localhost:3001", "Content-Type": "application/json", Authorization: `Bearer ${await token(uid)}` }, body: JSON.stringify({ action: "delete", confirmed: true }) }));
+    expect(response.status).toBe(200); const job = await response.json() as { jobId: string; receipt: string };
+    for (let i = 0; i < 8; i++) if ((await continueDeletion(job.jobId, job.receipt)).complete) break;
+    await expect(auth.getUser(uid)).rejects.toMatchObject({ code: "auth/user-not-found" });
+    expect((await db.collection("givingAccounts").where("role", "==", "organiser").get()).size).toBe(0);
+    const stranger = await identity("synthetic-empty-uninvited", "unregistered"); await registerAccount(stranger, registration());
+    expect((await db.doc(`givingAccounts/${stranger.uid}`).get()).data()?.role).toBe("applicant");
+    const fresh = await identity("synthetic-cli-restored", "unregistered");
+    const invitation = await createAdministrativeInvitation(db, fresh.email!);
+    expect(invitation.expiresAt).toBeGreaterThan(Date.now());
+    await registerAccount(fresh, registration(invitation.token));
+    expect((await db.doc(`givingAccounts/${fresh.uid}`).get()).data()?.role).toBe("organiser");
+    expect((await db.doc("givingAccountControl/state").get()).data()?.ownerUids).toContain(fresh.uid);
+    expect((await db.doc("givingOrganiserSetup/state").get()).data()?.closed).toBe(true);
+    expect((await db.doc(`givingAccountInvitations/${digest(invitation.token)}`).get()).data()?.consumed).toBe(true);
+    const reuse = await identity("synthetic-cli-reuse", "unregistered");
+    await expect(registerAccount(reuse, registration(invitation.token))).rejects.toMatchObject({ code: "invalid-invitation" });
+    expect((await db.doc("givingProposals/retained-project").get()).exists).toBe(true);
+  }, 30000);
 });

@@ -5,6 +5,7 @@ import { enableRecovery, createInvitation, listAccounts, manageAccount, revokeOw
 import { protectedOwners, requireOwner, requireRecent } from "@/features/account-lifecycle/control";
 import { accountPreview, beginDeletion, continueDeletion } from "@/features/account-lifecycle/deletion";
 import { validDocumentId } from "@/lib/backend/proposal-access";
+import { CONFIRM_DELETE } from "@/features/account-lifecycle/policy";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 const json = (value: unknown) => Response.json(value, { headers: { "Cache-Control": "no-store" } });
@@ -27,6 +28,10 @@ export async function POST(request: Request) {
     }
     if (body.action === "delete") {
       const target = body.uid ? validDocumentId(body.uid) : identity.uid;
+      if (target === identity.uid) {
+        if (body.confirmed !== true) throw new AccessError("confirmation-required");
+        return json(await beginDeletion(target, CONFIRM_DELETE, identity.uid));
+      }
       if (target !== identity.uid) {
         await requireOwner(identity);
         if ((await protectedOwners()).includes(target)) throw new AccessError("protected-account", 403);

@@ -1060,6 +1060,8 @@
     "newPassword": "Neues Passwort (mindestens 8 Zeichen)",
     "changePassword": "Passwort ?ndern",
     "deleteTitle": "Konto L?schen",
+    "deleteConfirmDescription": "Dein Konto endg?ltig l?schen? Das kann nicht r?ckg?ngig gemacht werden. Deine Vorschl?ge, Dateien, Stimmen und ver?ffentlichten Ergebnisse bleiben erhalten.",
+    "deletePasswordHint": "Gib zur Sicherheit dein aktuelles Passwort erneut ein, um fortzufahren.",
     "deleteNote": "Die endg?ltige L?schung entfernt Anmeldung, Profil, Antrag und pers?nliche Benachrichtigungen. Vorschl?ge, Dateien, Stimmen und ver?ffentlichte Ergebnisse bleiben mit anonymisierten Kontoverweisen erhalten. Bereits abgegebene Stimmen z?hlen weiterhin; eine erneute Registrierung erlaubt keine zweite Stimme.",
     "preview": "Betroffene Daten Anzeigen",
     "previewSummary": "Benachrichtigungen: {notifications}. Antr?ge: {applications}. Widerrufene Uploadreservierungen: {pendingUploadsRevoked}. Erhaltene Vorschl?ge: {proposalsRetained}.",

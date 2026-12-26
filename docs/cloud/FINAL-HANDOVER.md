@@ -123,7 +123,7 @@ For a new organiser:
 4. The recipient opens `/en/sign-up?role=organiser`, enters their own name, email and password, and supplies that invitation. They register independently; nobody creates their password for them.
 5. The invitation expires after 24 hours, is bound to the exact email and is consumed atomically. It cannot exceed three active organisers. Without an invitation, normal post-setup registration creates a pending application requiring approval; the domain alone never grants privileges.
 
-My Profile → Edit Your Profile contains name editing, password change and self-deletion. Password change requires reauthentication and revokes sessions. Deletion requires preview, current password, `DELETE ACCOUNT` and final confirmation; previews clear the password field, so enter it again. Protected-owner deletion additionally requires the recovery key. Deletions are resumable and revoke outstanding Supabase upload grants. Historical proposals, files, ballots and published results remain, with personal references anonymised. Ordinary organisers cannot remove the protected owner or grant recovery privileges. User Management shows student counts, not a student presence/name directory.
+My Profile → Edit Your Profile contains name editing, password change and self-deletion. Password change requires reauthentication and revokes sessions. Self-deletion uses a Cancel / Delete Account dialog for students, organisers and protected owners alike. There is no affected-record preview, typed phrase or recovery-key field. A recent session proceeds directly; an older session asks for the current password. Successful deletion signs out and redirects to the locale homepage. Deletions are resumable and revoke outstanding Supabase upload grants. Historical proposals, files, ballots and published results remain, with personal references anonymised. Ordinary organisers cannot remove the protected owner or grant recovery privileges. User Management shows student counts, not a student presence/name directory.
 
 Deletion, demotion or suspension may free an organiser position; approval/reactivation/invitation redemption must still pass server-side capacity checks. Do not demote or suspend existing organisers as a test.
 
@@ -139,6 +139,19 @@ Read-only finalisation found **no recovery digest configured** and no reset in p
 6. Confirm privately that the key is saved and the status check succeeds. Report only success/failure, never the value. No Vercel environment update or redeploy is needed for this key.
 
 If owner controls are absent, stop and inspect the protected owner UID configuration with the owner; do not change another organiser's role or broaden security rules. The old owner UID settings remain until a replacement owner is verified.
+
+## Offline administrative recovery after the last organiser leaves
+
+Normal self-deletion never needs an offline recovery key. If a previously saved administrative recovery key exists, its separate Owner Recovery mechanism remains available. If no key was saved and all organisers are deleted, an authorised Firebase administrator can issue a protected-owner invitation outside the website using existing approved service-account credentials. An empty organiser list never grants public registration privileges.
+
+From a trusted Node 24 terminal in the project root, with the existing protected `.env.online-test.local` configuration and no emulator overrides, the administrator may run the following only after approving that specific recovery operation:
+
+```powershell
+$organiserEmail = Read-Host "Approved organiser email"
+node scripts/restore-owner-invitation.mjs --email $organiserEmail --confirm-owner-recovery
+```
+
+This command is not part of the deployed UI and does not create an account. It is restricted to group1-testing administrative credentials, refuses an active reset/full organiser capacity, seals legacy bootstrap and issues a single-use, email-bound invitation expiring after 24 hours. The private value is written only to an ignored `.secrets/owner-invitation-<random>.json` file, never printed. Open it privately, deliver it securely to its recipient, register independently through the normal organiser form, then remove the private invitation file after successful use. No real cloud recovery command was executed during testing; its transaction and last-organiser recovery were verified with isolated emulators. Never share administrative credentials or run the command just to test production.
 
 ## Planned final account reset — not executed, separate approval required
 
