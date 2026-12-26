@@ -1,6 +1,6 @@
 # Organiser Setup, Approval And Recovery
 
-> Local lifecycle extension: see [ACCOUNT-LIFECYCLE.md](ACCOUNT-LIFECYCLE.md) for reusable invitations, account management and offline owner recovery. Activation is pending approval. Once enabled, the server seals legacy setup invitations permanently; do not reopen setup or replace the recovery allowlist during a reset. The original setup instructions below remain for initial legacy installations.
+> Current procedure: [FINAL-HANDOVER.md](FINAL-HANDOVER.md) consolidates reusable invitations, registration, recovery-key generation and the approval-gated reset. These features are deployed and scoped live acceptance passed. No cloud recovery-key digest was configured at the final read-only check. Save and verify the owner key before any actual reset. Initial two-invitation instructions below apply only to legacy bootstrap, not routine replacement.
 
 The email domain is an eligibility format only. It never directly authorises organiser privileges. Firebase Authentication verifies credentials; the trusted backend owns role assignment. Cloud Supabase requires the technical JWT role `authenticated`; application roles are separately `participant`, `applicant` or `organiser`.
 
@@ -18,7 +18,7 @@ Existing local organiser profiles remain approved and are not rewritten or delet
 
 ## Later Applications
 
-An eligible organiser registration creates a private applicant identity and a pending request, with no organiser permissions. Each active organiser receives an in-app notification. The bell opens the requests page, showing name, email, application time and status. Marking one person's notification as read does not mark the other person's read state.
+Without a reusable invitation, an eligible post-setup organiser registration creates a private applicant identity and a pending request, with no organiser permissions. Valid invitations from User Management are single-use, email-bound, expire after 24 hours and remain subject to the three-active-organiser cap. Each active organiser receives an in-app notification. Marking one person's notification as read does not mark another person's notification as read.
 
 Either active organiser can approve or reject. The transaction verifies the deciding organiser, rejects self-approval and already-resolved requests, and checks active capacity. Shared setup revision and account-query reads serialise competing decisions. Only the first valid decision wins. Approval reserves one of at most three active positions, then synchronises trusted Firebase claims. While claims are pending, permissions remain restricted; applicants can retry activation. Rejection never grants access. Both organisers see the resolved notification status. The applicant can see their own result.
 
@@ -32,7 +32,7 @@ The server-only OWNER_RECOVERY_UIDS allowlist identifies owner-controlled Fireba
 
 An authenticated allowlisted owner may POST `/api/accounts/recovery` with JSON action `activate` or `remove` and the target UID, using its current Firebase ID token and an allowed same-origin request. Never paste the token into chat or commit it. The target must already have an eligible registered organiser/applicant identity. Activation respects the three-active-organiser cap. Removal disables application permissions, demotes claims and revokes refresh tokens. Both actions permanently seal bootstrap and create an audit entry. The target must sign in again after activation/revocation.
 
-Ordinary vacancies are filled by approval, not unrestricted registration. Owner activation is an explicit emergency recovery path, not a public signup shortcut. If the owner account is inaccessible, use the owner-controlled Firebase console to recover/create an identity, update only the server recovery UID allowlist, redeploy approved configuration, and perform audited recovery. Do not grant roles directly from browser code or broaden Firestore rules. Creating replacement identities or changing cloud settings requires owner approval.
+Ordinary vacancies can be filled by authorised approval or an email-bound reusable invitation, never unrestricted role assignment. Owner Recovery supports an account-independent key and special owner-bootstrap invitation, as documented in the final handover. Manual Firebase identity creation is not the normal reset procedure. Keep the saved key private and obtain separate approval for an actual reset; never broaden security rules or grant roles from browser code.
 
 `POST /api/accounts/maintenance` with action `cleanup-expired` is also restricted to the recovery owner. It performs bounded cleanup of expired storage grants/abandoned objects and stale rate counters, checking counter expiry transactionally. Run it before demonstrations and at shutdown; repeat if more than one bounded batch remains. It never deletes attached proposal assets.
 

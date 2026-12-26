@@ -23,13 +23,13 @@ The deployed website still runs the previously approved source until a separatel
 
 ### Personal account settings
 
-Open My Profile → Account Settings. Edit first and last names through the existing profile editor. The email address remains the fixed login identity. Password changes require the current password and an eight-character minimum for the new password. Firebase performs reauthentication and the password update; the server revokes existing refresh sessions, then the browser signs out.
+Open My Profile → Edit Your Profile. Password changes and account deletion share this page. Edit first and last names through the existing profile editor. The email address remains the fixed login identity. Password changes require the current password and an eight-character minimum for the new password. Firebase performs reauthentication and the password update; the server revokes existing refresh sessions, then the browser signs out.
 
 For deletion, enter the current password, preview affected data, type `DELETE ACCOUNT`, then confirm the final dialog. Previewing clears the password input, so enter it again before deletion. Protected owners must also supply the offline recovery key. A deletion receipt is stored only in that browser's local storage; it permits continuing this one already-authorised deletion after its login has been revoked. Clear it after completion. If it is lost, the protected owner can resume the pending job from User Management. If that owner is also being deleted, use Owner Recovery ? Check for Interrupted Reset to find and continue the recorded deletion without a login or browser receipt.
 
 ### Organiser administration
 
-Manage Funding Rounds → User Management. Search by name/email, filter roles, suspension and pending applications, and enter the current organiser password before each mutation. Password fields clear after each operation. Protected owners are labelled and ordinary organisers cannot alter them. Self-deletion uses personal settings, never the administrative delete action.
+Open the organiser profile menu → User Management. Counts appear first; organiser/applicant search and filters are inside Manage organiser accounts. Student identities and presence are not listed. Enter the current organiser password before each mutation. Password fields clear after each operation. Protected owners are labelled and ordinary organisers cannot alter them. Self-deletion uses personal settings, never the administrative delete action.
 
 Ordinary organisers can approve/reject applications, suspend/reactivate non-protected other users, remove organiser privileges and issue ordinary organiser invitations. Only protected owners can permanently delete another user or generate another user's password-reset action link. Such links are private, shown only in the authorised response, and must be delivered privately. No paid mail provider was added; the website does not claim to send emails. Reset links are Firebase action links and can be used without knowing the user's password.
 
@@ -93,7 +93,9 @@ Direct Firebase Auth sign-ups are a platform endpoint and cannot be atomically p
 
 All are default-denied to Firebase clients. Node-only server code verifies Firebase tokens with revocation checks and trusts server-owned profiles/claims. Offline recovery is a separate high-entropy capability, origin-checked, rate-limited after verification and never automatically enabled by an empty database. Deletion receipts can continue only one already-authorised job. Ordinary organisers cannot add protected owner UIDs or create owner-bootstrap invitations.
 
-## Verification evidence
+## Verification evidence (historical implementation record)
+
+For deployed status, focused Firefox/WebKit results, current owner-key readiness and reset approval gates, use FINAL-HANDOVER.md and PRODUCTION-VERIFICATION-2026-12-26.md. The implementation and activation records below describe their earlier checkpoints.
 
 - Lint and TypeScript: passed in the final combined verification pipeline.
 - Unit/regression suite: 317 passed; 11 acceptance cases deliberately skipped without the isolated-emulator flag.

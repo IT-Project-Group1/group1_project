@@ -1,5 +1,8 @@
 # Free Deployment For The January Demonstration
 
+> Current operations (26 December 2026): use [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for the existing deployed application, Elias/team workflow, owner recovery and final approval gates. The setup/import actions below are retained technical references, not instructions to recreate projects, reopen bootstrap, republish policies or change visibility. Actual Vercel plan/usage and organisation-repository eligibility still require dashboard confirmation; no paid upgrade is authorised.
+
+
 **Current chosen workflow:** native Vercel Hobby GitHub integration with automatic deployments from **main only**, conditional on authorised public team-repository release. See [VERCEL-AUTOMATIC-DEPLOYMENTS.md](VERCEL-AUTOMATIC-DEPLOYMENTS.md) for verified colleague/public-repository support, exact permissions and dashboard sequence. The change is prepared locally, not committed/uploaded/activated. This supersedes the earlier manual-per-deployment Vercel guidance; Netlify remains a manual fallback.
 
 Current operational handover: [FINAL-HANDOVER.md](FINAL-HANDOVER.md). Approved test-project cloud policies and localhost API/browser acceptance, including actual signed-link expiry, are complete. Scoped cleanup preserved the two intended organisers and removed the temporary fixtures. Actual public-host packaging/runtime and external-device acceptance remain pending separate approval.

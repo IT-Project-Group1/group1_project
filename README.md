@@ -2,26 +2,26 @@
 
 ## Current setup: local development and optional online testing
 
-For the completed cloud acceptance status, clean testing environment and colleague/deployment steps, read [FINAL-HANDOVER.md](docs/cloud/FINAL-HANDOVER.md). The latest cloud source is still uncommitted/unpushed; public deployment and repository release require separate approval.
+For the current architecture, Elias/team setup, account recovery and deployment workflow, read [FINAL-HANDOVER.md](docs/cloud/FINAL-HANDOVER.md). The existing application is deployed at https://group1-project-pi.vercel.app/en. New corrections still require approval before commit/push/deployment. Public source-release permissions are a separate issue.
 
 Local development remains the default: Node.js 24, Java 21, `npm ci`, `npm run emulators`, then `npm run dev` in a second VS Code terminal. Existing `.env.local` and `.firebase/local-data` remain private and unchanged.
 
-Online testing is a separate, explicitly configured environment for demonstrations until approximately **14–21 January 2027**. It uses Firebase Authentication/Firestore `group1-testing` (Spark), private Supabase Storage (Free) and a proposed manually deployed Next.js host. No cloud policies or deployment are applied by installing this code.
+Online testing is a separate, explicitly configured environment for demonstrations until approximately **14–21 January 2027**. It uses Firebase Authentication/Firestore `group1-testing`, private Supabase Storage and the existing Vercel deployment. Intended plans are Spark/Free/Hobby; confirm actual usage and subscription status in the dashboards. No cloud policies or deployment are applied by installing this code.
 
 Read these current guides before online setup or team handover:
 
 - [Cloud architecture and protected configuration](docs/cloud/SETUP.md)
 - [Organiser invitations, approvals and recovery](docs/cloud/ORGANISERS.md)
-- [Free hosting and manual deployment](docs/cloud/DEPLOYMENT.md)
+- [Vercel deployment and remaining platform checks](docs/cloud/VERCEL-AUTOMATIC-DEPLOYMENTS.md)
 - [Team development and repository ownership](CONTRIBUTING.md)
 - [Backups, retention and January shutdown](docs/cloud/BACKUP-AND-SHUTDOWN.md)
 - [Implementation report and verification status](docs/cloud/IMPLEMENTATION-REPORT.md)
 
 To prepare online settings, copy `.env.online-test.example` to `.env.online-test.local` and enter values locally. Never paste secrets into chat. After cloud setup is separately authorised, use `npm run dev:online-test` on port 3002, or `npm run build:online-test` followed by `npm run start:online-test`. These commands use `.next-online-test`, separate from local output and browser sessions.
 
-Student test accounts do not require mailbox verification. The first two organisers need owner-issued, email-bound setup invitations; later applicants require an existing organiser's approval. Organiser-looking addresses alone never grant organiser permissions. Existing local organiser accounts remain valid. See the organiser guide before using a fresh emulator installation.
+Student test accounts do not require mailbox verification. Organisers use reusable email-bound, expiring, single-use invitations, or apply for approval by an existing organiser. Invitation-controlled initial bootstrap remains separate. Organiser-looking addresses alone never grant organiser permissions. Existing local organiser accounts remain valid. See the handover guide before using a fresh emulator installation.
 
-The original installation instructions below remain useful for installing VS Code, Node and Java. Their earlier descriptions of domain-assigned organiser access are superseded by the protected workflow above.
+The installation instructions below cover local development. Use the handover guide for the separate cloud environment and secure organiser workflow.
 
 This guide explains how to install and run the university giving prototype from the supplied source-code ZIP. It covers the actual application and its setup, without sample accounts, sample projects or walkthrough examples.
 
@@ -186,11 +186,11 @@ The initial installation has no predefined login details or application records.
 4. Enter first name, last name, the eligible email address, password and password confirmation.
 5. Accept the account-data consent and submit the form.
 
-Student email addresses must end with @student.uibk.ac.at. Organiser email addresses must end with @organisors.uibk.ac.at. Use the organiser domain with exactly that spelling. The email domain determines the role.
+Student email addresses must end with @student.uibk.ac.at. Organiser applicants use @organisors.uibk.ac.at, with exactly that spelling. The domain selects the registration category; organiser privileges additionally require an authorised invitation or approval.
 
 Passwords must contain between 8 and 128 characters. Use your own credentials; there are no shared passwords. These registrations belong to the local emulator installation and do not create university mailboxes.
 
-Student registration has no application account cap. Up to three organiser accounts can be registered in each local installation. Signing out does not delete an account or free an organiser registration slot.
+Student registration has no application account cap. At most three organisers can be active. Deletion, suspension or removal of privileges can free a position; reactivation and replacement must pass the server's capacity checks. Signing out does not free a position.
 
 Each browser session has one active signed-in account. Use a separate browser profile or private browsing window if you need the student and organiser views open at the same time.
 
@@ -348,7 +348,7 @@ Keep your existing .env.local and .firebase/local-data when updating your own in
 
 Read INTEGRATION.md before changing features and BRAND.md before changing the interface. Use the existing project structure and brand components. The project is supplied for the University of Innsbruck course; see LICENSE-NOTICE for usage restrictions.
 
-This setup guide describes the local prototype. It does not configure public hosting, real payments, cloud Firebase or automatic email delivery.
+The installation sections describe local development. The handover guide documents the existing cloud deployment. Funding remains simulated; there are no real payments or automatic email-result notifications.
 
 ## Account lifecycle and presentation recovery
 

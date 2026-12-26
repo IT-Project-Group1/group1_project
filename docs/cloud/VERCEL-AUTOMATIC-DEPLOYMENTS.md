@@ -1,5 +1,8 @@
 # Vercel Hobby — Automatic Main Deployments
 
+> Current operations (26 December 2026): use [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for the existing deployed application, Elias/team workflow, owner recovery and final approval gates. The setup/import actions below are retained technical references, not instructions to recreate projects, reopen bootstrap, republish policies or change visibility. Actual Vercel plan/usage and organisation-repository eligibility still require dashboard confirmation; no paid upgrade is authorised.
+
+
 Prepared22 December2026 for temporary non-commercial university testing until approximately14–21 January2027. **Preparation only:** no visibility change, commit, push, Vercel project creation, public deployment or billing action was performed. Existing Firebase/Supabase policies, protected settings, accounts and emulator data are unchanged.
 
 ## Supported workflow and its conditions

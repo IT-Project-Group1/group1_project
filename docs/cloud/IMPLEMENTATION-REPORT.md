@@ -1,5 +1,11 @@
 # OpenCharities Innsbruck — Temporary Cloud Testing Implementation Report
 
+## Current production verification — 26 December 2026
+
+See [PRODUCTION-VERIFICATION-2026-12-26.md](PRODUCTION-VERIFICATION-2026-12-26.md) for the latest deployed acceptance results, intentional proposal-content immutability, browser/physical-device limits, account-verification incident and restoration, synthetic cleanup and free-plan qualifications. That checkpoint supersedes the historical activation/deployment status below. No application repair, new commit or deployment was performed during this verification.
+
+Finalisation follow-up: reusable invitation wording and environment-neutral production errors were corrected in seven existing message values per language, pending owner commit/deployment approval. Nine targeted tests passed. Focused Firefox 162.0.1 and Windows WebKit 27.2 authenticated/upload/voting journeys passed, as did six local corrected-copy/mobile checks; synthetic fixtures were cleaned. Elias's account consistency was confirmed read-only. No owner recovery digest is configured yet: follow FINAL-HANDOVER.md to generate/save/verify it privately before separately approving an actual reset. FINAL-HANDOVER.md now consolidates architecture, local/team setup, cloud access, deployment constraints, account/recovery/reset, diagnosis and shutdown. No backend logic, package, cloud policy, credentials, permissions, commit or deployment changed in this follow-up.
+
 ## Account lifecycle update ? 23 December 2026
 
 Navigation/privacy refinement: User Management is now a separate organiser profile-menu destination, with two summary cards and two expandable administration rows. Its API excludes student identity records and sign-in activity. Password change and self-deletion are part of Edit Your Profile; the previous settings URL redirects there. The header notification graphic and unread counter are smaller.

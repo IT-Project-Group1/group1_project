@@ -1,5 +1,8 @@
 # Remaining Dashboard Steps — Temporary Testing
 
+> Current operations (26 December 2026): use [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for the existing deployed application, Elias/team workflow, owner recovery and final approval gates. The setup/import actions below are retained technical references, not instructions to recreate projects, reopen bootstrap, republish policies or change visibility. Actual Vercel plan/usage and organisation-repository eligibility still require dashboard confirmation; no paid upgrade is authorised.
+
+
 **Activation update:** approved Firestore rules/indexes and owner-confirmed Supabase SQL are active; live acceptance and authorised synthetic cleanup are complete. Two intended organisers remain; no sample rounds/proposals/files remain. The app runs on port3002. Use [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for results/private login-file location, owner-recovery UID choice and exact colleague/deployment steps. The broader hosting/public-release gates below remain pending; do not repeat completed setup.
 
 Updated 22 December 2026. Target shutdown: approximately 14–21 January 2027.

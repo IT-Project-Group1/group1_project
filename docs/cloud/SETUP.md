@@ -1,5 +1,8 @@
 # Temporary Online Testing Setup
 
+> Current operations (26 December 2026): use [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for the existing deployed application, Elias/team workflow, owner recovery and final approval gates. The setup/import actions below are retained technical references, not instructions to recreate projects, reopen bootstrap, republish policies or change visibility. Actual Vercel plan/usage and organisation-repository eligibility still require dashboard confirmation; no paid upgrade is authorised.
+
+
 **Current activation:** approved Firestore rules/indexes and owner-confirmed Supabase SQL are active; actual JWT/file/browser tests passed. Authorised cleanup left only the two intended organisers and no sample rounds/proposals/files. The app runs on localhost3002. Follow [FINAL-HANDOVER.md](FINAL-HANDOVER.md) for private login-file location, the remaining owner-recovery UID choice and deployment/colleague steps. Do not repeat completed setup or publish a public host without approval.
 
 Prepared 22 December 2026. Target end date: approximately 14–21 January 2027. This is a controlled university prototype with simulated funding and unverified test identities, not an official student election service.
